@@ -6,7 +6,11 @@ Leitura/extração, inventário, índice XML, patches em valores existentes,
 reempacotamento, comparação, validação inicial, CLI, testes e evidências.
 Nenhuma certificação funcional Autodesk.
 
-## Sprint 02 — atividades nativas com proveniência
+## Sprint 02 — atividades nativas com proveniência (parcial experimental)
+
+Implementados extrator lexical, clonagem com IDs atribuídos, inserção em Sequence,
+descritores Flowchart somente leitura e exemplos locais. CreateAuxLink e edição
+de grafo dependem de exemplar/etapa futura; homologação Autodesk pendente.
 
 - Recolher exemplares mínimos salvos pelo SAC 2026 para cada atividade suportada.
 - Evoluir o catálogo observado para contratos versionados de argumentos, tipos,

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 experimental — 2026-11-25
+
+- Git inicializado com commit-base do Sprint 01 sem PKTs proprietários.
+- Adicionados modelos reais, factory conservadora, IDs e proveniência.
+- Adicionada inserção lexical em Sequence e descritores Flowchart somente leitura.
+- Gerados exemplos locais para homologação; estados SAC/Civil 3D não testados.
+- Catálogo atualizado com suporte experimental e lacunas.
+
 ## 0.1.0 — 2026-11-25
 
 - Criado motor Python modular independente, CLI e launcher sem instalação.

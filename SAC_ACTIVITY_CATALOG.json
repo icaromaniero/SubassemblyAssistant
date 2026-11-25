@@ -193,7 +193,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "clone_from_real_pkt",
+      "sprint02_insertion_context": "Sequence"
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateAuxPoint",
@@ -444,7 +446,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "clone_from_real_pkt",
+      "sprint02_insertion_context": "Sequence"
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateLink",
@@ -624,7 +628,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "clone_from_real_pkt",
+      "sprint02_insertion_context": "Sequence"
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreatePoint",
@@ -870,7 +876,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "clone_from_real_pkt",
+      "sprint02_insertion_context": "Sequence"
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateShape",
@@ -1029,7 +1037,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "observation_only",
+      "sprint02_insertion_context": null
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}InternalVariableDefine",
@@ -1190,7 +1200,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "clone_from_real_pkt",
+      "sprint02_insertion_context": "Sequence"
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}LinkIntersection",
@@ -1302,7 +1314,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "observation_only",
+      "sprint02_insertion_context": null
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetMarkPointActivity",
@@ -1459,7 +1473,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "clone_from_real_pkt",
+      "sprint02_insertion_context": "Sequence"
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetOutputParameterValue",
@@ -1597,7 +1613,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "observation_only",
+      "sprint02_insertion_context": null
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetVariableValue",
@@ -1736,7 +1754,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "clone_from_real_pkt",
+      "sprint02_insertion_context": "Sequence"
     },
     {
       "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}StripSurfaceActivity",
@@ -1967,7 +1987,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "observation_only",
+      "sprint02_insertion_context": null
     },
     {
       "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}Activity",
@@ -2572,7 +2594,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "observation_only",
+      "sprint02_insertion_context": null
     },
     {
       "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}FlowDecision",
@@ -2716,7 +2740,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "observation_only",
+      "sprint02_insertion_context": null
     },
     {
       "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}FlowStep",
@@ -2821,7 +2847,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "observation_only",
+      "sprint02_insertion_context": null
     },
     {
       "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}Flowchart",
@@ -2944,7 +2972,9 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "observation_only",
+      "sprint02_insertion_context": null
     },
     {
       "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}Sequence",
@@ -3055,7 +3085,15 @@
         }
       ],
       "generation_support": "not_implemented",
-      "autodesk_test_status": "not_tested"
+      "autodesk_test_status": "not_tested",
+      "sprint02_template_status": "observation_only",
+      "sprint02_insertion_context": null
     }
-  ]
+  ],
+  "sprint02": {
+    "create_aux_link": "no_reliable_observation_in_three_fixtures",
+    "autolink": "CreatePoint or CreateAuxPoint AutoLink=true with observed AutoLinkGeometryName",
+    "flow_nodes": "read_only_descriptors; no graph reconstruction",
+    "homologation": "not_tested_in_SAC_or_Civil3D"
+  }
 }

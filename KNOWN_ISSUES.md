@@ -1,5 +1,20 @@
 # Limitações e pendências — 0.1.0
 
+## Sprint 02
+
+- `CreateAuxLink` não possui exemplar confiável nos três PKTs usados para a
+  factory. Não há serialização implementada para ele.
+- Inserção só em `Sequence`; conexões e metadados de layout de FlowStep,
+  FlowDecision e Flowchart exigem a edição de grafo do Sprint 03.
+- O primeiro CreatePoint da base do solo reforçado não traz tipos de todos os
+  argumentos observados; sua clonagem foi recusada. Há exemplo alternativo da
+  barragem gerado para homologação.
+- A alocação de IDs cobre atributos explícitos conhecidos, não todas as
+  referências internas possíveis de atividades futuras. Revisar cada exemplar
+  gerado no SAC antes de incorporar a projeto.
+- Os testes existentes dependem de PKTs locais ignorados pelo Git. Em checkout
+  limpo, disponibilizar os exemplares autorizados nos caminhos de fixtures.
+
 1. **Sem teste Autodesk nesta entrega.** SAC e Civil 3D permanecem `not_tested`,
    inclusive para round-trips e para a edição demonstrativa. A referência da
    barragem tem confirmação histórica no plugin, mas isso não certifica o motor.

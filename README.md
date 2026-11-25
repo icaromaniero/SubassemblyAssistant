@@ -1,5 +1,19 @@
 # PKT Engine — Sprint 01
 
+## Sprint 02 — clonagem experimental
+
+`pkt_engine.activity_factory.extract_template(package, path)` extrai uma
+atividade nativa real com SHA-256, membro, caminho, namespaces, propriedades e
+tipos dos argumentos observados. `insert_activity(package, template,
+sequence_path, properties)` devolve somente o XAML alterado e os IDs atribuídos.
+A inserção aceita `Sequence` explícita; a chamada é experimental e deve ser
+homologada no SAC antes de uso em projeto. O modelo de Flowchart em
+`pkt_engine.flow_model` é somente leitura.
+
+Execute `py tools/sprint02_examples.py --output artifacts/minha_homologacao`
+para gerar PKTs locais de teste a partir dos exemplos disponíveis. O diretório
+deve ser novo. Consulte `SPRINT02_DELIVERY_REPORT.md` antes de abrir no SAC.
+
 Motor Python independente para inspeção, comparação, edição controlada e
 reempacotamento de PKTs. Usa biblioteca padrão; não precisa de Autodesk instalado
 para a validação estrutural. **Não certifica abertura no SAC nem funcionamento
