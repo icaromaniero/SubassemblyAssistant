@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+*.pkt
+artifacts/**/*.pkt
+artifacts/
+tests/fixtures/

@@ -1,0 +1,3061 @@
+{
+  "schema_version": 1,
+  "scope": "observed in three real fixtures; not a complete SAC schema",
+  "sources": [
+    {
+      "fixture": "barragem.pkt",
+      "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f"
+    },
+    {
+      "fixture": "solo_v04.pkt",
+      "sha256": "ce8bf1c0d3de199d058a6bd324ee72720572ff8db5deafdd23325cec4cfb527e"
+    },
+    {
+      "fixture": "solo_atual.pkt",
+      "sha256": "48830b126b2f8450a7f3a1a7e83c16618d4053afa4b9c42c3f6eb25ef977dff1"
+    }
+  ],
+  "activities": [
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}AuxIntersection",
+      "name": "AuxIntersection",
+      "occurrences": 31,
+      "attributes": {
+        "PointCodes": {
+          "occurrences": 31,
+          "observed_samples": [
+            "{x:Null}"
+          ]
+        },
+        "ActivityId": {
+          "occurrences": 31,
+          "observed_samples": [
+            "31",
+            "2043",
+            "2044"
+          ]
+        },
+        "CreationType": {
+          "occurrences": 31,
+          "observed_samples": [
+            "IntersectionTwoPointsSlope",
+            "IntersectionLinkPointSlope"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 31,
+          "observed_samples": [
+            "AP5",
+            "AP902",
+            "AP903"
+          ]
+        },
+        "Geometry": {
+          "occurrences": 31,
+          "observed_samples": [
+            "[Geometry]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 31,
+          "observed_samples": [
+            "200,22",
+            "200,22.4"
+          ]
+        },
+        "Index": {
+          "occurrences": 31,
+          "observed_samples": [
+            "0"
+          ]
+        },
+        "PointNumber": {
+          "occurrences": 31,
+          "observed_samples": [
+            "AP5",
+            "AP902",
+            "AP903"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 31,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "Side": {
+          "occurrences": 31,
+          "observed_samples": [
+            "[Side]"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 31,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 31,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}AuxIntersection.Arguments",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "solo_v04.pkt",
+          "sha256": "ce8bf1c0d3de199d058a6bd324ee72720572ff8db5deafdd23325cec4cfb527e",
+          "member": "8f57950ec1154fe09b0d5acd5aa3c466.xaml",
+          "path": "/0/3/2/0/2/0/2/0/2/0/1/1/0/2/0/2/0/2/0/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "s4": "clr-namespace:System;assembly=System.ServiceModel",
+            "s5": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "solo_atual.pkt",
+          "sha256": "48830b126b2f8450a7f3a1a7e83c16618d4053afa4b9c42c3f6eb25ef977dff1",
+          "member": "2bd49be1178f4db9ba2fef554a855e09.xaml",
+          "path": "/0/3/2/0/2/0/2/0/2/0/1/0/2/0/2/0/1/0/2/0/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "solo_atual.pkt",
+          "sha256": "48830b126b2f8450a7f3a1a7e83c16618d4053afa4b9c42c3f6eb25ef977dff1",
+          "member": "2bd49be1178f4db9ba2fef554a855e09.xaml",
+          "path": "/0/3/2/0/2/0/2/0/2/0/1/0/2/0/2/0/1/0/2/0/2/0/1/0/2/0/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateAuxPoint",
+      "name": "CreateAuxPoint",
+      "occurrences": 106,
+      "attributes": {
+        "AutoLinkCodes": {
+          "occurrences": 106,
+          "observed_samples": [
+            "{x:Null}"
+          ]
+        },
+        "AutoLinkGeometryName": {
+          "occurrences": 106,
+          "observed_samples": [
+            "{x:Null}",
+            "AL4",
+            "AL5"
+          ]
+        },
+        "PointCodes": {
+          "occurrences": 106,
+          "observed_samples": [
+            "{x:Null}"
+          ]
+        },
+        "ActivityId": {
+          "occurrences": 106,
+          "observed_samples": [
+            "6",
+            "7",
+            "14"
+          ]
+        },
+        "ApplyAOR": {
+          "occurrences": 106,
+          "observed_samples": [
+            "False"
+          ]
+        },
+        "AutoLink": {
+          "occurrences": 106,
+          "observed_samples": [
+            "False",
+            "True"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 106,
+          "observed_samples": [
+            "AP1",
+            "AP2",
+            "AP101"
+          ]
+        },
+        "FromPoint": {
+          "occurrences": 106,
+          "observed_samples": [
+            "P2",
+            "P3",
+            "P100"
+          ]
+        },
+        "Geometry": {
+          "occurrences": 106,
+          "observed_samples": [
+            "[Geometry]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 106,
+          "observed_samples": [
+            "200,22",
+            "240,30",
+            "200,22.4"
+          ]
+        },
+        "PointNumber": {
+          "occurrences": 106,
+          "observed_samples": [
+            "AP1",
+            "AP2",
+            "AP101"
+          ]
+        },
+        "Positioning": {
+          "occurrences": 106,
+          "observed_samples": [
+            "DeltaXOnSurface",
+            "SlopeToSurface",
+            "DeltaXAndDeltaY"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 106,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "Side": {
+          "occurrences": 106,
+          "observed_samples": [
+            "[Side]"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 106,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 106,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateAuxPoint.Arguments",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState"
+      ],
+      "positioning_argument_sets": {
+        "DeltaXOnSurface": [
+          [
+            "DeltaX4",
+            "DeltaYForLayout4",
+            "OffsetTarget4",
+            "SurfaceTarget4"
+          ]
+        ],
+        "SlopeToSurface": [
+          [
+            "DeltaXForLayout3",
+            "ReverseSlopeDirection3",
+            "ShowErrors",
+            "Slope3",
+            "SurfaceTarget3"
+          ]
+        ],
+        "DeltaXAndDeltaY": [
+          [
+            "DeltaX1",
+            "DeltaY1"
+          ]
+        ],
+        "SlopeAndDeltaY": [
+          [
+            "DeltaY5",
+            "ElevationTarget5",
+            "OffsetTarget5",
+            "ReverseSlopeDirection5",
+            "Slope5",
+            "Superelevation5"
+          ]
+        ],
+        "SlopeAndDeltaX": [
+          [
+            "DeltaX2",
+            "ElevationTarget2",
+            "OffsetTarget2",
+            "Slope2",
+            "Superelevation2"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/2/0/2/0/1/4",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/2/0/2/0/1/5",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/2/0/2/0/2/0/1/0/2/0/1/0/1/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateLink",
+      "name": "CreateLink",
+      "occurrences": 472,
+      "attributes": {
+        "ActivityId": {
+          "occurrences": 472,
+          "observed_samples": [
+            "1443",
+            "1444",
+            "1445"
+          ]
+        },
+        "ApplyAOR": {
+          "occurrences": 472,
+          "observed_samples": [
+            "False"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 472,
+          "observed_samples": [
+            "L300 (layout)",
+            "L301 (layout)",
+            "L302 (layout)"
+          ]
+        },
+        "EndPoint": {
+          "occurrences": 472,
+          "observed_samples": [
+            "P301",
+            "P302",
+            "P303"
+          ]
+        },
+        "Geometry": {
+          "occurrences": 472,
+          "observed_samples": [
+            "[Geometry]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 472,
+          "observed_samples": [
+            "240,30",
+            "200,22"
+          ]
+        },
+        "IsEnabled": {
+          "occurrences": 472,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "LinkNumber": {
+          "occurrences": 472,
+          "observed_samples": [
+            "L300",
+            "L301",
+            "L302"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 472,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "StartPoint": {
+          "occurrences": 472,
+          "observed_samples": [
+            "P300",
+            "P301",
+            "P302"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 472,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 472,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateLink.LinkCodes",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/1/10",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/1/11",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/1/12",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreatePoint",
+      "name": "CreatePoint",
+      "occurrences": 482,
+      "attributes": {
+        "AutoLinkCodes": {
+          "occurrences": 338,
+          "observed_samples": [
+            "{x:Null}"
+          ]
+        },
+        "AutoLinkGeometryName": {
+          "occurrences": 482,
+          "observed_samples": [
+            "{x:Null}",
+            "L2",
+            "L3"
+          ]
+        },
+        "FromPoint": {
+          "occurrences": 482,
+          "observed_samples": [
+            "{x:Null}",
+            "P1",
+            "P2"
+          ]
+        },
+        "ActivityId": {
+          "occurrences": 482,
+          "observed_samples": [
+            "1433",
+            "1434",
+            "1435"
+          ]
+        },
+        "ApplyAOR": {
+          "occurrences": 482,
+          "observed_samples": [
+            "False"
+          ]
+        },
+        "AutoLink": {
+          "occurrences": 482,
+          "observed_samples": [
+            "False",
+            "True"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 482,
+          "observed_samples": [
+            "P399 (layout)",
+            "P300 (layout)",
+            "P301 (layout)"
+          ]
+        },
+        "Geometry": {
+          "occurrences": 482,
+          "observed_samples": [
+            "[Geometry]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 480,
+          "observed_samples": [
+            "240,30",
+            "200,22",
+            "300,33"
+          ]
+        },
+        "PointNumber": {
+          "occurrences": 482,
+          "observed_samples": [
+            "P399",
+            "P300",
+            "P301"
+          ]
+        },
+        "Positioning": {
+          "occurrences": 482,
+          "observed_samples": [
+            "DeltaXAndDeltaY",
+            "SlopeToSurface",
+            "SlopeAndDeltaY"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 482,
+          "observed_samples": [
+            "True",
+            "False"
+          ]
+        },
+        "Side": {
+          "occurrences": 482,
+          "observed_samples": [
+            "[Side]"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 482,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 482,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        },
+        "PointCodes": {
+          "occurrences": 70,
+          "observed_samples": [
+            "{x:Null}"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreatePoint.Arguments",
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreatePoint.AutoLinkCodes",
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreatePoint.PointCodes",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState"
+      ],
+      "positioning_argument_sets": {
+        "DeltaXAndDeltaY": [
+          [
+            "DeltaX1",
+            "DeltaY1"
+          ]
+        ],
+        "SlopeToSurface": [
+          [
+            "DeltaXForLayout3",
+            "ReverseSlopeDirection3",
+            "ShowErrors",
+            "Slope3",
+            "SurfaceTarget3"
+          ]
+        ],
+        "SlopeAndDeltaY": [
+          [
+            "DeltaY5",
+            "ElevationTarget5",
+            "OffsetTarget5",
+            "ReverseSlopeDirection5",
+            "Slope5",
+            "Superelevation5"
+          ]
+        ],
+        "SlopeAndDeltaX": [
+          [
+            "DeltaX2",
+            "ElevationTarget2",
+            "OffsetTarget2",
+            "Slope2",
+            "Superelevation2"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/1/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/1/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/1/2",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateShape",
+      "name": "CreateShape",
+      "occurrences": 121,
+      "attributes": {
+        "ActivityId": {
+          "occurrences": 121,
+          "observed_samples": [
+            "1452",
+            "2168",
+            "2181"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 121,
+          "observed_samples": [
+            "S40 (layout)",
+            "S45 (layout)",
+            "S46 (layout)"
+          ]
+        },
+        "Geometry": {
+          "occurrences": 121,
+          "observed_samples": [
+            "[Geometry]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 121,
+          "observed_samples": [
+            "240,30"
+          ]
+        },
+        "Links": {
+          "occurrences": 121,
+          "observed_samples": [
+            "L300,L301,L302,L303,L304,L305,L306,L307,L308",
+            "L330,L331,L332,L333,L334,L335,L336,L337,L338,L339,L340,L341,L342,L343,L344",
+            "L345,L346,L347,L348,L349,L350"
+          ]
+        },
+        "ShapeNumber": {
+          "occurrences": 121,
+          "observed_samples": [
+            "S40",
+            "S45",
+            "S46"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 121,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 121,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 121,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateShape.ComponentNames",
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}CreateShape.ShapeCodes"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/1/19",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/2/0/1/0/1/30",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/2/0/1/0/1/43",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}InternalVariableDefine",
+      "name": "InternalVariableDefine",
+      "occurrences": 321,
+      "attributes": {
+        "ActivityId": {
+          "occurrences": 321,
+          "observed_samples": [
+            "560",
+            "561",
+            "219"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 321,
+          "observed_samples": [
+            "NS_PrefixoMontante <String>",
+            "NS_PrefixoJusante <String>",
+            "NS_Num_P2 <Integer>"
+          ]
+        },
+        "OldVariableName": {
+          "occurrences": 321,
+          "observed_samples": [
+            ""
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 321,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 321,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 321,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        },
+        "VariableName": {
+          "occurrences": 321,
+          "observed_samples": [
+            "NS_PrefixoMontante",
+            "NS_PrefixoJusante",
+            "NS_Num_P2"
+          ]
+        },
+        "VariableType": {
+          "occurrences": 321,
+          "observed_samples": [
+            "String",
+            "Integer",
+            "Double"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 314,
+          "observed_samples": [
+            "240,30",
+            "200,22",
+            "300,33"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}InternalVariableDefine.DefaultValue",
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}InternalVariableDefine.Variable"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/1/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/1/2",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/1/3",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}LinkIntersection",
+      "name": "LinkIntersection",
+      "occurrences": 1,
+      "attributes": {
+        "ActivityId": {
+          "occurrences": 1,
+          "observed_samples": [
+            "118"
+          ]
+        },
+        "CreationType": {
+          "occurrences": 1,
+          "observed_samples": [
+            "IntersectionLinkPointSlope"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 1,
+          "observed_samples": [
+            "P30"
+          ]
+        },
+        "Geometry": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[Geometry]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 1,
+          "observed_samples": [
+            "200,22"
+          ]
+        },
+        "Index": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0"
+          ]
+        },
+        "PointNumber": {
+          "occurrences": 1,
+          "observed_samples": [
+            "P30"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 1,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "Side": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[Side]"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}LinkIntersection.Arguments",
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}LinkIntersection.PointCodes",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "solo_v04.pkt",
+          "sha256": "ce8bf1c0d3de199d058a6bd324ee72720572ff8db5deafdd23325cec4cfb527e",
+          "member": "8f57950ec1154fe09b0d5acd5aa3c466.xaml",
+          "path": "/0/3/2/0/2/0/2/0/2/0/1/1/0/1/0/2/0/2/0/2/0/2/0/2/0/2/0/2/0/2/0/1/0/2/0/2/0/2/0/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "s4": "clr-namespace:System;assembly=System.ServiceModel",
+            "s5": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetMarkPointActivity",
+      "name": "SetMarkPointActivity",
+      "occurrences": 3,
+      "attributes": {
+        "ActivityId": {
+          "occurrences": 3,
+          "observed_samples": [
+            "2086",
+            "2089",
+            "2042"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 3,
+          "observed_samples": [
+            "Set Mark Point - BaseMuro",
+            "Set Mark Point - TopoEscavacao",
+            "Set Mark Point"
+          ]
+        },
+        "Geometry": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[Geometry]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 3,
+          "observed_samples": [
+            "200,22",
+            "200,22.4"
+          ]
+        },
+        "MarkName": {
+          "occurrences": 3,
+          "observed_samples": [
+            "BaseMuro",
+            "TopoEscavacao",
+            "InicioEmbutimento"
+          ]
+        },
+        "PointNumber": {
+          "occurrences": 3,
+          "observed_samples": [
+            "P501",
+            "P503",
+            "P500"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 3,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        }
+      },
+      "property_elements": [],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "solo_atual.pkt",
+          "sha256": "48830b126b2f8450a7f3a1a7e83c16618d4053afa4b9c42c3f6eb25ef977dff1",
+          "member": "2bd49be1178f4db9ba2fef554a855e09.xaml",
+          "path": "/0/3/2/0/2/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/2",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "solo_atual.pkt",
+          "sha256": "48830b126b2f8450a7f3a1a7e83c16618d4053afa4b9c42c3f6eb25ef977dff1",
+          "member": "2bd49be1178f4db9ba2fef554a855e09.xaml",
+          "path": "/0/3/2/0/2/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/7",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "solo_atual.pkt",
+          "sha256": "48830b126b2f8450a7f3a1a7e83c16618d4053afa4b9c42c3f6eb25ef977dff1",
+          "member": "2bd49be1178f4db9ba2fef554a855e09.xaml",
+          "path": "/0/3/2/0/2/0/2/0/2/0/2/0/1/0/1/3",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetOutputParameterValue",
+      "name": "SetOutputParameterValue",
+      "occurrences": 19,
+      "attributes": {
+        "ActivityId": {
+          "occurrences": 19,
+          "observed_samples": [
+            "1432",
+            "1422",
+            "1"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 19,
+          "observed_samples": [
+            "LAYOUT ESQUEMATICO: dimensoes visuais independentes, sem targets; calcular corredor em Roadway Mode.",
+            "Layout: informar altura visual positiva. Nenhum target e consultado.",
+            "EXPERIMENTAL: contorno externo gerado; componentes internos ainda nao implementados"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 19,
+          "observed_samples": [
+            "240,30",
+            "200,22"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 19,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 19,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 19,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetOutputParameterValue.OutputParammeter",
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetOutputParameterValue.Value"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/2/0/2/0/2/0/2/0/2/0/1/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/2/0/1/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/2/0/2/0/2/0/1/0/2/0/2/0/2/0/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetVariableValue",
+      "name": "SetVariableValue",
+      "occurrences": 190,
+      "attributes": {
+        "ActivityId": {
+          "occurrences": 190,
+          "observed_samples": [
+            "562",
+            "563",
+            "571"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 190,
+          "observed_samples": [
+            "NS_PrefixoMontante = D",
+            "NS_PrefixoJusante = E",
+            "DR_XPeJusante"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 190,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 190,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 190,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 188,
+          "observed_samples": [
+            "240,30",
+            "200,22.4"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetVariableValue.VariableName",
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}SetVariableValue.VariableValue",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/1/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/1/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/2/0/2/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/2/0/1/0/2/0/2/0/1/0/1/3",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}StripSurfaceActivity",
+      "name": "StripSurfaceActivity",
+      "occurrences": 3,
+      "attributes": {
+        "EndOffsetTarget": {
+          "occurrences": 3,
+          "observed_samples": [
+            "{x:Null}"
+          ]
+        },
+        "EndPointCodes": {
+          "occurrences": 3,
+          "observed_samples": [
+            "{x:Null}"
+          ]
+        },
+        "StartOffsetTarget": {
+          "occurrences": 3,
+          "observed_samples": [
+            "{x:Null}"
+          ]
+        },
+        "StartPointCodes": {
+          "occurrences": 3,
+          "observed_samples": [
+            "{x:Null}"
+          ]
+        },
+        "ActivityId": {
+          "occurrences": 3,
+          "observed_samples": [
+            "721",
+            "863",
+            "874"
+          ]
+        },
+        "Depth": {
+          "occurrences": 3,
+          "observed_samples": [
+            "0"
+          ]
+        },
+        "DepthForLayoutMode": {
+          "occurrences": 3,
+          "observed_samples": [
+            "0"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 3,
+          "observed_samples": [
+            "Fundacao original sob filtro e tapete",
+            "L871",
+            "L872"
+          ]
+        },
+        "EndOffset": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[DR_TapeteFimX]",
+            "[LarguraBaseCutoff/2]",
+            "[CO_TopoJusanteX]"
+          ]
+        },
+        "EndPointName": {
+          "occurrences": 3,
+          "observed_samples": [
+            "P819",
+            "P873",
+            "P877"
+          ]
+        },
+        "Geometry": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[Geometry]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 3,
+          "observed_samples": [
+            "240,30"
+          ]
+        },
+        "LinkNumber": {
+          "occurrences": 3,
+          "observed_samples": [
+            "L832",
+            "L871",
+            "L872"
+          ]
+        },
+        "ShowErrors": {
+          "occurrences": 3,
+          "observed_samples": [
+            "True"
+          ]
+        },
+        "Side": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[Side]"
+          ]
+        },
+        "StartOffset": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[DR_BaseX]",
+            "[-LarguraBaseCutoff/2]",
+            "[CO_TopoMontanteX]"
+          ]
+        },
+        "StartPointName": {
+          "occurrences": 3,
+          "observed_samples": [
+            "P818",
+            "P872",
+            "P876"
+          ]
+        },
+        "SubassemblyErrorCenter": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[SubassemblyErrorCenter]"
+          ]
+        },
+        "SubassemblyRunMode": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[SubassemblyRunMode]"
+          ]
+        },
+        "Surface": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[Fundacao]",
+            "[RochaCutoff]"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary}StripSurfaceActivity.LinkCodes"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/2/0/2/0/2/0/1/0/2/0/2/0/2/0/2/0/1/0/1/0/2/0/2/0/2/0/1/0/2/0/1/28",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/2/0/2/0/2/0/1/0/2/0/2/0/2/0/2/0/2/0/2/0/1/0/1/0/1/0/1/0/1/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/2/0/1/0/1/0/2/0/1/0/2/0/2/0/2/0/1/0/2/0/2/0/2/0/2/0/2/0/2/0/1/0/1/0/2/0/2/0/1/4",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}Activity",
+      "name": "Activity",
+      "occurrences": 3,
+      "attributes": {
+        "{http://schemas.openxmlformats.org/markup-compatibility/2006}Ignorable": {
+          "occurrences": 3,
+          "observed_samples": [
+            "sads sap"
+          ]
+        },
+        "{http://schemas.microsoft.com/winfx/2006/xaml}Class": {
+          "occurrences": 3,
+          "observed_samples": [
+            "Subassembly"
+          ]
+        },
+        "{clr-namespace:}Subassembly.Side": {
+          "occurrences": 3,
+          "observed_samples": [
+            "[new EnumType(0, \"Right\", \"Side\")]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.LarguraCrista": {
+          "occurrences": 1,
+          "observed_samples": [
+            "6"
+          ]
+        },
+        "{clr-namespace:}Subassembly.TaludeMontanteHV": {
+          "occurrences": 1,
+          "observed_samples": [
+            "3"
+          ]
+        },
+        "{clr-namespace:}Subassembly.TaludeJusanteHV": {
+          "occurrences": 1,
+          "observed_samples": [
+            "3"
+          ]
+        },
+        "{clr-namespace:}Subassembly.UsarBermas": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new EnumType(11, \"No\", \"Yes\\No\")]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.IntervaloBermas": {
+          "occurrences": 1,
+          "observed_samples": [
+            "10"
+          ]
+        },
+        "{clr-namespace:}Subassembly.LarguraBerma": {
+          "occurrences": 1,
+          "observed_samples": [
+            "4"
+          ]
+        },
+        "{clr-namespace:}Subassembly.DeclividadeBerma": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new Grade(0)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.NAMaxMontante": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new PreviewElevationTarget(\"NAMaxMontante\", True, -5)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.Fundacao": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new PreviewSurfaceTarget(\"Fundacao\", True, 1000, -10, -1000, -10)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeCrista": {
+          "occurrences": 1,
+          "observed_samples": [
+            "Crista"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeMontante": {
+          "occurrences": 1,
+          "observed_samples": [
+            "TaludeMontante"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeJusante": {
+          "occurrences": 1,
+          "observed_samples": [
+            "TaludeJusante"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeBerma": {
+          "occurrences": 1,
+          "observed_samples": [
+            "BermaEstabilizacao"
+          ]
+        },
+        "{clr-namespace:}Subassembly.NumeroPrimPon": {
+          "occurrences": 1,
+          "observed_samples": [
+            "1"
+          ]
+        },
+        "{clr-namespace:}Subassembly.UsarDrenagemInterna": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new EnumType(10, \"Yes\", \"Yes\\No\")]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.TopoFiltroPorTarget": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new EnumType(11, \"No\", \"Yes\\No\")]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.DistanciaTopoFiltroCrista": {
+          "occurrences": 1,
+          "observed_samples": [
+            "5"
+          ]
+        },
+        "{clr-namespace:}Subassembly.InclinacaoFiltroHV": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.5"
+          ]
+        },
+        "{clr-namespace:}Subassembly.EspessuraFiltro": {
+          "occurrences": 1,
+          "observed_samples": [
+            "4.2"
+          ]
+        },
+        "{clr-namespace:}Subassembly.EspTapeteInferior": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.3"
+          ]
+        },
+        "{clr-namespace:}Subassembly.EspTapeteCentral": {
+          "occurrences": 1,
+          "observed_samples": [
+            "1"
+          ]
+        },
+        "{clr-namespace:}Subassembly.EspTapeteSuperior": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.3"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeTapeteExterno": {
+          "occurrences": 1,
+          "observed_samples": [
+            "TapeteExterno"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeTapeteCentral": {
+          "occurrences": 1,
+          "observed_samples": [
+            "TapeteCentral"
+          ]
+        },
+        "{clr-namespace:}Subassembly.UsarCutoff": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new EnumType(10, \"Yes\", \"Yes\\No\")]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CutoffPorRocha": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new EnumType(11, \"No\", \"Yes\\No\")]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.UsarBermaDrenante": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new EnumType(10, \"Yes\", \"Yes\\No\")]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.NAMinMontante": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new PreviewElevationTarget(\"NAMinMontante\", True, -35)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.RochaCutoff": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new PreviewSurfaceTarget(\"RochaCutoff\", True, 2000, -90, -2000, -90)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.LarguraBaseCutoff": {
+          "occurrences": 1,
+          "observed_samples": [
+            "18"
+          ]
+        },
+        "{clr-namespace:}Subassembly.ProfundidadeCutoff": {
+          "occurrences": 1,
+          "observed_samples": [
+            "7.5"
+          ]
+        },
+        "{clr-namespace:}Subassembly.TaludeCutoffMontanteHV": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.5"
+          ]
+        },
+        "{clr-namespace:}Subassembly.TaludeCutoffJusanteHV": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.5"
+          ]
+        },
+        "{clr-namespace:}Subassembly.AlturaCamadaBermaDrenante": {
+          "occurrences": 1,
+          "observed_samples": [
+            "1"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeBermaDrenanteInferior": {
+          "occurrences": 1,
+          "observed_samples": [
+            "BermaDrenanteInferior"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeBermaDrenanteCentral": {
+          "occurrences": 1,
+          "observed_samples": [
+            "BermaDrenanteCentral"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeBermaDrenanteSuperior": {
+          "occurrences": 1,
+          "observed_samples": [
+            "BermaDrenanteSuperior"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeCorpoBarragem": {
+          "occurrences": 1,
+          "observed_samples": [
+            "CorpoBarragemBruto"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeBaseCorpo": {
+          "occurrences": 1,
+          "observed_samples": [
+            "BaseCorpoBarragem"
+          ]
+        },
+        "{clr-namespace:}Subassembly.LarguraTopoBermaDrenante": {
+          "occurrences": 1,
+          "observed_samples": [
+            "10"
+          ]
+        },
+        "{clr-namespace:}Subassembly.TaludeMontanteBermaHV": {
+          "occurrences": 1,
+          "observed_samples": [
+            "3"
+          ]
+        },
+        "{clr-namespace:}Subassembly.LayoutAlturaVisual": {
+          "occurrences": 1,
+          "observed_samples": [
+            "30"
+          ]
+        },
+        "{clr-namespace:}Subassembly.UsarProtecaoMontante": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new EnumType(10, \"Yes\", \"Yes\\No\")]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.NAMinPorTarget": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new EnumType(10, \"Yes\", \"Yes\\No\")]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.DistanciaNAMinCrista": {
+          "occurrences": 1,
+          "observed_samples": [
+            "35"
+          ]
+        },
+        "{clr-namespace:}Subassembly.ProtecaoAbaixoNAMin": {
+          "occurrences": 1,
+          "observed_samples": [
+            "1.5"
+          ]
+        },
+        "{clr-namespace:}Subassembly.EspTransicao1": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.15"
+          ]
+        },
+        "{clr-namespace:}Subassembly.EspTransicao2": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.15"
+          ]
+        },
+        "{clr-namespace:}Subassembly.EspEnrocamento": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.45"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeTransicao1": {
+          "occurrences": 1,
+          "observed_samples": [
+            "TransicaoInterna"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeTransicao2": {
+          "occurrences": 1,
+          "observed_samples": [
+            "TransicaoExterna"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeEnrocamento": {
+          "occurrences": 1,
+          "observed_samples": [
+            "Enrocamento"
+          ]
+        },
+        "{clr-namespace:}Subassembly.Plat": {
+          "occurrences": 1,
+          "observed_samples": [
+            "2"
+          ]
+        },
+        "{clr-namespace:}Subassembly.Embut": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.5"
+          ]
+        },
+        "{clr-namespace:}Subassembly.Inclina": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new Slope(10)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.BaseCut": {
+          "occurrences": 2,
+          "observed_samples": [
+            "4"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CutSlope": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new Slope(1)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.EG": {
+          "occurrences": 2,
+          "observed_samples": [
+            "[new PreviewSurfaceTarget(\"EG\", True, 1000, -8, -1000, -8)]",
+            "[new PreviewSurfaceTarget(\"EG\", True, 1000, -7.782, -1000, -7.782)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeTopo": {
+          "occurrences": 1,
+          "observed_samples": [
+            "E9"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeEmbut": {
+          "occurrences": 1,
+          "observed_samples": [
+            "E11"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeBase": {
+          "occurrences": 1,
+          "observed_samples": [
+            "E13"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeSuperf": {
+          "occurrences": 1,
+          "observed_samples": [
+            "E33"
+          ]
+        },
+        "{clr-namespace:}Subassembly.BaseEmbut": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new PreviewElevationTarget(\"BaseEmbut\", False, -6.281)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeBaseCorte": {
+          "occurrences": 1,
+          "observed_samples": [
+            "E20"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeTopoCorte": {
+          "occurrences": 1,
+          "observed_samples": [
+            "E22"
+          ]
+        },
+        "{clr-namespace:}Subassembly.BaseFinal": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new PreviewElevationTarget(\"BaseFinal\", True, -9.649)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.Sup2": {
+          "occurrences": 2,
+          "observed_samples": [
+            "[new PreviewSurfaceTarget(\"Sup2\", True, 1000, -6.5, -1000, -6.5)]",
+            "[new PreviewSurfaceTarget(\"Sup2\", True, 1000, -8.244, -1000, -8.244)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.CodeOffsetCorte": {
+          "occurrences": 1,
+          "observed_samples": [
+            "E21"
+          ]
+        },
+        "{clr-namespace:}Subassembly.OffsetTopo": {
+          "occurrences": 1,
+          "observed_samples": [
+            "1.5"
+          ]
+        },
+        "{clr-namespace:}Subassembly.OffBase": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new PreviewOffsetTarget(\"OffBase\", True, -1)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.Datum": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new PreviewSurfaceTarget(\"Datum\", True, 1000, -8.101, -1000, -8.101)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.NumeroPrimeiroPonto": {
+          "occurrences": 1,
+          "observed_samples": [
+            "1"
+          ]
+        },
+        "{clr-namespace:}Subassembly.AlturaBloco": {
+          "occurrences": 1,
+          "observed_samples": [
+            "1"
+          ]
+        },
+        "{clr-namespace:}Subassembly.AvancoBloco": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.12"
+          ]
+        },
+        "{clr-namespace:}Subassembly.AlturaMuro": {
+          "occurrences": 1,
+          "observed_samples": [
+            "3"
+          ]
+        },
+        "{clr-namespace:}Subassembly.DistanciaPlataforma": {
+          "occurrences": 1,
+          "observed_samples": [
+            "2"
+          ]
+        },
+        "{clr-namespace:}Subassembly.FolgaCorte": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.6"
+          ]
+        },
+        "{clr-namespace:}Subassembly.PerfilEmbutimento": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new PreviewElevationTarget(\"PerfilEmbutimento\", False, -5)]"
+          ]
+        },
+        "{clr-namespace:}Subassembly.ComprimentoReforco": {
+          "occurrences": 1,
+          "observed_samples": [
+            "6"
+          ]
+        },
+        "{clr-namespace:}Subassembly.FolgaReforco": {
+          "occurrences": 1,
+          "observed_samples": [
+            "0.6"
+          ]
+        },
+        "{clr-namespace:}Subassembly.TaludeAterro": {
+          "occurrences": 1,
+          "observed_samples": [
+            "[new Slope(1)]"
+          ]
+        }
+      },
+      "property_elements": [
+        "{clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities}VisualBasic.Settings",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "solo_v04.pkt",
+          "sha256": "ce8bf1c0d3de199d058a6bd324ee72720572ff8db5deafdd23325cec4cfb527e",
+          "member": "8f57950ec1154fe09b0d5acd5aa3c466.xaml",
+          "path": "/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "s4": "clr-namespace:System;assembly=System.ServiceModel",
+            "s5": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "solo_atual.pkt",
+          "sha256": "48830b126b2f8450a7f3a1a7e83c16618d4053afa4b9c42c3f6eb25ef977dff1",
+          "member": "2bd49be1178f4db9ba2fef554a855e09.xaml",
+          "path": "/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}FlowDecision",
+      "name": "FlowDecision",
+      "occurrences": 234,
+      "attributes": {
+        "{http://schemas.microsoft.com/winfx/2006/xaml}Name": {
+          "occurrences": 234,
+          "observed_samples": [
+            "__ReferenceID377",
+            "__ReferenceID359",
+            "__ReferenceID361"
+          ]
+        },
+        "Condition": {
+          "occurrences": 234,
+          "observed_samples": [
+            "[SA.IsLayout()]",
+            "[LayoutAlturaVisual > 0]",
+            "[UsarBermas = Yes]"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 123,
+          "observed_samples": [
+            "70,87",
+            "78,87",
+            "118,87"
+          ]
+        },
+        "True": {
+          "occurrences": 4,
+          "observed_samples": [
+            "{x:Reference __ReferenceID14}",
+            "{x:Reference __ReferenceID0}",
+            "{x:Reference __ReferenceID10}"
+          ]
+        },
+        "False": {
+          "occurrences": 1,
+          "observed_samples": [
+            "{x:Reference __ReferenceID6}"
+          ]
+        },
+        "DisplayName": {
+          "occurrences": 68,
+          "observed_samples": [
+            "SA.IsLayout()?",
+            "Bloco 1?",
+            "Bloco 2?"
+          ]
+        }
+      },
+      "property_elements": [
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities}FlowDecision.False",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities}FlowDecision.True"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}FlowStep",
+      "name": "FlowStep",
+      "occurrences": 364,
+      "attributes": {
+        "{http://schemas.microsoft.com/winfx/2006/xaml}Name": {
+          "occurrences": 364,
+          "observed_samples": [
+            "__ReferenceID365",
+            "__ReferenceID367",
+            "__ReferenceID368"
+          ]
+        }
+      },
+      "property_elements": [
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities}FlowStep.Next"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/2/0/1/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/2/0",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}Flowchart",
+      "name": "Flowchart",
+      "occurrences": 5,
+      "attributes": {
+        "DisplayName": {
+          "occurrences": 2,
+          "observed_samples": [
+            "Barragem - 01 Geometria externa experimental",
+            "Cortina de Aterro"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 5,
+          "observed_samples": [
+            "1264,12216",
+            "814,1101",
+            "200,51"
+          ]
+        },
+        "{clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities}VisualBasic.Settings": {
+          "occurrences": 3,
+          "observed_samples": [
+            "Assembly references and imported namespaces serialized as XML namespaces"
+          ]
+        }
+      },
+      "property_elements": [
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities}Flowchart.StartNode",
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities}Flowchart.Variables"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "solo_v04.pkt",
+          "sha256": "ce8bf1c0d3de199d058a6bd324ee72720572ff8db5deafdd23325cec4cfb527e",
+          "member": "8f57950ec1154fe09b0d5acd5aa3c466.xaml",
+          "path": "/0/3",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "s4": "clr-namespace:System;assembly=System.ServiceModel",
+            "s5": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "solo_v04.pkt",
+          "sha256": "ce8bf1c0d3de199d058a6bd324ee72720572ff8db5deafdd23325cec4cfb527e",
+          "member": "8f57950ec1154fe09b0d5acd5aa3c466.xaml",
+          "path": "/0/3/2/0/2/0/2/0/1/0/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "s4": "clr-namespace:System;assembly=System.ServiceModel",
+            "s5": "clr-namespace:System;assembly=System.Runtime.WindowsRuntime",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    },
+    {
+      "qname": "{http://schemas.microsoft.com/netfx/2009/xaml/activities}Sequence",
+      "name": "Sequence",
+      "occurrences": 305,
+      "attributes": {
+        "DisplayName": {
+          "occurrences": 304,
+          "observed_samples": [
+            "LA_Corpo_ComBermas_ComDreno",
+            "LA_Detalhes_ComBermas_ComDreno",
+            "LA_Corpo_ComBermas_SemDreno"
+          ]
+        },
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}VirtualizedContainerService.HintSize": {
+          "occurrences": 181,
+          "observed_samples": [
+            "200,51",
+            "222,208"
+          ]
+        }
+      },
+      "property_elements": [
+        "{http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation}WorkflowViewStateService.ViewState"
+      ],
+      "positioning_argument_sets": {},
+      "examples": [
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/1/0/2/0/1/0/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        },
+        {
+          "fixture": "barragem.pkt",
+          "sha256": "d3ddd43f47ec7ca1190c17eb46dc88f248fe07968a97fecfe10a3aa79628c02f",
+          "member": "ce122fc4bbaa5193b51892c63f33aafc.xaml",
+          "path": "/0/3/2/0/1/0/1/0/1/0/2/0/1",
+          "namespaces": {
+            "xml": "http://www.w3.org/XML/1998/namespace",
+            "": "http://schemas.microsoft.com/netfx/2009/xaml/activities",
+            "asa": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.API",
+            "asa1": "clr-namespace:Autodesk.SubassemblyComposer.API;assembly=Subassembly.WorkflowEngine",
+            "asa2": "clr-namespace:Autodesk.SubassemblyComposer.ActivityLibrary;assembly=Subassembly.ActivityLibrary",
+            "asw": "clr-namespace:Autodesk.SubassemblyComposer.WorkflowEngine;assembly=Subassembly.WorkflowEngine",
+            "av": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+            "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+            "mva": "clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities",
+            "s": "clr-namespace:System;assembly=mscorlib",
+            "s1": "clr-namespace:System;assembly=System.Core",
+            "s2": "clr-namespace:System;assembly=System",
+            "s3": "clr-namespace:System;assembly=System.ComponentModel.Composition",
+            "sa": "clr-namespace:System.Activities;assembly=System.Activities",
+            "sads": "http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger",
+            "sap": "http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation",
+            "scg": "clr-namespace:System.Collections.Generic;assembly=mscorlib",
+            "this": "clr-namespace:",
+            "x": "http://schemas.microsoft.com/winfx/2006/xaml"
+          }
+        }
+      ],
+      "generation_support": "not_implemented",
+      "autodesk_test_status": "not_tested"
+    }
+  ]
+}

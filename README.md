@@ -1,0 +1,136 @@
+# PKT Engine — Sprint 01
+
+Motor Python independente para inspeção, comparação, edição controlada e
+reempacotamento de PKTs. Usa biblioteca padrão; não precisa de Autodesk instalado
+para a validação estrutural. **Não certifica abertura no SAC nem funcionamento
+no Civil 3D.** Não executa DLLs ou expressões do pacote.
+
+## Uso rápido
+
+Na pasta do projeto, com Python 3.11+ (execução verificada em 3.14.5):
+
+```powershell
+py pkt.py inspect tests/fixtures/solo_atual.pkt --summary
+py pkt.py inspect tests/fixtures/solo_atual.pkt > inventario.json
+py pkt.py validate tests/fixtures/solo_atual.pkt
+py pkt.py repack tests/fixtures/solo_atual.pkt solo_copia.pkt
+py pkt.py compare tests/fixtures/solo_atual.pkt solo_copia.pkt
+py pkt.py inspect tests/fixtures/solo_atual.pkt --summary --extract extraido_novo
+```
+
+Os destinos PKT e de extração devem ser novos. A CLI recusa sobrescrita, inclusive
+do próprio arquivo de entrada. `inspect` completo inclui localizadores de
+elementos, namespaces, identificadores, referências e metadados visuais.
+`--summary` omite as listas extensas, preservando contagens e hashes.
+
+Instalação opcional: `py -m pip install .` disponibiliza `pkt-engine`.
+A execução sem instalação por `pkt.py` foi testada; instalar exige um ambiente
+com pip/setuptools. Também é possível usar `python -m pkt_engine` com `src`
+no `PYTHONPATH`. Nenhuma dependência de runtime externa é necessária.
+
+## Edição controlada
+
+Cada patch identifica um membro, um caminho ordinal do índice XML, uma propriedade
+existente, o valor anterior decodificado e o novo valor. `/0` é a raiz; `/0/2/1`
+é o segundo filho elemento do terceiro filho elemento da raiz. Comentários e
+espaços não contam como filhos. O caminho é específico daquela versão do arquivo;
+não é um XPath nem um identificador persistente para revisões diferentes.
+
+Exemplo real e reproduzível, somente de rótulo:
+
+```powershell
+py pkt.py repack tests/fixtures/solo_atual.pkt solo_rotulo_teste.pkt --patch artifacts/sprint01/edit-demo.patch.json
+py pkt.py compare tests/fixtures/solo_atual.pkt solo_rotulo_teste.pkt
+```
+
+Formato de cada objeto na lista JSON:
+
+```json
+{
+  "member": "nome-real-do-membro.xaml",
+  "path": "/0/2/1",
+  "attribute": "DisplayName",
+  "expected": "rótulo anterior",
+  "value": "rótulo novo"
+}
+```
+
+Esse trecho descreve o formato; use o patch real fornecido para executar o
+exemplo. Atributos com namespace usam `{URI}nome`, nunca um prefixo presumido.
+Para texto de um elemento folha, substitua `attribute` por `"text": true`.
+Não é permitido usar ambos, adicionar propriedades, editar IDs ou namespaces,
+alterar nós, eliminar comentários/CDATA ou escrever em elementos mistos.
+O texto deve ser uma folha com tags explícitas. UTF-16 pode ser inspecionado,
+mas sua edição é recusada. Patches de valor idêntico preservam os bytes.
+
+As alterações são escapadas e aplicadas apenas aos intervalos selecionados;
+o documento não é reserializado. Precondições e valores decodificados após a
+edição são conferidos. A CLI valida estruturalmente o candidato antes de publicar
+uma edição. Um pacote já inválido pode ser copiado sem patches, com retorno 1;
+isso não transforma sua validação em aprovação.
+
+Alterações de parâmetros não sincronizam automaticamente ATC, EMD ou expressões.
+Quando necessário, forneça patches explícitos para cada propriedade envolvida.
+Reempacotar não recompila DLLs.
+
+## Retornos e dados
+
+| Código | Significado |
+|---|---|
+| 0 | Operação concluída; validação sem erros; comparação com conteúdo igual |
+| 1 | Validação estrutural com erros ou comparação com diferenças |
+| 2 | Entrada/operação rejeitada, I/O ou erro de uso |
+
+Resultados e diagnósticos de validação estão no JSON em stdout; erros de
+operação estão em stderr. `--help` e erros de argumentos usam argparse.
+Avisos não tornam `valid` falso. `schema_version: 1` identifica os relatórios.
+Os estados `structural_validation`, `sac_opening` e `civil3d_execution` são
+independentes. Nenhum histórico de confirmação é propagado para um arquivo novo.
+
+`compare` separa identidade do ZIP externo e igualdade dos membros descomprimidos.
+A comparação XML inclui QNames, bindings de namespace, atributos e texto/filhos
+ordenados. Espaços são significativos. Comentários e instruções de processamento
+continuam detectáveis pela diferença de bytes, mas não entram na comparação
+estrutural XML. Inserções podem deslocar caminhos e produzir várias diferenças.
+
+## API para integração futura
+
+```python
+from pkt_engine.package import Package
+from pkt_engine.inventory import inspect_package
+from pkt_engine.validation import validate_package
+from pkt_engine.editing import patch_package
+from pkt_engine.comparison import compare_packages
+
+source = Package.read("entrada.pkt")
+inventory = inspect_package(source)
+report = validate_package(source)
+source.repack("copia_nova.pkt")
+```
+
+`Package.entries` é um mapa somente leitura de nome → bytes.
+`patch_package(source, lista)` devolve apenas os membros modificados, sem I/O;
+`source.repack(destino, replacements)` escreve esses bytes sem interpretar sua
+semântica. Quem integra essa API de baixo nível deve validar candidatos, como faz
+a CLI, antes de publicar edições. `XmlDocument` oferece `nodes`, `by_path`,
+`attributes`, `spans`, `namespaces`, `parent` e `children` para navegação.
+Não há importação do plugin nem regras geotécnicas no núcleo.
+
+## Testes e evidências
+
+```powershell
+py -m unittest discover -v
+py tools/verify_delivery.py --output artifacts/nova_verificacao
+```
+
+`--check-originals` confere também os caminhos originais registrados no manifesto;
+essa opção depende dos arquivos locais da máquina de origem. Sem ela, a suíte
+é reproduzível a partir das cópias em `tests/fixtures`. O gerador exige um diretório
+novo e produz inventários, diagnósticos, comparações, catálogo, round-trips e
+uma edição demonstrativa de rótulo.
+
+Ver [relatório de entrega](SPRINT01_DELIVERY_REPORT.md),
+[arquitetura](ARCHITECTURE.md), [limitações](KNOWN_ISSUES.md) e
+[próximas etapas](ROADMAP.md). A proveniência e os hashes estão em
+`tests/fixtures/manifest.json`; a autoria dos exemplos é preservada. As cópias
+de teste não conferem autorização de redistribuição dos materiais de terceiros.
