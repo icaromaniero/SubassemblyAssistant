@@ -29,20 +29,28 @@ def read_graph(data: bytes, chart_path: str) -> Graph:
     chart=doc.by_path.get(chart_path)
     if chart is None or chart.tag!='{'+WF+'}Flowchart':
         raise EngineError('Flowchart path required')
-    nodes={}; names={}; edges=[]; diagnostics=[]
+    scoped = []
+    nested = None
     for node in doc.nodes:
-        if node.path!=chart_path and not node.path.startswith(chart_path+'/'):continue
+        if not node.path.startswith(chart_path+'/'):
+            continue
+        if nested and node.path.startswith(nested+'/'):
+            continue
+        nested = node.path if node.tag == '{'+WF+'}Flowchart' else None
+        scoped.append(node)
+    nodes={}; names={}; edges=[]; diagnostics=[]
+    for node in scoped:
         if local(node.tag) in FLOW and node.tag.startswith('{'+WF+'}'):
             nodes[node.path]=node
             name=node.attributes.get('{'+XAML+'}Name')
             if name:
                 if name in names: diagnostics.append({'code':'DUPLICATE_NAME','path':node.path,'name':name})
                 names[name]=node.path
-    for prop in doc.nodes:
+    for prop in scoped:
         label=EDGES.get(local(prop.tag)) if prop.tag.startswith('{'+WF+'}') else None
         if not label or not prop.path.startswith(chart_path+'/'):continue
         owner=doc.by_path.get(prop.parent)
-        if owner is None:continue
+        if owner is None or (owner.path != chart_path and owner.path not in nodes):continue
         source=chart_path if owner.path==chart_path else owner.path
         for child_path in prop.children:
             child=doc.by_path[child_path]

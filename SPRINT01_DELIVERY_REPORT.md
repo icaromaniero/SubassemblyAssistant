@@ -86,7 +86,7 @@ para a r7e. A única edição demonstrativa mantida na entrega acrescenta
 | SoloReforcado_Aterro.pkt, fornecido pelo usuário | `48830b126b2f8450a7f3a1a7e83c16618d4053afa4b9c42c3f6eb25ef977dff1` |
 
 Caminhos completos: `tests/fixtures/manifest.json`. O arquivo fornecido está em
-`C:/Users/icaro.alves/OneDrive - SONDOTECNICA/SAC/SoloReforcado_Aterro.pkt`.
+o caminho autorizado da base original.
 
 ## Execução e revisão
 
