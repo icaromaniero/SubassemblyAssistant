@@ -263,3 +263,27 @@ O Flowchart organizado está em `artifacts/r7e_h05/flowchart.svg`.
 A comparação estrutural confirmou layout idempotente e sem conflitos,
 a busca EG inalterada e a passagem pelo P72 com ou sem encontro no
 modo perfil. Entre os membros internos, somente o XAML mudou.
+
+## H06 — busca horizontal nos dois sentidos nativos
+
+O usuário reportou que a H05 continuou sem criar a plataforma numa seção
+com encontro aparente com EG. A imagem registra o sintoma. O retorno da
+atividade nativa e o motivo da rejeição naquela estação seguem sem
+confirmação.
+
+A especificação H06 consulta a EG a
+0% nos dois modos de `ReverseSlopeDirection3`. A diferença em X entre a
+face e um ponto auxiliar criado com Delta X positivo dá a referência do
+sentido externo, inclusive em uma seção espelhada. O fluxo aceita
+somente candidatos válidos nesse sentido e escolhe o mais próximo se
+ambos forem aceitos. P72 e InicioEmbutimento continuam independentes
+da consulta. O ramo somente EG mantém a busca dos 30 degraus e sua
+largura de projeto. A H06 requer reteste na estação reportada.
+
+PKT H06 em `artifacts/r7e_h06/`. SHA-256
+`a78d94324e184e82c3392262e5a0aa482cfb104b3ffcf19c4be918906d933bde`.
+A validação aprofundada passou com a mesma contagem de avisos da H05.
+O Flowchart ficou sem conflitos e o caminho sem encontro continua
+chegando ao Mark Point em P72. Somente o membro XAML mudou.
+Passaram 69 testes unitários e 14 de integração, com dois ensaios
+históricos pulados por falta do manifesto local.

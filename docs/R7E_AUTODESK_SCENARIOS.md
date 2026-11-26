@@ -68,3 +68,10 @@ parâmetros, targets, resultado e evidência. Os ensaios Autodesk estão pendent
 Verificar a estação em que o usuário observou a plataforma passando da EG
 na H04, além de uma seção espelhada. Registrar targets associados, lado,
 build Autodesk e SHA-256 do PKT ensaiado.
+
+## Reteste H06
+
+Reaplicar os cenários da H05 ao PKT H06. Priorizar a estação da imagem em
+que a EG cruza a horizontal e a plataforma ainda estava ausente. Ensaiar
+o lado espelhado e uma seção com EG apenas para o lado interno. Neste
+último caso, espera-se P72 com InicioEmbutimento e ausência da plataforma.
