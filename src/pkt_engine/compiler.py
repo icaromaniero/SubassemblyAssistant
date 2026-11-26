@@ -231,7 +231,8 @@ def compile_specification(spec, directory):
                                          for case in candidates],
                         actions=successes,
                         fallback_action=prepared(fallback),
-                        preparations=preparations, fallback_target=operation.get('fallback_target'), guards=guarded)
+                        preparations=preparations, fallback_target=operation.get('fallback_target'), guards=guarded,
+                        success_via=operation.get('success_via'))
                 updates = {member: edited}
             record['edited_members'] = sorted(name for name, content in updates.items()
                                               if content != current.entries[name])

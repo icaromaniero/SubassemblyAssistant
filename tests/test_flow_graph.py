@@ -156,3 +156,35 @@ class NativeEdgeCases(unittest.TestCase):
         report = analyze_native_availability(data, '/0/0')
         self.assertEqual({d['target']: d['code'] for d in report},
                          {'ap1': 'AVAILABILITY_UNPROVEN', 'p99': 'REFERENCE_MISSING'})
+
+
+class ProgressiveRoutingTests(unittest.TestCase):
+    def test_relocates_existing_step_without_forward_references(self):
+        from pkt_engine.flow_edit import insert_progressive_decisions
+        from pkt_engine.xml_index import XmlDocument
+        ref=lambda name: f'<x:Reference>__ReferenceID{name}</x:Reference>'
+        state=('<View><Point x:Key="ShapeLocation">0,0</Point><Size x:Key="ShapeSize">20,10</Size>'
+               '<Point x:Key="ConnectorLocation">10,10 10,90</Point></View>')
+        def step(name,target):
+            return (f'<FlowStep x:Name="__ReferenceID{name}">{state}<Action/>'
+                    f'<FlowStep.Next>{target}</FlowStep.Next></FlowStep>')
+        tail=f'<FlowStep x:Name="__ReferenceID3">{state}<Action/></FlowStep>'
+        decision=('<FlowDecision x:Name="__ReferenceID0" Condition="[True]">'
+                  '<View><Point x:Key="ShapeLocation">0,0</Point><Size x:Key="ShapeSize">20,10</Size>'
+                  '<Point x:Key="TrueConnector">0,5 10,90</Point><Point x:Key="FalseConnector">20,5 10,90</Point></View>'
+                  f'<FlowDecision.True>{step(1,tail)}</FlowDecision.True>'
+                  f'<FlowDecision.False>{step(2,ref(3))}</FlowDecision.False></FlowDecision>')
+        chart='/0/0'
+        data=xml('<Flowchart.StartNode>'+decision+'</Flowchart.StartNode>'+''.join(ref(i) for i in range(4)))
+        root=chart+'/0/0'
+        changed=insert_progressive_decisions(data,chart,root+'/1/0','next',data,chart,root,
+                                            root+'/1/0',[('[False]',{})],
+                                            success_via='__ReferenceID2')
+        result=read_graph(changed,chart)
+        self.assertEqual(result.diagnostics,[])
+        by_path=XmlDocument(changed).by_path
+        self.assertTrue(all(by_path[e.reference_path].start > by_path[e.target].start
+                            for e in result.edges if e.reference_path))
+        target=next(node.path for node in result.nodes.values()
+                    if node.attributes.get('{'+X+'}Name')=='__ReferenceID2')
+        self.assertEqual(sum(edge.target==target for edge in result.edges),2)

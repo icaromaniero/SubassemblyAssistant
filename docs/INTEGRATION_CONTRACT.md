@@ -21,6 +21,10 @@ caminhos. PKTs e fixtures proprietários ficam fora da distribuição.
 - `repeat` expande operações e `repeat_candidates` expande candidatos de
   `first_valid`. A expansão `{{indice}}` se dá em valores textuais. Os limites
   de expansão e profundidade de XML são aplicados antes da publicação.
+- `first_valid.success_via` aceita o nome de um FlowStep nativo posterior
+  e disjunto que já referencia a continuação original em linha. A operação
+  torna esse passo comum ao caminho de sucesso e mantém a continuação no
+  fallback. O grafo é validado após a movimentação.
 - `language` aceita `pt-BR` (padrão) e `en-US`. `translations` contém um
   dicionário opcional por idioma. Os campos omitidos preservam o texto
   original. Especificações v1 anteriores mantêm suas saídas byte a byte.

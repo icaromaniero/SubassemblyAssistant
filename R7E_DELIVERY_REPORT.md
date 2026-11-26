@@ -139,3 +139,42 @@ as mesmas arestas e posições do Flowchart e as expressões anteriores nas
 alternativas das 90 alterações condicionais de perfil. Passaram 65 testes
 unitários e 14 integrações. Duas integrações dependentes dos fixtures
 históricos continuam pendentes.
+
+## H02 — plataforma quando o perfil tem prioridade
+
+Novo retorno do usuário: a H01 reconheceu o target, mas a plataforma na
+superfície e a feature line InicioEmbutimento continuaram ausentes. O fluxo
+da H01 encaminhava PerfilEmbutimento diretamente à contagem de blocos. A
+sequência que constrói P500 e habilita P72 ficava exclusiva do ramo EG.
+
+Na H02, um perfil válido mantém a cota do início e a contagem da H01. Quando
+há amostra válida de EG no afastamento da face do degrau, o fluxo reutiliza
+a sequência existente da plataforma:
+
+- P72 fica na face e na cota de PerfilEmbutimento. O Point Code e o Mark
+  Point único continuam sendo InicioEmbutimento.
+- P500 fica sobre EG, à distância horizontal DistanciaPlataforma da face.
+  A plataforma pode ter inclinação quando as cotas do perfil e da EG
+  diferem. P500 mantém CodigoP99 e o link L671 mantém o código Top.
+- Sem amostra de EG, o fluxo mantém o muro definido pelo perfil e segue
+  sem emitir a plataforma desse ramo. A busca e a plataforma originais do
+  modo EG sem perfil mantêm seu comportamento.
+
+O compilador ganhou a opção genérica success_via, que reaproveita uma etapa
+nativa em linha no caminho de sucesso. A movimentação conserva os nomes e
+os vínculos do grafo sem acrescentar referências adiantadas. As
+especificações H02 partem da base original fixada pelo mesmo SHA-256.
+Os arquivos e as evidências de verificação ficam em artifacts/r7e_h02.
+Os dois PKTs H02 ainda precisam de reteste funcional no SAC e Civil 3D.
+
+| H02 | SHA-256 |
+|---|---|
+| 03 | `a4c85543b82704a6d7b24b5cf34ce907011eeb81bf4b9af83050e4240e9fc522` |
+| 30 | `58fdf4bee2cc303ad4ac3c1f6899c72d4981d724dbae1c1c3141d0a33dd434d9` |
+
+Os dois PKTs passaram na validação aprofundada. A comparação com a H01
+confirmou os vínculos acima, o XAML como único membro alterado e o layout
+sem conflitos. Há um aviso estático adicional sobre AP901 na expressão
+condicional de P72. A referência só é avaliada no ramo em que o perfil
+fornece AP901. A regressão passou com 67 testes unitários e 14 integrações,
+com duas integrações pendentes pelos fixtures históricos.

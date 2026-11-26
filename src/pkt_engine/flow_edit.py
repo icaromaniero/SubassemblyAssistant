@@ -133,7 +133,7 @@ def _selected(data, chart_path, source_path, label):
     return doc, doc.by_path[chart_path], source, prop
 
 
-def _splice(doc, chart, source, prop, label, fragment, names, first_entry):
+def _splice(doc, chart, source, prop, label, fragment, names, first_entry, *, extra_edits=()):
     old = doc.by_path[prop.children[0]]
     registration = _membership(doc, chart)
     connector = _visual(doc, source, CONNECTORS[label])
@@ -144,7 +144,7 @@ def _splice(doc, chart, source, prop, label, fragment, names, first_entry):
              _value(doc, connector, _route(_pair(points[0]), first_entry)),
              (registration.end, registration.end,
               b''.join(b'\n'+_reference(doc, registration, n) for n in names))]
-    result = _apply(doc.buffer, edits)
+    result = _apply(doc.buffer, [*edits, *extra_edits])
     graph = read_graph(result, chart.path)
     if BAD_GRAPH.intersection(d['code'] for d in graph.diagnostics):
         raise EngineError(f'Flowchart edit failed graph verification: {graph.diagnostics}')
@@ -551,7 +551,7 @@ def clone_subgraph(data, chart_path, source_path, label, template_data,
 def insert_progressive_decisions(data, chart_path, source_path, label, template_data,
                                  template_chart, decision_path, step_path, queries, *,
                                  fallback_properties=None, actions=None, fallback_action=None,
-                                 preparations=None, fallback_target=None, decision_labels=None, guards=None):
+                                 preparations=None, fallback_target=None, decision_labels=None, guards=None, success_via=None):
     """Try queries in order. First True and the final False converge at the old target.
 
     Each query is a pair of a native Condition expression and activity overrides.
@@ -580,6 +580,34 @@ def insert_progressive_decisions(data, chart_path, source_path, label, template_
         left, top = _pair(_visual(doc, nodes[0], 'ShapeLocation').text)
         width, _ = _pair(_visual(doc, nodes[0], 'ShapeSize').text)
         fallback_point = left+width/2, top
+    success_payload = doc.buffer[old.start:old.end]
+    success_point = target
+    success_reference = join
+    extra_edits = ()
+    if success_via is not None:
+        if fallback_target is not None or old.tag == REFERENCE:
+            raise EngineError('success_via requires the original shared continuation inline and an unchanged fallback')
+        graph = read_graph(data, chart_path)
+        via = next((node for node in graph.nodes.values() if node.attributes.get(NAME) == success_via), None)
+        if via is None or via.tag != '{'+WF+'}FlowStep' or via.start <= old.end:
+            raise EngineError('success_via requires a later, disjoint native FlowStep')
+        incoming = [edge for edge in graph.edges if edge.target == via.path and edge.reference_path is None]
+        onward = [edge for edge in graph.edges if edge.source == via.path]
+        if len(incoming) != 1 or len(onward) != 1 or onward[0].target != old.path or not onward[0].reference_path:
+            raise EngineError('success_via must be inline and already lead to the shared continuation by reference')
+        _compatible(via, prop)
+        _compatible(old, doc.by_path[via.path])
+        ref = doc.by_path[onward[0].reference_path]
+        if ref.tag != REFERENCE:
+            raise EngineError('success_via requires a native Next reference element')
+        # Move the continuation inside the reused step. Existing later routes
+        # now point backward to that step, as in the original serialization.
+        success_payload = _render(doc, via, [(ref.start, ref.end, success_payload)])
+        success_reference = _reference(doc, _membership(doc, chart), success_via)
+        extra_edits = ((via.start, via.end, success_reference),)
+        left, top = _pair(_visual(doc, via, 'ShapeLocation').text)
+        width, _ = _pair(_visual(doc, via, 'ShapeSize').text)
+        success_point = left+width/2, top
     fragment, name, entry = _step(native, step, next_exemplar, fallback, used,
                                   (x+310, y+140*len(queries)), fallback_point,
                                   **(fallback_action or {'properties': fallback_properties}))
@@ -588,9 +616,9 @@ def insert_progressive_decisions(data, chart_path, source_path, label, template_
     names = [name]
     for i in reversed(range(len(queries))):
         condition, _ = queries[i]
-        payload = join if i else doc.buffer[old.start:old.end]
+        payload = success_reference if i else success_payload
         action, action_name, action_entry = _step(native, step, next_exemplar, payload, used,
-                                                   (x, y+140*i+100), target, **actions[i])
+                                                   (x, y+140*i+100), success_point, **actions[i])
         fragment, name, entry = _decision(native, decision, used, condition,
                                           (x+340, y+140*i), ((action, action_entry), false_arm),
                                           labels=decision_labels[i] if decision_labels else None)
@@ -611,4 +639,4 @@ def insert_progressive_decisions(data, chart_path, source_path, label, template_
             names.append(name)
         false_arm = (fragment, entry)
         false_name = name
-    return _splice(doc, chart, source, prop, label, fragment, names, entry)
+    return _splice(doc, chart, source, prop, label, fragment, names, entry, extra_edits=extra_edits)

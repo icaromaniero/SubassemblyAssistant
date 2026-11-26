@@ -29,3 +29,12 @@ parâmetros, targets, resultado e evidência. Os ensaios Autodesk estão pendent
 | Perfil próximo do fim do bloco | Em uma seção com bloco de 1 m e altura até o perfil de 5,90 m, conferir seis blocos inteiros e um meio bloco adicional. |
 | Perfil em cota de assentamento | Em 5,00 m com bloco de 1 m, conferir cinco blocos inteiros e um meio bloco adicional. |
 | Prioridade e regressão | Ativar PerfilEmbutimento e EG na mesma seção e conferir prioridade do perfil. Em seguida, remover o perfil e repetir o ensaio de EG já aprovado pelo usuário. |
+
+## Reteste H02
+
+| Cenário | Verificação |
+|---|---|
+| Perfil e EG disponíveis | Com cotas diferentes, conferir P72 na face e no perfil e P500 na EG, a 2 m horizontais. Conferir a ligação Top entre eles. |
+| Estações consecutivas com plataforma | Reconstruir o corredor e procurar pela feature line InicioEmbutimento. Conferir que ela acompanha o ponto na face nas estações que emitem P72. |
+| Perfil sem amostra EG | Confirmar que o muro mantém a contagem e cota do perfil e segue sem plataforma nesse trecho. |
+| EG sem perfil | Repetir o cenário já confirmado pelo usuário. Conferir plataforma horizontal, P500 na EG e Point Code em P72. |
