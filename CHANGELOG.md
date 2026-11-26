@@ -7,6 +7,11 @@
   controlada de atividades e análise ordenada de sequência.
 - Registradas as diferenças estruturais e a matriz de homologação Autodesk.
 
+- Na H05, o perfil de elevação define P72 e InicioEmbutimento mesmo sem
+  encontro com EG. A plataforma exige uma interseção horizontal externa.
+- A edição nativa passou a mover atividades para depois de um ponto que
+  já pertence a uma Sequence, preservando a sequência existente.
+
 ## 0.6.0 experimental — 2026-11-26
 
 - Distribuição independente, matriz CPython 3.11–3.14 e contrato CLI/JSON v1.

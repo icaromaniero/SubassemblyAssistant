@@ -293,8 +293,8 @@ def move_sequence_activity(data, identifier, after, seq_doc, native, title, *, r
     if source.path == target.path or doc.by_path[source.parent].tag != '{'+WF+'}Sequence':
         raise EngineError('Move requires an activity in a Sequence and a distinct target')
     target_parent = doc.by_path[target.parent]
-    if target_parent.tag != '{'+WF+'}FlowStep':
-        raise EngineError('Move target must be the direct activity of a FlowStep')
+    if target_parent.tag not in ('{'+WF+'}FlowStep', '{'+WF+'}Sequence'):
+        raise EngineError('Move target must be a direct activity of a FlowStep or Sequence')
     _compatible(source, target)
     moved = data[source.start:source.end]
     if retarget_mark:
@@ -303,6 +303,8 @@ def move_sequence_activity(data, identifier, after, seq_doc, native, title, *, r
                 or not re.fullmatch(r'A?P[0-9]+', point)):
             raise EngineError('Mark retargeting requires a native mark and literal destination point')
         moved = _render(doc, source, [_value(doc, source, point, 'PointNumber')])
+    if target_parent.tag == '{'+WF+'}Sequence':
+        return _apply(data, [(source.start, source.end, b''), (target.end, target.end, moved)])
     wrapped = _sequence_shell(seq_doc, native, target, [data[target.start:target.end], moved], title)
     return _apply(data, [(source.start, source.end, b''), (target.start, target.end, wrapped)])
 

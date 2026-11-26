@@ -55,3 +55,16 @@ parâmetros, targets, resultado e evidência. Os ensaios Autodesk estão pendent
 | Perfil com encontro horizontal externo na EG | O encontro define a largura, mesmo se diferente de 2 m. A plataforma permanece horizontal e P72 emite InicioEmbutimento. |
 | Perfil sem encontro externo ou sem EG | Na mesma estação que perdeu a plataforma na H03, confirmar plataforma horizontal na cota do perfil, largura DistanciaPlataforma e código InicioEmbutimento em P72. |
 | Somente EG | Repetir o afastamento DistanciaPlataforma com padrão de 2 m e conferir a feature line. |
+
+## Reteste H05
+
+| Targets | Resultado esperado em seção | Resultado esperado no corredor |
+| --- | --- | --- |
+| Perfil e EG com encontro externo, nos lados esquerdo e direito | P72 na face à cota do perfil. L671 horizontal termina na EG em P500, com largura livre. | Feature line InicioEmbutimento em P72. |
+| Perfil e EG sem encontro externo ou sem cobertura na estação | P72 na face à cota do perfil. A plataforma fica ausente nessa seção. | O código InicioEmbutimento permanece disponível em P72. |
+| Apenas perfil válido dentro do alcance do muro | P72 na face à cota do perfil. A plataforma fica ausente nessa seção. | O código InicioEmbutimento permanece disponível em P72. |
+| Apenas EG | Mantém a busca de cima para baixo e o afastamento padrão de 2 m. | Feature line InicioEmbutimento em P72 quando houver solução. |
+
+Verificar a estação em que o usuário observou a plataforma passando da EG
+na H04, além de uma seção espelhada. Registrar targets associados, lado,
+build Autodesk e SHA-256 do PKT ensaiado.

@@ -231,3 +231,35 @@ a convergência da busca EG e da contingência do perfil na mesma atividade
 de plataforma e no único Mark Point em P72. O layout ficou sem conflitos.
 Passaram 68 testes unitários e 14 integrações. Duas integrações ainda
 dependem do manifesto histórico.
+
+## H05 — término da plataforma no encontro com EG
+
+No Civil 3D, o usuário observou que a plataforma da H04 avançou além da EG
+no modo perfil. A H05 retira a largura de contingência nesse modo. Um perfil
+válido dentro do alcance do muro posiciona P72 na face, na cota do perfil,
+e aciona o único Mark Point InicioEmbutimento. P72 também mantém o Point
+Code que o corredor usa para gerar a feature line.
+
+A consulta nativa `CreateAuxPoint.SlopeToSurface` a 0% continua fornecendo
+a largura até um encontro válido no lado externo. P500 e L671 são emitidos
+apenas quando há esse encontro. O P500 usa o modelo nativo de ponto
+com link automático e recebe `[CodigoP99]`. Nos modelos locais inspecionados,
+a serialização de `SlopeToSurface` estava disponível para o ponto auxiliar,
+por isso a consulta ficou separada da emissão de P500. O ramo governado
+apenas pela EG conserva o afastamento `DistanciaPlataforma`, padrão 2 m.
+
+A especificação H05 é gerada sobre a
+base de hash confirmado. O reteste Autodesk está documentado na
+[matriz de cenários](docs/R7E_AUTODESK_SCENARIOS.md#reteste-h05).
+
+O PKT H05 está em `artifacts/r7e_h05/`. SHA-256
+`a635fcecbbdbc9a1e31d1f87092640068d1159efefad7782ee487a1ab58d4fe9`.
+Duas compilações produziram PKTs idênticos. A validação aprofundada foi
+aprovada com a mesma contagem de avisos da H04: 100 de disponibilidade por
+caminho e um de reutilização de identificador geométrico. Passaram 69
+testes unitários e 14 de integração. Dois testes históricos dependem do
+manifesto local.
+O Flowchart organizado está em `artifacts/r7e_h05/flowchart.svg`.
+A comparação estrutural confirmou layout idempotente e sem conflitos,
+a busca EG inalterada e a passagem pelo P72 com ou sem encontro no
+modo perfil. Entre os membros internos, somente o XAML mudou.

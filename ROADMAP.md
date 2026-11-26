@@ -81,6 +81,10 @@ Consulte o [relatório de entrega](R7E_DELIVERY_REPORT.md) e a
 [matriz Autodesk](docs/R7E_AUTODESK_SCENARIOS.md). A etapa pendente é abrir,
 salvar e reabrir no SAC, conferir o preview e ensaiar o Civil 3D.
 
+A H05 separa o início do embutimento em P72 da emissão da plataforma no
+modo perfil. O término na EG e a feature line estão pendentes de reteste
+no Civil 3D.
+
 ## Integração futura com Subassembly Assistant
 
 Usar API Python ou CLI JSON versionada. Camada do plugin escolhe exemplos e regras
