@@ -341,3 +341,24 @@ a ligação do fallback ao cálculo da cota e o Flowchart sem conflitos.
 Passaram 71 testes unitários e 14 de integração. Dois testes históricos
 foram pulados por falta do manifesto local. O comportamento da H08
 aguarda reteste no Civil 3D.
+
+## H09 — início do embutimento em altura fixa
+
+O usuário confirmou que a altura fixa da H08 ficou correta e pediu a
+identificação do início do embutimento também nesse modo, mesmo sem
+plataforma horizontal.
+
+Na H09, P72 e seu único Mark Point
+foram movidos para o trecho Roadway comum aos três modos, depois do cálculo
+de CotaInicioEmbutimento e da contagem dos blocos. O P72 recebe o Point
+Code InicioEmbutimento. Na altura fixa, a cota é P1.Y − AlturaMuro e a
+posição na face segue o número de blocos inteiros calculado. O ramo que
+cria P500 e a plataforma continua condicionado ao resultado dos targets.
+
+PKT H09 em `artifacts/r7e_h09/`. SHA-256
+`f99fef466332a428f7f3c6b82b1458794a878780640d158de5b2d5d341e05d20`.
+A validação aprofundada passou. A comparação confirmou a convergência
+da altura fixa e dos targets antes de P72, a ordem de criação do ponto
+e do Mark Point, e o layout sem conflitos. Passaram 71 testes unitários
+e 14 de integração. Dois testes históricos foram pulados por falta
+do manifesto local. A feature line em altura fixa aguarda reteste no Civil 3D.

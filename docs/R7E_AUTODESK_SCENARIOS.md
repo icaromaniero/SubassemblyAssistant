@@ -117,3 +117,14 @@ blocos inteiros e uma meia altura no primeiro caso, e dez inteiros e duas
 meias alturas no segundo. Repetir com EG associada, mas sem encontro válido,
 para confirmar o mesmo fallback. Conferir também a plataforma no modo
 elevação e os 2 m no modo somente EG.
+
+O usuário confirmou a altura fixa correta na H08. As alturas ensaiadas e o
+build Autodesk não foram informados.
+
+## Reteste H09
+
+Em altura fixa, sem EG ou perfil ativos, verificar em seção o ponto P72
+na face na cota P1.Y − AlturaMuro. Confirmar a feature line de código
+InicioEmbutimento no corredor, inclusive sem a plataforma. Repetir com
+EG associada e sem encontro válido. Conferir P72 e a plataforma também
+nos modos com perfil e com somente EG.

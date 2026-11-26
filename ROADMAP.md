@@ -84,8 +84,8 @@ O usuário confirmou no Civil 3D a plataforma com target de elevação na
 H06. Na H07, confirmou o embutimento no modo somente EG e a comparação
 entre as duas superfícies para definir o talude de escavação. O reteste da H07 também
 confirmou a plataforma e a feature line no modo elevação, os 2 m no modo
-somente EG e o funcionamento no SAC. A altura fixa exigiu a H08 e aguarda
-novo ensaio no Civil 3D.
+somente EG e o funcionamento no SAC. A altura fixa foi confirmada na H08. A H09 leva o código InicioEmbutimento
+ao modo de altura fixa e aguarda reteste no corredor.
 
 ## Integração futura com Subassembly Assistant
 
