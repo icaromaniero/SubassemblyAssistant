@@ -9,7 +9,7 @@ from .xml_index import XmlDocument, XML_MEMBERS, XAML, WF, SAC, local
 PRESENTATION = 'http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation'
 VIEW = 'http://schemas.microsoft.com/winfx/2006/xaml/presentation'
 POINT_TYPES = {'CreatePoint', 'CreateAuxPoint', 'AuxIntersection'}
-LINK_TYPES = {'CreateLink', 'LinkIntersection', 'StripSurfaceActivity'}
+LINK_TYPES = {'CreateLink', 'CreateAuxLink', 'LinkIntersection', 'StripSurfaceActivity'}
 WF_ACTIVITIES = {'Activity','Flowchart','FlowStep','FlowDecision','FlowSwitch','Sequence','Assign','If','While','DoWhile','ForEach','Switch','WriteLine','InvokeMethod'}
 
 

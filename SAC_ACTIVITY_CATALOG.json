@@ -3095,5 +3095,26 @@
     "autolink": "CreatePoint or CreateAuxPoint AutoLink=true with observed AutoLinkGeometryName",
     "flow_nodes": "read_only_descriptors; no graph reconstruction",
     "homologation": "not_tested_in_SAC_or_Civil3D"
+  },
+  "sprint03": {
+    "CreateAuxLink": {
+      "status": "observed_and_experimental_clone",
+      "sources": [
+        {
+          "file": "Acostamento_Ombro_LD_4_Camadas_R21 5.pkt",
+          "sha256": "46d22de9972a7bb1aace14e35802558bee93c27c5364526ebf7dfc2168fb012c",
+          "occurrences": 10
+        },
+        {
+          "file": "Sobrealtura.pkt",
+          "sha256": "0b95b37676de7bb90adb6d06f9b38039d0cc1733509d61e115d468ad15722b3c",
+          "occurrences": 1
+        }
+      ],
+      "LinkNumber": "ALn observed"
+    },
+    "flow_graph": "read_existing_edges_and_rewire_existing_x_reference",
+    "sac_opening": "not_tested",
+    "civil3d_execution": "not_tested"
   }
 }

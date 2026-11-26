@@ -1,5 +1,17 @@
 # Limitações e pendências — 0.1.0
 
+## Sprint 03
+
+- Inserção de nós de fluxo, ramificação/convergência novas e clonagem de
+  subgrafos ainda não estão implementadas. Os exemplares mostram estruturas
+  aninhadas e metadados visuais cuja cópia isolada não foi validada no SAC.
+- Análise de disponibilidade de pontos, links e variáveis por caminho e
+  distinção formal de IDs repetidos por ramos exclusivos estão pendentes.
+- A reconexão só altera uma `x:Reference` já existente e recusa ciclos,
+  destinos ambíguos e referências ausentes; não cria metadados visuais.
+- Os PKTs experimentais do Sprint 02 continuam sem resultado de homologação
+  fornecido pelo usuário.
+
 ## Sprint 02
 
 - `CreateAuxLink` não possui exemplar confiável nos três PKTs usados para a

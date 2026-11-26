@@ -1,5 +1,12 @@
 # Changelog
 
+## Sprint 03 parcial — 2026-11-26
+
+- Localizadas 11 ocorrências reais de CreateAuxLink em dois PKTs; clonagem
+  experimental aloca `ALn`.
+- Adicionada leitura de Flowchart em grafo e reconexão conservadora de
+  `x:Reference` existente, com diagnósticos básicos.
+
 ## 0.2.0 experimental — 2026-11-25
 
 - Git inicializado com commit-base do Sprint 01 sem PKTs proprietários.

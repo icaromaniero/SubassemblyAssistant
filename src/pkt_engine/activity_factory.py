@@ -11,7 +11,7 @@ from .errors import EngineError
 from .xml_index import XmlDocument, XAML, SAC, WF, local
 from .editing import escape
 
-SUPPORTED = {'CreatePoint','CreateAuxPoint','AuxIntersection','CreateLink',
+SUPPORTED = {'CreatePoint','CreateAuxPoint','CreateAuxLink','AuxIntersection','CreateLink',
              'InternalVariableDefine','SetVariableValue','SetMarkPointActivity'}
 GEOMETRY = {'PointNumber':'P', 'LinkNumber':'L', 'AutoLinkGeometryName':'L'}
 
@@ -95,6 +95,8 @@ def _render(template, package, properties):
     changes = {'ActivityId':new_id} if 'ActivityId' in node.attributes else {}
     for key,prefix in GEOMETRY.items():
         if key in node.attributes and node.attributes[key] not in ('{x:Null}',''):
+            if key == 'LinkNumber' and re.fullmatch(r'AL\d+',node.attributes[key]):
+                prefix='AL'
             used = {n.attributes[key] for n in dest.nodes if key in n.attributes}
             number = max((int(v[len(prefix):]) for v in used if re.fullmatch(prefix+r'\d+',v)),default=0)+1
             changes[key] = prefix+str(number)
