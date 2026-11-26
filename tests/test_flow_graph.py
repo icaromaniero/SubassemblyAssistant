@@ -77,3 +77,82 @@ class FlowDecisionInsertionTests(unittest.TestCase):
         joins = [e.target for e in graph.edges if e.source in {b.target for b in branches}]
         self.assertEqual(len(set(joins)), 1)
         self.assertEqual(graph.nodes[joins[0]].attributes['Condition'], '[True]')
+
+
+class PathAvailabilityTests(unittest.TestCase):
+    def test_join_distinguishes_partial_and_missing_for_each_symbol_kind(self):
+        from pkt_engine.flow_analysis import analyze_availability
+        graph = xml('''
+          <Flowchart.StartNode><FlowDecision x:Name="d">
+            <FlowDecision.True><FlowStep x:Name="t"><FlowStep.Next><FlowStep x:Name="j"/></FlowStep.Next></FlowStep></FlowDecision.True>
+            <FlowDecision.False><FlowStep x:Name="f"><FlowStep.Next><x:Reference>j</x:Reference></FlowStep.Next></FlowStep></FlowDecision.False>
+          </FlowDecision></Flowchart.StartNode>
+        ''')
+        nodes = {n.attributes['{'+X+'}Name']: p for p, n in read_graph(graph, '/0/0').nodes.items()}
+        common = {('point', 'P1')}
+        partial = {('point', 'AP1'), ('link', 'AL1'), ('variable', 'v')}
+        absent = ('point', 'P99')
+        report = analyze_availability(graph, '/0/0', {nodes['t']: partial},
+                                      {nodes['j']: common | partial | {absent}}, initial=common)
+        self.assertEqual({(d['kind'], d['target']): d['code'] for d in report},
+                         {**dict.fromkeys(partial, 'AVAILABILITY_UNPROVEN'), absent: 'REFERENCE_MISSING'})
+
+
+class SubgraphCloneTests(unittest.TestCase):
+    def test_clones_two_steps_and_remaps_internal_point_use(self):
+        from pkt_engine.flow_edit import clone_subgraph
+        step = lambda name, loc, activity, target: (
+            f'<FlowStep x:Name="__ReferenceID{name}"><View><Point x:Key="ShapeLocation">0,{loc}</Point>'
+            f'<Size x:Key="ShapeSize">20,10</Size><Point x:Key="ConnectorLocation">10,{loc+10} 10,{loc+40}</Point>'
+            f'</View>{activity}<FlowStep.Next>{target}</FlowStep.Next></FlowStep>')
+        last = '<FlowStep x:Name="__ReferenceID2"/>'
+        middle = step(1, 40, '<Action ActivityId="2" LinkNumber="AL1" StartPoint="P1"/>', last)
+        data = xml('<Flowchart.StartNode>'+step(0, 0, '<Action ActivityId="1" PointNumber="P1"/>', middle)
+                   +'</Flowchart.StartNode><x:Reference>__ReferenceID2</x:Reference>')
+        chart = '/0/0'
+        entry = chart+'/0/0'
+        exit_path = entry+'/2/0/2/0'
+        result = clone_subgraph(data, chart, entry+'/2/0', 'next',
+                                data, chart, entry, exit_path)
+        self.assertEqual(read_graph(result, chart).diagnostics, [])
+        self.assertEqual(len(read_graph(result, chart).nodes), 5)
+        self.assertIn(b'ActivityId="3" PointNumber="P2"', result)
+        self.assertIn(b'ActivityId="4" LinkNumber="AL2" StartPoint="P2"', result)
+
+
+class NativeEdgeCases(unittest.TestCase):
+    def test_attribute_reference_in_nested_chart_stays_in_its_chart(self):
+        body = '''
+          <Flowchart.StartNode>
+            <FlowStep x:Name="outer" Next="{x:Reference out}">
+              <Flowchart>
+                <Flowchart.StartNode><FlowStep x:Name="inner" Next="{x:Reference end}"/></Flowchart.StartNode>
+                <FlowStep x:Name="end"/>
+              </Flowchart>
+            </FlowStep>
+          </Flowchart.StartNode>
+          <FlowStep x:Name="out"/>
+        '''
+        data = xml(body)
+        outer = read_graph(data, '/0/0')
+        inner = read_graph(data, '/0/0/0/0/0')
+        self.assertEqual(len(outer.nodes), 2)
+        self.assertEqual(len(inner.nodes), 2)
+        self.assertEqual(outer.diagnostics, [])
+        self.assertEqual(inner.diagnostics, [])
+        self.assertEqual(outer.edges[0].reference_attribute, 'Next')
+
+    def test_native_extraction_reports_branch_local_and_missing_point(self):
+        from pkt_engine.flow_analysis import analyze_native_availability
+        from pkt_engine.xml_index import SAC
+        data = xml(f'''
+          <Flowchart.StartNode><FlowDecision xmlns:a="{SAC}" x:Name="d">
+            <FlowDecision.True><FlowStep x:Name="t"><a:CreateAuxPoint PointNumber="AP1"/>
+              <FlowStep.Next><FlowStep x:Name="j"><a:CreateAuxLink StartPoint="AP1" EndPoint="P99"/></FlowStep></FlowStep.Next>
+            </FlowStep></FlowDecision.True>
+            <FlowDecision.False><x:Reference Name="j"/></FlowDecision.False>
+          </FlowDecision></Flowchart.StartNode>
+        ''')
+        report = analyze_native_availability(data, '/0/0')
+        self.assertEqual({d['target']: d['code'] for d in report},
+                         {'ap1': 'AVAILABILITY_UNPROVEN', 'p99': 'REFERENCE_MISSING'})
