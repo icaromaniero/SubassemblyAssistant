@@ -83,16 +83,21 @@ class SoloR7eReferenceTests(unittest.TestCase):
         self.assertEqual(profile_courses(7.8, 1.5), (6, 0))
         self.assertEqual(profile_courses(6.0, 1.5), (4, 1))
 
-    def test_profile_preserves_face_elevation_and_samples_outer_edge(self):
+    def test_profile_intersects_surface_horizontally_without_fixed_width(self):
         from engineering.solo_reforcado_r7e import profile_platform
-        offsets = []
-        def ground(x):
-            offsets.append(x)
-            return -5.2
-        result = profile_platform(-5.9, 1.0, 0.15, ground, direction=-1)
-        self.assertEqual(result.step, 6)
-        self.assertEqual(result.p72, (-0.75, -5.9))
-        self.assertEqual(result.p500, (-2.75, -5.2))
-        self.assertEqual(offsets, [-2.75])
-        self.assertIsNone(profile_platform(-5.9, 1, 0.15, lambda _: None))
-        self.assertIsNone(profile_platform(-31, 1, 0.15, ground))
+
+        def crossing(face_x, elevation, direction):
+            self.assertAlmostEqual(face_x, direction * 0.75)
+            self.assertEqual(elevation, -5.9)
+            return face_x + direction * 3.25
+
+        for direction in (-1, 1):
+            with self.subTest(direction=direction):
+                hit = profile_platform(-5.9, 1.0, 0.15, crossing, direction=direction)
+                self.assertEqual(hit.step, 6)
+                self.assertEqual(hit.p72, (direction * 0.75, -5.9))
+                self.assertEqual(hit.p500, (direction * 4.0, -5.9))
+
+        for invalid in (None, -1.0, 0.75):
+            self.assertIsNone(profile_platform(-5.9, 1, 0.15, lambda *_: invalid))
+        self.assertIsNone(profile_platform(-31, 1, 0.15, crossing))

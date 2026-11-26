@@ -38,3 +38,12 @@ parâmetros, targets, resultado e evidência. Os ensaios Autodesk estão pendent
 | Estações consecutivas com plataforma | Reconstruir o corredor e procurar pela feature line InicioEmbutimento. Conferir que ela acompanha o ponto na face nas estações que emitem P72. |
 | Perfil sem amostra EG | Confirmar que o muro mantém a contagem e cota do perfil e segue sem plataforma nesse trecho. |
 | EG sem perfil | Repetir o cenário já confirmado pelo usuário. Conferir plataforma horizontal, P500 na EG e Point Code em P72. |
+
+## Reteste H03
+
+| Cenário | Verificação |
+|---|---|
+| Perfil e EG, encontro externo a mais ou a menos de 2 m | Confirmar horizontalidade na cota do perfil, P500 sobre EG, código Top na plataforma e feature line InicioEmbutimento em P72. |
+| Perfil e EG sem encontro horizontal externo | Confirmar o muro na cota do perfil e ausência da plataforma nesse trecho. |
+| Apenas EG | Conferir o afastamento DistanciaPlataforma, com padrão de 2 m, e repetir o teste da feature line. |
+| Lados Left e Right | Conferir se a interseção horizontal está voltada para fora da face nos dois sentidos. |

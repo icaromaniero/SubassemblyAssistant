@@ -31,3 +31,9 @@ O usuário relatou abertura no SAC e Civil 3D e funcionamento da consulta EG a
 marcado e escalonamento excessivo com PerfilEmbutimento. O PKT individual e
 o build Autodesk não foram especificados. As correções H01 aguardam reteste,
 conforme a [matriz da r7e](R7E_AUTODESK_SCENARIOS.md).
+
+No retorno posterior da H02, o usuário confirmou a feature line
+InicioEmbutimento nos dois modos. Ele pediu plataforma horizontal no modo
+perfil e manutenção do afastamento padrão de 2 m no modo EG. A H03 aplica
+essa regra e aguarda reteste. A confirmação da H02 permanece geral, sem hash
+do exemplar individual ou build Autodesk.

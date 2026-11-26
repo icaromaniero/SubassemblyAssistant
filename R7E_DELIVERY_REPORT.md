@@ -178,3 +178,31 @@ sem conflitos. Há um aviso estático adicional sobre AP901 na expressão
 condicional de P72. A referência só é avaliada no ramo em que o perfil
 fornece AP901. A regressão passou com 67 testes unitários e 14 integrações,
 com duas integrações pendentes pelos fixtures históricos.
+
+## H03 — plataforma horizontal no modo perfil
+
+O usuário confirmou que a feature line InicioEmbutimento passou a ser gerada
+nos dois casos da H02. Pediu que a plataforma no modo PerfilEmbutimento
+permaneça horizontal, mesmo quando a largura difere de 2 m. A regra de
+afastamento por DistanciaPlataforma continua aplicável ao modo governado
+pela EG, com o valor padrão de 2 m. O retorno não veio associado ao hash
+de um PKT individual ou ao build Autodesk.
+
+No modo perfil, o modelo nativo SlopeToSurface consulta EG a 0% a partir da
+face, na cota de PerfilEmbutimento. O fluxo exige um encontro no sentido
+externo e uma largura positiva. P500 e P72 são emitidos à mesma cota e usam
+a largura encontrada. Sem encontro válido, o muro mantém o perfil e a
+plataforma fica ausente naquele trecho. O Point Code InicioEmbutimento
+continua em P72, CodigoP99 em P500 e Top no link da plataforma.
+
+A especificação H03 de 30 consultas
+mantém a busca EG da H02. O artefato e as evidências estão em
+`artifacts/r7e_h03/`. A H03 aguarda reteste Autodesk.
+
+O PKT H03 tem SHA-256
+`089cf35157315c0750915ad25aea280dae9c131904d3e2cf9d809d592eccdd58`.
+A comparação com a H02 confirmou o mesmo grafo, a busca EG preservada
+e o layout sem conflitos. A validação aprofundada passou com avisos
+de disponibilidade estática e reutilização de IDs herdados. Passaram
+67 testes unitários e 14 integrações, com duas integrações pendentes
+pelos fixtures históricos.

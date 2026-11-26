@@ -67,18 +67,17 @@ def profile_courses(exposed_height, block_height):
     return exposed, buried
 
 
-def profile_platform(profile_elevation, block_height, advance, surface, *, distance=2.0, direction=1):
-    """Local coordinates from P1, with elevation fixed by the profile at the wall."""
-    if (not all(map(isfinite, (profile_elevation, block_height, advance, distance)))
-            or block_height <= 0 or advance < 0 or distance <= 0 or direction not in (-1, 1)):
+def profile_platform(profile_elevation, block_height, advance, horizontal_hit, *, direction=1):
+    """Use an outward surface intersection at the profile elevation in local coordinates."""
+    if (not all(map(isfinite, (profile_elevation, block_height, advance)))
+            or block_height <= 0 or advance < 0 or direction not in (-1, 1)):
         raise EngineError('Invalid profile platform dimensions')
-    if not -MAX_STEPS*block_height <= profile_elevation < 0 or surface is None:
+    if not -MAX_STEPS*block_height <= profile_elevation < 0 or horizontal_hit is None:
         return None
     course, _ = profile_courses(-profile_elevation, block_height)
     face_x = direction*(course-1)*advance
-    outer_x = face_x+direction*distance
-    outer_y = surface(outer_x)
-    if outer_y is None or not isfinite(outer_y):
+    outer_x = horizontal_hit(face_x, profile_elevation, direction)
+    if outer_x is None or not isfinite(outer_x) or direction*(outer_x-face_x) <= 0.000001:
         return None
-    return PlatformSolution(course, (outer_x, outer_y), (face_x, profile_elevation),
+    return PlatformSolution(course, (outer_x, profile_elevation), (face_x, profile_elevation),
                             'E99' if direction < 0 else 'D99', None)
