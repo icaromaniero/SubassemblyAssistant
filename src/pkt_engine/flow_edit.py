@@ -217,3 +217,67 @@ def insert_flow_step(data, chart_path, source_path, label, template_data,
                                  doc.buffer[old.start:old.end], _used(doc),
                                  position, target, properties)
     return _splice(doc, chart, source, prop, label, fragment, [name], entry)
+
+
+def _decision(doc, node, used, condition, position, arms):
+    if node.tag != '{'+WF+'}FlowDecision' or NAME not in node.attributes or 'Condition' not in node.spans:
+        raise EngineError('Expected a named FlowDecision with native Condition attribute')
+    name = _allocate(used[NAME], node.attributes[NAME])
+    loc = _visual(doc, node, 'ShapeLocation')
+    width, height = _pair(_visual(doc, node, 'ShapeSize').text)
+    x, y = position
+    edits = [_value(doc, node, name, NAME), _value(doc, node, condition, 'Condition'),
+             _value(doc, loc, _point(position))]
+    for label, dx, (payload, entry) in zip(('true', 'false'), (0, width), arms):
+        prop = _property(doc, node, label)
+        child = doc.by_path[prop.children[0]]
+        connector = _visual(doc, node, CONNECTORS[label])
+        edits.extend([(child.start, child.end, payload),
+                      _value(doc, connector, _route((x+dx, y+height/2), entry))])
+    return _render(doc, node, edits), name, (x+width/2, y)
+
+
+def _decision_context(data, chart_path, source_path, label, template_data, template_chart,
+                      decision_path, step_paths):
+    doc, chart, source, prop = _selected(data, chart_path, source_path, label)
+    native = XmlDocument(template_data)
+    nodes = read_graph(template_data, template_chart).nodes
+    if not native.editable or any(path not in nodes for path in (decision_path, *step_paths)):
+        raise EngineError('Expected native decision and branch FlowSteps in the selected chart')
+    decision = nodes[decision_path]
+    steps = [nodes[path] for path in step_paths]
+    for node in (decision, *steps):
+        _compatible(node, prop)
+    old = doc.by_path[prop.children[0]]
+    join_name = old.text.strip() if old.tag == REFERENCE else old.attributes.get(NAME)
+    if not join_name:
+        raise EngineError(f'Convergence requires x:Name on {old.path}')
+    target = _pair(_visual(doc, source, CONNECTORS[label]).text.split()[-1])
+    positions = [_pair(n.text)[0] for n in doc.nodes if n.attributes.get(KEY) == 'ShapeLocation']
+    x = max(positions, default=target[0])+240
+    registration = _membership(doc, chart)
+    join = _reference(doc, registration, join_name)
+    return doc, chart, source, prop, native, decision, steps, old, join, target, x
+
+
+def insert_flow_decision(data, chart_path, source_path, label, template_data,
+                         template_chart, decision_path, condition, true_step_path,
+                         false_step_path, *, true_properties=None, false_properties=None):
+    """Insert two native branch steps converging on the original edge target."""
+    doc, chart, source, prop, native, decision, steps, old, join, target, x = _decision_context(
+        data, chart_path, source_path, label, template_data, template_chart,
+        decision_path, (true_step_path, false_step_path))
+    used = _used(doc)
+    arms = []
+    names = []
+    payloads = (doc.buffer[old.start:old.end], join)
+    for index, (step, payload, properties) in enumerate(zip(
+            steps, payloads, (true_properties, false_properties))):
+        next_exemplar = (native, _property(native, step, 'next'))
+        fragment, name, entry = _step(native, step, next_exemplar, payload, used,
+                                     (x+index*280, target[1]+120), target, properties)
+        arms.append((fragment, entry))
+        names.append(name)
+    fragment, name, entry = _decision(native, decision, used, condition,
+                                      (x+230, target[1]), arms)
+    return _splice(doc, chart, source, prop, label, fragment, [name, *names], entry)

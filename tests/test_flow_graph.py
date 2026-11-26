@@ -48,3 +48,32 @@ class FlowStepInsertionTests(unittest.TestCase):
         self.assertIn(b'<Action ActivityId="1" PointNumber="P1"/>', result)
         self.assertIn(b'<Action ActivityId="2" PointNumber="P2"/>', result)
         self.assertIn(b'<x:Reference>__ReferenceID2</x:Reference>', result)
+
+
+class FlowDecisionInsertionTests(unittest.TestCase):
+    def test_two_arms_converge_on_original_node(self):
+        from pkt_engine.flow_edit import insert_flow_decision
+        step = lambda name, target: (
+            f'<FlowStep x:Name="{name}"><View><Point x:Key="ShapeLocation">0,0</Point>'
+            '<Size x:Key="ShapeSize">20,10</Size><Point x:Key="ConnectorLocation">10,10 10,90</Point>'
+            f'</View><Action ActivityId="1"/><FlowStep.Next>{target}</FlowStep.Next></FlowStep>')
+        ref = '<x:Reference>__ReferenceID2</x:Reference>'
+        decision = ('<FlowDecision x:Name="__ReferenceID1" Condition="[True]"><View>'
+                    '<Point x:Key="ShapeLocation">0,30</Point><Size x:Key="ShapeSize">20,10</Size>'
+                    '<Point x:Key="TrueConnector">0,35 10,90</Point>'
+                    '<Point x:Key="FalseConnector">20,35 10,90</Point></View>'
+                    f'<FlowDecision.True><FlowStep x:Name="__ReferenceID2"/></FlowDecision.True>'
+                    f'<FlowDecision.False>{ref}</FlowDecision.False></FlowDecision>')
+        data = xml('<Flowchart.StartNode>'+step('__ReferenceID0', decision)
+                   +'</Flowchart.StartNode>'+ref)
+        r = insert_flow_decision(data, '/0/0', '/0/0/0/0', 'next', data, '/0/0',
+                                 '/0/0/0/0/2/0', '[False]', '/0/0/0/0', '/0/0/0/0')
+        graph = read_graph(r, '/0/0')
+        self.assertEqual(graph.diagnostics, [])
+        new = next(n for n in graph.nodes.values() if n.attributes.get('Condition') == '[False]')
+        branches = [e for e in graph.edges if e.source == new.path]
+        self.assertEqual({e.label for e in branches}, {'true', 'false'})
+        self.assertEqual(len({e.target for e in branches}), 2)
+        joins = [e.target for e in graph.edges if e.source in {b.target for b in branches}]
+        self.assertEqual(len(set(joins)), 1)
+        self.assertEqual(graph.nodes[joins[0]].attributes['Condition'], '[True]')
