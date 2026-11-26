@@ -1,7 +1,8 @@
 # Matriz de homologação da r7e experimental
 
 Registrar por execução o PKT e seu SHA-256, o build do SAC ou Civil 3D,
-parâmetros, targets, resultado e evidência. Os ensaios Autodesk estão pendentes.
+parâmetros, targets, resultado e evidência. Os resultados relatados estão
+registrados por revisão nas seções abaixo.
 
 | Cenário | Preparação | Resultado esperado |
 |---|---|---|
@@ -87,3 +88,17 @@ diferença entre P72 e a base do muro e verificar o mínimo de 0,40 m ou
 Verificar também o fallback por altura fixa. Próximo ao limite de
 30 blocos, registrar se a capacidade do fluxo é suficiente para o
 embutimento calculado.
+
+
+### Resultado informado pelo usuário em 26/11/2026
+
+Arquivo identificado pelo contexto como `SoloReforcado_Aterro_r7e_30_H07_EXPERIMENTAL.pkt`.
+SHA-256 do exemplar entregue `0b74b5abf0277591757fc016d49ed2ebc7a097837161549068a9e6c11d386214`.
+
+| Ensaio no Civil 3D | Resultado informado |
+| --- | --- |
+| Embutimento no modo somente EG | Funcionamento confirmado. |
+| Comparação entre as duas superfícies | Definição do talude de escavação confirmada. |
+
+Evidência enviada na conversa em vista do corredor e em seção.
+Build, parâmetros da estação e valores medidos não foram informados.

@@ -78,12 +78,12 @@ Base atual fornecida: `SoloReforcado_Aterro.pkt`, SHA-256
 Os experimentais de 3 e 30 degraus foram gerados com a mesma especificação
 paramétrica, passaram na validação aprofundada e têm layout idempotente.
 Consulte o [relatório de entrega](R7E_DELIVERY_REPORT.md) e a
-[matriz Autodesk](docs/R7E_AUTODESK_SCENARIOS.md). A etapa pendente é abrir,
-salvar e reabrir no SAC, conferir o preview e ensaiar o Civil 3D.
+[matriz Autodesk](docs/R7E_AUTODESK_SCENARIOS.md).
 
-A H05 separa o início do embutimento em P72 da emissão da plataforma no
-modo perfil. O término na EG e a feature line estão pendentes de reteste
-no Civil 3D.
+O usuário confirmou no Civil 3D a plataforma com target de elevação na
+H06. Na H07, confirmou o embutimento no modo somente EG e a comparação
+entre as duas superfícies para definir o talude de escavação. Os demais
+cenários permanecem com o estado registrado na matriz.
 
 ## Integração futura com Subassembly Assistant
 

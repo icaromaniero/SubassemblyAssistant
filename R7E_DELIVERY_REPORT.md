@@ -309,4 +309,12 @@ A validação aprofundada passou com a mesma contagem de avisos da H06
 e layout sem conflitos. Passaram 70 testes unitários e 14 de integração,
 com dois testes históricos pulados por falta do manifesto local.
 Os casos numéricos de EG verificaram o mínimo e o complemento por
-meias alturas nos dois lados. A H07 aguarda o reteste no Civil 3D.
+meias alturas nos dois lados.
+
+Em 26/11/2026, o usuário confirmou no Civil 3D que o embutimento no modo
+somente EG da H07 funcionou corretamente e que a comparação entre as duas
+superfícies definiu corretamente o talude de escavação. O relato inclui
+uma vista do corredor e uma seção. Build Autodesk, parâmetros da estação
+e medições do embutimento não foram informados. O registro se aplica aos
+cenários relatados. A confirmação da plataforma com target de elevação
+permanece registrada na H06.
