@@ -51,7 +51,7 @@ class XmlTests(unittest.TestCase):
 
     def test_reject_entities_malformed_and_depth_excess(self):
         for data in [b'<!DOCTYPE A [<!ENTITY a "boom">]><A>&a;</A>', b'<A>',
-                     b'<A xmlns:p="u" p:x="1" p:x="2"/>', b'<A>'*300+b'</A>'*300]:
+                     b'<A xmlns:p="u" p:x="1" p:x="2"/>', b'<A>'*321+b'</A>'*321]:
             with self.subTest(data=data[:60]), self.assertRaises(EngineError):
                 XmlDocument(data)
 

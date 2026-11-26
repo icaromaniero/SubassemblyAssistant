@@ -72,8 +72,8 @@ def analyze_availability(data, chart_path, definitions, uses, *, initial=(), kno
 def analyze_native_availability(data, chart_path):
     """Infer literal geometry and known VB symbol uses for simple SAC steps.
 
-    Nested workflows and sequences contribute known symbols but are opaque to
-    transfer. Arbitrary VB names, methods and computed IDs are outside coverage.
+    Direct Sequence activities transfer in order. Other nested workflows are opaque.
+    Arbitrary VB names, methods and computed IDs are outside coverage.
     """
     doc = XmlDocument(data)
     graph = read_graph(data, chart_path)
@@ -97,6 +97,10 @@ def analyze_native_availability(data, chart_path):
         if ref['kind'] != 'xaml':
             records[ref['path']].add(_symbol(ref['kind'], ref['target']))
     for node in doc.nodes:
+        if node.tag == '{'+SAC+'}SetMarkPointActivity':
+            target = node.attributes.get('PointNumber', '')
+            if re.fullmatch(r'A?P\d+', target, re.I):
+                records[node.path].add(_symbol('point', target))
         key = node.attributes.get('{'+XAML+'}Key', '')
         kind = {'IntersectionLinkPointSlope_FirstLink': 'link',
                 'IntersectionLinkPointSlope_Point': 'point'}.get(key)
@@ -131,11 +135,25 @@ def analyze_native_availability(data, chart_path):
         for child in indexed_children[node.path]:
             collect(child, path)
 
+    def ordered_actions(node):
+        if node.tag == '{'+WF+'}Sequence':
+            for child in indexed_children[node.path]:
+                yield from ordered_actions(child)
+        elif node.tag.startswith('{'+SAC+'}') and '.' not in local(node.tag):
+            yield node
+
     for path, node in graph.nodes.items():
         if local(node.tag) == 'FlowDecision':
             collect_expression(node.attributes.get('Condition', ''), path)
-        for action in indexed_children[path]:
-            if action.tag.startswith('{'+SAC+'}'):
-                definitions[path] = _definitions(action)
+        required = uses[path]
+        available = set()
+        for child in indexed_children[path]:
+            for action in ordered_actions(child):
+                uses[path] = set()
                 collect(action, path)
+                required.update(uses[path] - available)
+                available.update(_definitions(action))
+        uses[path] = required
+        if available:
+            definitions[path] = available
     return analyze_availability(data, chart_path, definitions, uses, initial=initial, known=known)

@@ -2,7 +2,7 @@
 import re
 
 from .editing import escape
-from .activity_factory import argument_edits, requested_identifier, variable_binding_edits
+from .activity_factory import argument_edits, qualify_fragment, requested_identifier, variable_binding_edits
 from .errors import EngineError
 from .flow_graph import EDGES, read_graph
 from .xml_index import SAC, WF, XAML, XmlDocument, local
@@ -152,7 +152,7 @@ def _splice(doc, chart, source, prop, label, fragment, names, first_entry):
 
 
 def _step(doc, step, next_exemplar, payload, used, position, target, properties=None,
-          activity_exemplar=None, arguments=None, identifiers=None):
+          activity_exemplar=None, arguments=None, identifiers=None, group=None):
     if step.tag != '{'+WF+'}FlowStep' or NAME not in step.attributes:
         raise EngineError('Expected a named native FlowStep')
     name = _allocate(used[NAME], step.attributes[NAME])
@@ -173,11 +173,31 @@ def _step(doc, step, next_exemplar, payload, used, position, target, properties=
             action = node
     if action is None:
         raise EngineError(f'Missing activity at {step.path}')
-    action_doc, action_node = activity_exemplar or (doc, action)
-    if activity_exemplar:
-        if not action_node.tag.startswith('{'+SAC+'}') or '.' in local(action_node.tag):
-            raise EngineError('Expected a native SAC activity')
-        _compatible(action_node, action)
+    if group is None:
+        action_doc, action_node = activity_exemplar or (doc, action)
+        rendered = _render_action(action_doc, action_node, action, used, properties, arguments, identifiers,
+                                  native_override=activity_exemplar is not None)
+    else:
+        seq_doc, exemplar, items, title = group
+        activities = [_render_action(*item['activity_exemplar'], exemplar, used,
+                                     item.get('properties'), item.get('arguments'),
+                                     item.get('identifiers'), native_override=True)
+                      for item in items]
+        rendered = _sequence_shell(seq_doc, exemplar, action, activities, title)
+    edits.append((action.start, action.end, rendered))
+    if next_prop is None:
+        edits.append((step.text_end, step.text_end,
+                      _wrap(*next_exemplar, payload)))
+    else:
+        child = doc.by_path[next_prop.children[0]]
+        edits.append((child.start, child.end, payload))
+    return _render(doc, step, edits), name, (position[0]+size[0]/2, position[1])
+
+
+def _render_action(action_doc, action_node, context, used, properties=None, arguments=None, identifiers=None,
+                   *, native_override=False, preserved_id=None):
+    if native_override and (not action_node.tag.startswith('{'+SAC+'}') or '.' in local(action_node.tag)):
+        raise EngineError('Expected a native SAC activity')
     for child in action_doc.nodes:
         if child.path.startswith(action_node.path+'/') and (NAME in child.attributes or
                 'ActivityId' in child.attributes or child.tag == REFERENCE):
@@ -196,9 +216,9 @@ def _step(doc, step, next_exemplar, payload, used, position, target, properties=
             else:
                 changes[key] = _allocate(used['geometry'], value)
         elif key == 'ActivityId':
-            changes[key] = _allocate(used['ActivityId'], value)
+            changes[key] = preserved_id if preserved_id is not None else _allocate(used['ActivityId'], value)
         elif key == NAME:
-            raise EngineError(f'Named activity requires subgraph cloning at {action.path}')
+            raise EngineError(f'Named activity requires subgraph cloning at {action_node.path}')
     if set(identifiers)-changes.keys():
         raise EngineError('Requested identifier lacks a native property')
     for key, value in (properties or {}).items():
@@ -209,14 +229,82 @@ def _step(doc, step, next_exemplar, payload, used, position, target, properties=
     action_edits = [_value(action_doc, action_node, value, key) for key, value in changes.items()]
     action_edits.extend(argument_edits(action_doc, action_node, arguments or {}))
     action_edits.extend(variable_binding_edits(action_doc, action_node, properties or {}))
-    edits.append((action.start, action.end, _render(action_doc, action_node, action_edits)))
-    if next_prop is None:
-        edits.append((step.text_end, step.text_end,
-                      _wrap(*next_exemplar, payload)))
-    else:
-        child = doc.by_path[next_prop.children[0]]
-        edits.append((child.start, child.end, payload))
-    return _render(doc, step, edits), name, (position[0]+size[0]/2, position[1])
+    rendered = _render(action_doc, action_node, action_edits)
+    if native_override and any(context.namespaces.get(key) != value
+                               for key, value in action_node.namespaces.items()):
+        # Keep the original template prefix bindings local to the cloned activity.
+        opener = action_node.start_end - action_node.start
+        opener += sum(len(value) - (end-start) for start, end, value in action_edits
+                      if end <= action_node.start_end)
+        lexical = XmlDocument(qualify_fragment(rendered, opener, action_node.namespaces))
+        rendered = lexical.buffer
+    return rendered
+
+
+def _sequence_shell(doc, native, context, fragments, title=None):
+    if native.tag != '{'+WF+'}Sequence' or native.self_closing or NAME in native.attributes:
+        raise EngineError('Expected an explicit native Sequence shell without x:Name')
+    _compatible(native, context)
+    observed = [doc.by_path[p] for p in native.children
+                if not local(doc.by_path[p].tag).startswith('WorkflowViewStateService.')]
+    if not observed or any('.' in local(child.tag) for child in observed):
+        raise EngineError('Sequence shell must demonstrate directly serialized activities')
+    edits = [(child.start, child.end, b'') for child in observed]
+    edits.append((native.text_end, native.text_end, b''.join(fragments)))
+    if title is not None:
+        if 'DisplayName' not in native.spans:
+            raise EngineError('Sequence shell must expose a native DisplayName')
+        edits.append(_value(doc, native, title, 'DisplayName'))
+    return _render(doc, native, edits)
+
+
+def _by_activity_id(doc, identifier):
+    matches = [n for n in doc.nodes if n.tag.startswith('{'+SAC+'}')
+               and n.attributes.get('ActivityId') == identifier]
+    if not doc.editable or len(matches) != 1:
+        raise EngineError(f'Expected unique ActivityId {identifier} in UTF-8 SAC XAML')
+    return matches[0]
+
+
+def remove_sequence_activity(data, identifier):
+    doc = XmlDocument(data)
+    node = _by_activity_id(doc, identifier)
+    if doc.by_path[node.parent].tag != '{'+WF+'}Sequence':
+        raise EngineError('Removal requires a direct Sequence activity')
+    return _apply(data, [(node.start, node.end, b'')])
+
+
+def replace_native_activity(data, identifier, action):
+    doc = XmlDocument(data)
+    old = _by_activity_id(doc, identifier)
+    new_doc, new_node = action['activity_exemplar']
+    if old.tag != new_node.tag or 'ActivityId' not in new_node.spans:
+        raise EngineError('Replacement must keep the native activity class and ActivityId property')
+    original_without = XmlDocument(_apply(data, [(old.start, old.end, b'')]))
+    replacement = _render_action(new_doc, new_node, old, _used(original_without),
+                                 action.get('properties'), action.get('arguments'), action.get('identifiers'),
+                                 native_override=True, preserved_id=identifier)
+    return _apply(data, [(old.start, old.end, replacement)])
+
+
+def move_sequence_activity(data, identifier, after, seq_doc, native, title, *, retarget_mark=False):
+    doc = XmlDocument(data)
+    source, target = _by_activity_id(doc, identifier), _by_activity_id(doc, after)
+    if source.path == target.path or doc.by_path[source.parent].tag != '{'+WF+'}Sequence':
+        raise EngineError('Move requires an activity in a Sequence and a distinct target')
+    target_parent = doc.by_path[target.parent]
+    if target_parent.tag != '{'+WF+'}FlowStep':
+        raise EngineError('Move target must be the direct activity of a FlowStep')
+    _compatible(source, target)
+    moved = data[source.start:source.end]
+    if retarget_mark:
+        point = target.attributes.get('PointNumber', '')
+        if (source.tag != '{'+SAC+'}SetMarkPointActivity' or 'PointNumber' not in source.spans
+                or not re.fullmatch(r'A?P[0-9]+', point)):
+            raise EngineError('Mark retargeting requires a native mark and literal destination point')
+        moved = _render(doc, source, [_value(doc, source, point, 'PointNumber')])
+    wrapped = _sequence_shell(seq_doc, native, target, [data[target.start:target.end], moved], title)
+    return _apply(data, [(source.start, source.end, b''), (target.start, target.end, wrapped)])
 
 
 def insert_flow_step(data, chart_path, source_path, label, template_data,
@@ -248,7 +336,7 @@ def insert_flow_step(data, chart_path, source_path, label, template_data,
     return _splice(doc, chart, source, prop, label, fragment, [name], entry)
 
 
-def _decision(doc, node, used, condition, position, arms):
+def _decision(doc, node, used, condition, position, arms, labels=None):
     if node.tag != '{'+WF+'}FlowDecision' or NAME not in node.attributes or 'Condition' not in node.spans:
         raise EngineError('Expected a named FlowDecision with native Condition attribute')
     name = _allocate(used[NAME], node.attributes[NAME])
@@ -257,6 +345,14 @@ def _decision(doc, node, used, condition, position, arms):
     x, y = position
     edits = [_value(doc, node, name, NAME), _value(doc, node, condition, 'Condition'),
              _value(doc, loc, _point(position))]
+    for key, value in (labels or {}).items():
+        if key == 'display_name':
+            if 'DisplayName' not in node.spans:
+                raise EngineError('Expected an observed FlowDecision DisplayName')
+            edits.append(_value(doc, node, value, 'DisplayName'))
+        else:
+            slot = _visual(doc, node, {'true_label':'TrueLabel','false_label':'FalseLabel'}[key])
+            edits.append(_value(doc, slot, value))
     for label, dx, (payload, entry) in zip(('true', 'false'), (0, width), arms):
         prop = _property(doc, node, label)
         child = doc.by_path[prop.children[0]]
@@ -455,7 +551,7 @@ def clone_subgraph(data, chart_path, source_path, label, template_data,
 def insert_progressive_decisions(data, chart_path, source_path, label, template_data,
                                  template_chart, decision_path, step_path, queries, *,
                                  fallback_properties=None, actions=None, fallback_action=None,
-                                 preparations=None):
+                                 preparations=None, fallback_target=None, decision_labels=None, guards=None):
     """Try queries in order. First True and the final False converge at the old target.
 
     Each query is a pair of a native Condition expression and activity overrides.
@@ -474,10 +570,21 @@ def insert_progressive_decisions(data, chart_path, source_path, label, template_
     next_exemplar = (native, _property(native, step, 'next'))
     used = _used(doc)
     y = target[1]
-    fragment, name, entry = _step(native, step, next_exemplar, join, used,
-                                  (x+310, y+140*len(queries)), target,
+    fallback = join
+    fallback_point = target
+    if fallback_target is not None:
+        nodes = [n for n in read_graph(data, chart_path).nodes.values() if n.attributes.get(NAME) == fallback_target]
+        if len(nodes) != 1:
+            raise EngineError('Fallback must name a unique existing Flowchart node')
+        fallback = _reference(doc, _membership(doc, chart), fallback_target)
+        left, top = _pair(_visual(doc, nodes[0], 'ShapeLocation').text)
+        width, _ = _pair(_visual(doc, nodes[0], 'ShapeSize').text)
+        fallback_point = left+width/2, top
+    fragment, name, entry = _step(native, step, next_exemplar, fallback, used,
+                                  (x+310, y+140*len(queries)), fallback_point,
                                   **(fallback_action or {'properties': fallback_properties}))
     false_arm = (fragment, entry)
+    false_name = name
     names = [name]
     for i in reversed(range(len(queries))):
         condition, _ = queries[i]
@@ -485,12 +592,23 @@ def insert_progressive_decisions(data, chart_path, source_path, label, template_
         action, action_name, action_entry = _step(native, step, next_exemplar, payload, used,
                                                    (x, y+140*i+100), target, **actions[i])
         fragment, name, entry = _decision(native, decision, used, condition,
-                                          (x+340, y+140*i), ((action, action_entry), false_arm))
+                                          (x+340, y+140*i), ((action, action_entry), false_arm),
+                                          labels=decision_labels[i] if decision_labels else None)
         names.extend((name, action_name))
+        if guards and guards[i] is not None:
+            guard, work, labels = guards[i]
+            work_fragment, work_name, work_entry = _step(
+                native, step, next_exemplar, fragment, used,
+                (x+340, y+140*i-40), entry, **work)
+            skip = _reference(doc, _membership(doc, chart), false_name), false_arm[1]
+            fragment, name, entry = _decision(native, decision, used, guard,
+                (x+340, y+140*i-80), ((work_fragment, work_entry), skip), labels)
+            names.extend((work_name, name))
         for j, prepare in reversed(tuple(enumerate(preparations[i]))):
             fragment, name, entry = _step(native, step, next_exemplar, fragment, used,
                                           (x+340, y+140*i-40*(len(preparations[i])-j)), entry,
                                           **prepare)
             names.append(name)
         false_arm = (fragment, entry)
+        false_name = name
     return _splice(doc, chart, source, prop, label, fragment, names, entry)

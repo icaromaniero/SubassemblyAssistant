@@ -570,6 +570,9 @@
                 },
                 "decision": {
                   "$ref": "#/$defs/path"
+                },
+                "sequence": {
+                  "$ref": "#/$defs/path"
                 }
               },
               "required": [
@@ -638,6 +641,10 @@
               },
               "minItems": 1,
               "maxItems": 12
+            },
+            "fallback_target": {
+              "type": "string",
+              "minLength": 1
             }
           },
           "required": [
@@ -936,6 +943,79 @@
             "name"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "remove_sequence_activity"
+            },
+            "activity_id": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "required": [
+            "op",
+            "activity_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "replace_native_activity"
+            },
+            "activity_id": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "activity": {
+              "$ref": "#/$defs/activity"
+            }
+          },
+          "required": [
+            "op",
+            "activity_id",
+            "activity"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "move_sequence_activity"
+            },
+            "activity_id": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "after": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "sequence_template": {
+              "type": "string",
+              "minLength": 1
+            },
+            "display_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retarget_mark": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "activity_id",
+            "after",
+            "sequence_template",
+            "display_name"
+          ]
         }
       ]
     },
@@ -947,7 +1027,19 @@
           "minLength": 1
         },
         "success": {
-          "$ref": "#/$defs/activity"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/activity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/activity"
+              },
+              "minItems": 1,
+              "maxItems": 12
+            }
+          ]
         },
         "prepare": {
           "type": "array",
@@ -956,6 +1048,52 @@
           },
           "minItems": 1,
           "maxItems": 12
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "true_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "false_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "guard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "condition",
+            "prepare"
+          ],
+          "properties": {
+            "condition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prepare": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/activity"
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "display_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "true_label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "false_label": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       },
       "required": [

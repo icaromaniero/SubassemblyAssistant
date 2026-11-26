@@ -7,7 +7,7 @@ import re
 from .errors import EngineError
 from .parametric_geometry import numbered_code
 
-PLACEHOLDER = re.compile(r'\{\{([A-Za-z_]\w*)\}\}')
+PLACEHOLDER = re.compile(r'\{\{([A-Za-z_]\w*)(?::0([1-9]|1[0-2]))?\}\}')
 MAX_EXPANDED = 512
 
 
@@ -107,7 +107,7 @@ def expand_operations(operations):
                 name = match[1]
                 if name not in indexes:
                     raise EngineError(f'Unknown repetition index: {name}')
-                return str(indexes[name])
+                return str(indexes[name]).zfill(int(match[2] or 0))
             return PLACEHOLDER.sub(substitute, value)
         if isinstance(value, list):
             return [render(element, indexes) for element in value]

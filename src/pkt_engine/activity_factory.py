@@ -36,6 +36,21 @@ def native_arguments(doc, node):
             if len(defaults) != 1 or len(defaults[0].children) != 1 or 'DefaultValue' in arguments:
                 raise EngineError(f'Ambiguous InternalVariableDefine.DefaultValue at {node.path}')
             arguments['DefaultValue'] = doc.by_path[defaults[0].children[0]]
+    if node.tag == '{'+SAC+'}SetVariableValue':
+        for role in ('VariableName', 'VariableValue'):
+            fields = [doc.by_path[p] for p in node.children if doc.by_path[p].tag == node.tag+'.'+role]
+            if fields:
+                if len(fields) != 1 or len(fields[0].children) != 1 or role in arguments:
+                    raise EngineError(f'Ambiguous SetVariableValue.{role} at {node.path}')
+                arguments[role] = doc.by_path[fields[0].children[0]]
+    if node.tag == '{'+SAC+'}CreatePoint':
+        fields = [doc.by_path[p] for p in node.children if doc.by_path[p].tag == node.tag+'.PointCodes']
+        if len(fields) == 1 and len(fields[0].children) == 1:
+            listing = doc.by_path[fields[0].children[0]]
+            if local(listing.tag) == 'List' and len(listing.children) == 1:
+                item = doc.by_path[listing.children[0]]
+                if item.tag == '{'+WF+'}InArgument' and item.attributes.get(TYPE_ARGUMENTS) == 'x:String':
+                    arguments['PointCodes'] = item
     return arguments
 
 
@@ -45,7 +60,11 @@ def argument_edits(doc, node, values):
     edits = []
     for key, value in values.items():
         arg = arguments.get(key)
-        if (arg is None or arg.tag != '{'+WF+'}InArgument' or not arg.attributes.get(TYPE_ARGUMENTS)
+        binding = key == 'VariableName' and node.tag == '{'+SAC+'}SetVariableValue'
+        expected = 'OutArgument' if binding else 'InArgument'
+        if binding and not re.fullmatch(r'\[[A-Za-z_][A-Za-z_0-9]*\]', value):
+            raise EngineError('VariableName requires a native [identifier] binding')
+        if (arg is None or arg.tag != '{'+WF+'}'+expected or not arg.attributes.get(TYPE_ARGUMENTS)
                 or arg.self_closing or arg.children or b'<' in doc.buffer[arg.start_end:arg.text_end]):
             raise EngineError(f'Argument {key} requires a populated native InArgument model')
         edits.append((arg.start_end, arg.text_end, escape(value)))
@@ -118,23 +137,28 @@ def _qualified_span(data, node, name):
     return node.spans[name]
 
 
+def qualify_fragment(source, opener_length, namespaces):
+    """Copy lexical namespace bindings when a fragment changes context."""
+    existing_declarations = {match.decode() for match in re.findall(
+        br'\sxmlns(?::([A-Za-z_][\w.-]*))?\s*=', source[:opener_length])}
+    declarations = b''.join(b' xmlns'+(b':'+p.encode() if p else b'')+b'="'+escape(u,True)+b'"'
+                            for p,u in sorted(namespaces.items())
+                            if p != 'xml' and p not in existing_declarations)
+    opener = opener_length-1
+    if source[:opener].rstrip().endswith(b'/'):
+        opener = source.rfind(b'/',0,opener)
+    if opener < 0:
+        raise EngineError('Invalid template fragment')
+    return source[:opener]+declarations+source[opener:]
+
+
 def _render(template, package, properties, arguments, identifiers):
     if not isinstance(properties,dict) or any(not isinstance(k,str) or not isinstance(v,str) for k,v in properties.items()):
         raise EngineError('Properties must be string pairs')
     source = template.xml
     # Namespace declarations are copied from the source lexical scope, not
     # invented; the fragment can then be parsed independently.
-    existing_declarations = {match.decode() for match in re.findall(
-        br'\sxmlns(?::([A-Za-z_][\w.-]*))?\s*=', source[:template.start_tag_length])}
-    declarations = b''.join(b' xmlns'+(b':'+p.encode() if p else b'')+b'="'+escape(u,True)+b'"'
-                            for p,u in sorted(template.namespaces.items())
-                            if p != 'xml' and p not in existing_declarations)
-    opener = template.start_tag_length-1
-    if source[:opener].rstrip().endswith(b'/'):
-        opener = source.rfind(b'/',0,opener)
-    if opener < 0:
-        raise EngineError('Invalid template fragment')
-    source = source[:opener]+declarations+source[opener:]
+    source = qualify_fragment(source, template.start_tag_length, template.namespaces)
     doc = XmlDocument(source)
     node = doc.nodes[0]
     if node.tag != '{'+SAC+'}'+template.kind:

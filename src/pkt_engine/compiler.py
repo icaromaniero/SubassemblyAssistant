@@ -9,7 +9,8 @@ from .activity_factory import extract_template, insert_activity
 from .editing import patch_xml
 from .errors import EngineError
 from .flow_analysis import analyze_native_availability
-from .flow_edit import insert_flow_step, insert_flow_decision, insert_progressive_decisions
+from .flow_edit import (insert_flow_step, insert_flow_decision, insert_progressive_decisions,
+                        move_sequence_activity, remove_sequence_activity, replace_native_activity)
 from .flow_layout import organize_flowchart, inspect_layout
 from .native_declarations import apply_declaration
 from .package import Package
@@ -143,6 +144,21 @@ def compile_specification(spec, directory):
                     source, _, node = templates[operation['template']]
                     model = documents[source], node
                 updates = apply_declaration(current.entries, member, operation, model)
+            elif op == 'remove_sequence_activity':
+                updates = {member: remove_sequence_activity(data, operation['activity_id'])}
+            elif op == 'replace_native_activity':
+                action = operation['activity']
+                template(action['template'])
+                updates = {member: replace_native_activity(data, operation['activity_id'],
+                                                           _native_action(action, templates, documents))}
+            elif op == 'move_sequence_activity':
+                alias = operation['sequence_template']
+                if alias not in templates:
+                    raise EngineError(f'Unknown Sequence template {alias}')
+                owner, _, node = templates[alias]
+                updates = {member: move_sequence_activity(data, operation['activity_id'], operation['after'],
+                                                          documents[owner], node, operation['display_name'],
+                                                          retarget_mark=operation.get('retarget_mark', False))}
             elif op == 'activity':
                 action = operation['activity']
                 rendered = insert_activity(current, template(action['template']), operation['sequence'],
@@ -187,12 +203,35 @@ def compile_specification(spec, directory):
                     preparations = [[prepared(action) for action in case.get('prepare', [])]
                                     for case in candidates]
                     preparations[0][:0] = [prepared(action) for action in operation.get('prepare', [])]
+                    native = documents[model['package']]
+                    shell = native.by_path.get(model.get('sequence'))
+                    def group(items):
+                        if shell is None:
+                            raise EngineError('Grouped activities require models.sequence')
+                        labels = [item.get('properties', {}).get('DisplayName') for item in items]
+                        return {'group': (native, shell, items, next((label for label in labels if label), None))}
+
+                    successes = [group([prepared(action) for action in case['success']])
+                                 if isinstance(case['success'], list) else prepared(case['success'])
+                                 for case in candidates]
+                    if shell is not None:
+                        preparations = [[group(items)] if items else [] for items in preparations]
+                    guarded = []
+                    for case in candidates:
+                        guard = case.get('guard')
+                        if guard is None:
+                            guarded.append(None)
+                            continue
+                        guarded.append((guard['condition'], group([prepared(a) for a in guard['prepare']]),
+                                        {k:guard[k] for k in ('display_name','true_label','false_label') if k in guard}))
                     edited = insert_progressive_decisions(
                         *flow, model['decision'], model['step'],
                         [(case['condition'], None) for case in candidates],
-                        actions=[prepared(case['success']) for case in candidates],
+                        decision_labels=[{k:case[k] for k in ('display_name','true_label','false_label') if k in case}
+                                         for case in candidates],
+                        actions=successes,
                         fallback_action=prepared(fallback),
-                        preparations=preparations)
+                        preparations=preparations, fallback_target=operation.get('fallback_target'), guards=guarded)
                 updates = {member: edited}
             record['edited_members'] = sorted(name for name, content in updates.items()
                                               if content != current.entries[name])
