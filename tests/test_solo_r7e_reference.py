@@ -75,6 +75,21 @@ class SoloR7eReferenceTests(unittest.TestCase):
         self.assertEqual(select_platform(faces, lambda _: next(elevations), 3, 'D99').step, 2)
         self.assertEqual(next(elevations), -2.5)
 
+    def test_eg_hit_credits_buried_part_and_adds_half_courses(self):
+        from engineering.solo_reforcado_r7e import profile_courses
+
+        faces = [Face(i * 0.15, -i-1, -i) for i in range(12)]
+        for elevation, expected in ((-0.9, (1, 1)), (-5.5, (6, 1)), (-11.9, (12, 3))):
+            for side in (-1, 1):
+                with self.subTest(elevation=elevation, side=side):
+                    hit = select_platform(faces, lambda _: elevation, 4, 'P99', direction=side)
+                    height = -hit.p72[1]
+                    exposed, buried = profile_courses(height, 1)
+                    self.assertEqual((exposed, buried), expected)
+                    self.assertEqual(hit.step, exposed)
+                    self.assertGreaterEqual(exposed + buried / 2 - height,
+                                            minimum_embedment(height) - 1e-9)
+
     def test_profile_credits_buried_part_of_crossing_course(self):
         from engineering.solo_reforcado_r7e import profile_courses
         self.assertEqual(profile_courses(5.1, 1), (6, 0))

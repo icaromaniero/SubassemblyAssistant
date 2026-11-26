@@ -287,3 +287,26 @@ O Flowchart ficou sem conflitos e o caminho sem encontro continua
 chegando ao Mark Point em P72. Somente o membro XAML mudou.
 Passaram 69 testes unitários e 14 de integração, com dois ensaios
 históricos pulados por falta do manifesto local.
+
+## H07 — embutimento com target somente EG
+
+O usuário confirmou que a plataforma com target de elevação funcionou na
+H06 e reportou perda do embutimento ao voltar ao modo somente EG.
+A busca nova preenchia R7eDegrau e a cota da interseção. As decisões que
+dimensionavam a face continuavam dependendo dos AP902–AP931 da busca antiga.
+
+A H07 aplica, quando há um degrau EG
+selecionado, as mesmas regras de contagem usadas no modo perfil. A cota
+de P72 é a referência, com mínimo de 0,40 m ou 10% da altura útil,
+desconto da parte enterrada do último bloco inteiro e complemento por
+meias alturas. A busca, a largura da plataforma e o caminho de altura
+fixa foram preservados. O limite existente de 30 blocos total pode
+restringir o embutimento próximo da altura máxima.
+
+PKT H07 em `artifacts/r7e_h07/`. SHA-256
+`0b74b5abf0277591757fc016d49ed2ebc7a097837161549068a9e6c11d386214`.
+A validação aprofundada passou com a mesma contagem de avisos da H06
+e layout sem conflitos. Passaram 70 testes unitários e 14 de integração,
+com dois testes históricos pulados por falta do manifesto local.
+Os casos numéricos de EG verificaram o mínimo e o complemento por
+meias alturas nos dois lados. A H07 aguarda o reteste no Civil 3D.

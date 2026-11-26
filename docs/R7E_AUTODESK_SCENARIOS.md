@@ -75,3 +75,15 @@ Reaplicar os cenários da H05 ao PKT H06. Priorizar a estação da imagem em
 que a EG cruza a horizontal e a plataforma ainda estava ausente. Ensaiar
 o lado espelhado e uma seção com EG apenas para o lado interno. Neste
 último caso, espera-se P72 com InicioEmbutimento e ausência da plataforma.
+
+## Reteste H07
+
+Na H06, o usuário confirmou a plataforma com target de elevação e
+reportou perda das regras de embutimento ao retornar ao modo somente EG.
+Na H07, retestar os dois modos na mesma seção. Para somente EG, medir a
+diferença entre P72 e a base do muro e verificar o mínimo de 0,40 m ou
+10% da altura útil, o que for maior. Conferir se a parte enterrada do
+último bloco inteiro é descontada antes de incluir meias alturas.
+Verificar também o fallback por altura fixa. Próximo ao limite de
+30 blocos, registrar se a capacidade do fluxo é suficiente para o
+embutimento calculado.
