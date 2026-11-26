@@ -47,3 +47,11 @@ parâmetros, targets, resultado e evidência. Os ensaios Autodesk estão pendent
 | Perfil e EG sem encontro horizontal externo | Confirmar o muro na cota do perfil e ausência da plataforma nesse trecho. |
 | Apenas EG | Conferir o afastamento DistanciaPlataforma, com padrão de 2 m, e repetir o teste da feature line. |
 | Lados Left e Right | Conferir se a interseção horizontal está voltada para fora da face nos dois sentidos. |
+
+## Reteste H04
+
+| Cenário | Verificação |
+|---|---|
+| Perfil com encontro horizontal externo na EG | O encontro define a largura, mesmo se diferente de 2 m. A plataforma permanece horizontal e P72 emite InicioEmbutimento. |
+| Perfil sem encontro externo ou sem EG | Na mesma estação que perdeu a plataforma na H03, confirmar plataforma horizontal na cota do perfil, largura DistanciaPlataforma e código InicioEmbutimento em P72. |
+| Somente EG | Repetir o afastamento DistanciaPlataforma com padrão de 2 m e conferir a feature line. |

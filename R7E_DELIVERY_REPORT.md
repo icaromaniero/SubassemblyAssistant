@@ -206,3 +206,28 @@ e o layout sem conflitos. A validação aprofundada passou com avisos
 de disponibilidade estática e reutilização de IDs herdados. Passaram
 67 testes unitários e 14 integrações, com duas integrações pendentes
 pelos fixtures históricos.
+
+## H04 — contingência da plataforma no modo perfil
+
+O usuário relatou ausência da plataforma e de InicioEmbutimento no modo
+perfil da H03. Nessa versão, ambos dependiam do retorno da interseção
+horizontal nativa com EG. O relato de campo não identifica se a ausência
+decorreu da superfície na estação ou do resultado da operação no Autodesk.
+
+Na H04, o primeiro caminho tenta o encontro horizontal externo com EG.
+Se a busca não retornar um encontro válido ou EG estiver indisponível,
+um perfil válido dentro do alcance do muro e com largura positiva usa
+DistanciaPlataforma como largura de contingência. A plataforma permanece
+na cota do perfil e P72 emite o Point Code InicioEmbutimento. A extremidade
+desse caminho fica na cota do perfil, sem ajuste vertical à superfície.
+A busca do modo somente EG mantém o afastamento de projeto, padrão 2 m.
+
+A especificação H04 preserva a base e os
+modelos nativos da H03. A H04 ainda precisa de ensaio funcional no Civil 3D.
+
+O PKT H04 tem SHA-256 `e89d2d052999f086bcd7286350bb552b4cf6620ac2d5857b910d08cb3e912ad1`.
+A validação aprofundada passou com avisos estáticos. O grafo confirma
+a convergência da busca EG e da contingência do perfil na mesma atividade
+de plataforma e no único Mark Point em P72. O layout ficou sem conflitos.
+Passaram 68 testes unitários e 14 integrações. Duas integrações ainda
+dependem do manifesto histórico.

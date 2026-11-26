@@ -99,5 +99,18 @@ class SoloR7eReferenceTests(unittest.TestCase):
                 self.assertEqual(hit.p500, (direction * 4.0, -5.9))
 
         for invalid in (None, -1.0, 0.75):
-            self.assertIsNone(profile_platform(-5.9, 1, 0.15, lambda *_: invalid))
+            self.assertIsNone(profile_platform(-5.9, 1, 0.15, lambda *_: invalid, fallback_width=None))
         self.assertIsNone(profile_platform(-31, 1, 0.15, crossing))
+
+    def test_profile_uses_horizontal_project_width_without_surface_crossing(self):
+        from engineering.solo_reforcado_r7e import profile_platform
+
+        for direction in (-1, 1):
+            for crossing in (None, lambda *_: None, lambda x, y, side: x-side):
+                with self.subTest(direction=direction, crossing=crossing):
+                    hit = profile_platform(-5.9, 1, 0.15, crossing, direction=direction)
+                    self.assertEqual(hit.p72, (direction*0.75, -5.9))
+                    self.assertEqual(hit.p500, (direction*2.75, -5.9))
+
+        self.assertIsNone(profile_platform(-5.9, 1, 0.15, None, fallback_width=0))
+        self.assertIsNone(profile_platform(-31, 1, 0.15, None))

@@ -67,17 +67,21 @@ def profile_courses(exposed_height, block_height):
     return exposed, buried
 
 
-def profile_platform(profile_elevation, block_height, advance, horizontal_hit, *, direction=1):
-    """Use an outward surface intersection at the profile elevation in local coordinates."""
+def profile_platform(profile_elevation, block_height, advance, horizontal_hit, *, direction=1, fallback_width=2.0):
+    """Keep the profile elevation, using project width when there is no outward hit."""
     if (not all(map(isfinite, (profile_elevation, block_height, advance)))
             or block_height <= 0 or advance < 0 or direction not in (-1, 1)):
         raise EngineError('Invalid profile platform dimensions')
-    if not -MAX_STEPS*block_height <= profile_elevation < 0 or horizontal_hit is None:
+    if fallback_width is not None and (not isfinite(fallback_width) or fallback_width < 0):
+        raise EngineError('Invalid fallback platform width')
+    if not -MAX_STEPS*block_height <= profile_elevation < 0:
         return None
     course, _ = profile_courses(-profile_elevation, block_height)
     face_x = direction*(course-1)*advance
-    outer_x = horizontal_hit(face_x, profile_elevation, direction)
+    outer_x = horizontal_hit(face_x, profile_elevation, direction) if horizontal_hit is not None else None
     if outer_x is None or not isfinite(outer_x) or direction*(outer_x-face_x) <= 0.000001:
-        return None
+        if not fallback_width:
+            return None
+        outer_x = face_x + direction*fallback_width
     return PlatformSolution(course, (outer_x, profile_elevation), (face_x, profile_elevation),
                             'E99' if direction < 0 else 'D99', None)
