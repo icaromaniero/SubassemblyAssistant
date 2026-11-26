@@ -1,5 +1,10 @@
 # Sprint 06 — confiabilidade, localização e distribuição
 
+> Fechamento posterior: a base foi recuperada e os PKTs experimentais de
+> três e 30 degraus passaram na validação estrutural. Consulte o
+> [relatório da aplicação real](R7E_DELIVERY_REPORT.md). A homologação Autodesk
+> permanece pendente. O texto abaixo registra o estado de cada entrega anterior.
+
 Data: 26/11/2026. Entrega independente `pkt-engine 0.6.0`. A geração da r7e
 continua bloqueada pela ausência da base exata. A integração definitiva ao
 Subassembly Assistant fica para o Sprint 07.
@@ -70,7 +75,7 @@ requer outra operação compatível, fora da cobertura atual.
 
 ## Base do Solo Reforçado e homologação
 
-O caminho original consta do Sprint 01 em
+O caminho Windows da base, corrigido pelo usuário após a entrega, é
 o caminho autorizado da base original.
 O ambiente atual é Linux e não expõe esse volume ou um conector ativo para o
 OneDrive do caminho registrado. A busca nas áreas de arquivos disponíveis
@@ -110,3 +115,31 @@ Os requisitos de execução e distribuição para o Sprint 07 estão no
 [contrato de integração](docs/INTEGRATION_CONTRACT.md). O adaptador deverá
 fixar as versões e hashes, separar resultados estruturais e Autodesk e
 gerenciar permissões e temporários.
+
+### Complemento após o recebimento do PKT-base
+
+O anexo `SoloReforcado_Aterro.pkt` tem 48.361 bytes e corresponde
+exatamente ao SHA-256 registrado. A cópia local `tests/fixtures/solo_atual.pkt`
+foi restaurada, com comparação byte a byte ao anexo. A regressão passou com
+59 testes unitários e 14 integrações. As duas integrações dependentes do
+manifesto histórico ainda foram puladas.
+
+A auditoria encontrou um Flowchart com 175 nós, 242 arestas e formatos
+reconhecidos pelo motor. O SAC de origem está registrado no CFG como
+`ForVail 13.8.946.0`. O ATC referencia o próprio XAML e o PKT não tem DLL.
+A validação aprofundada passou com um aviso de IDs geométricos reutilizados
+e 157 ocorrências de disponibilidade estática não comprovada. Um ensaio
+do organizador em memória reduziu 505 diagnósticos visuais a zero,
+preservou as arestas e foi idempotente.
+
+A base já declara `DistanciaPlataforma = 2`, mas a consulta preliminar
+a EG (`ActivityId=901`) parte de P1, e P500 é criado a partir desse ponto
+auxiliar. As interseções usam P500 na busca existente. A variável
+`CodigoP99` está ausente. O único Mark Point `InicioEmbutimento` referencia
+P500, enquanto a r7e especifica P72. O Mark Point `BaseMuro` referencia
+P501. O ramo de altura fixa já produz AP901 com `-AlturaMuro`.
+Esses resultados descrevem a base auditada. Os experimentais de três e
+30 degraus e a homologação no Autodesk continuam pendentes.
+
+Evidências em `artifacts/sprint06_delivery/r7e-base-audit.json`,
+`r7e-base-validation.json` e `r7e-restored-regression.json`.

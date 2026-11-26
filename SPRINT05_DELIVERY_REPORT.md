@@ -1,5 +1,10 @@
 # Sprint 05 — compilador paramétrico e situação da r7e
 
+> Fechamento posterior: a base foi recuperada e os PKTs experimentais de
+> três e 30 degraus passaram na validação estrutural. Consulte o
+> [relatório da aplicação real](R7E_DELIVERY_REPORT.md). A homologação Autodesk
+> permanece pendente. O texto abaixo registra o estado de cada entrega anterior.
+
 Atualizado em 26/11/2026. O compilador foi implementado e verificado com
 modelos nativos. A aplicação à revisão r7e do Solo Reforçado em Aterro está
 bloqueada pela ausência do PKT-base com a revisão e o hash registrados.

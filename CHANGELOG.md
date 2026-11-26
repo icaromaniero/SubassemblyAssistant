@@ -1,5 +1,12 @@
 # Changelog
 
+## Aplicação real r7e — 2026-11-26
+
+- Gerados e verificados os experimentais de 3 e 30 degraus na base recuperada.
+- Adicionados agrupamento e guardas nativas, fallback explícito, edição
+  controlada de atividades e análise ordenada de sequência.
+- Registradas as diferenças estruturais e a matriz de homologação Autodesk.
+
 ## 0.6.0 experimental — 2026-11-26
 
 - Distribuição independente, matriz CPython 3.11–3.14 e contrato CLI/JSON v1.

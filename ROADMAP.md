@@ -52,15 +52,16 @@ repetição, decisão, primeira solução válida e fallback, com validação, a
 de dependências e organização visual. Os ensaios genéricos de 3 e 30 consultas
 têm verificação estrutural e execução Autodesk pendente.
 
-A aplicação r7e aguarda a base exata do Solo Reforçado. A referência numérica e
-a ferramenta de auditoria estão disponíveis. Consulte o relatório do Sprint 05.
+A aplicação real foi realizada após a recuperação da base, conforme o
+[relatório da r7e](R7E_DELIVERY_REPORT.md).
 
 ## Sprint 06 — confiabilidade e distribuição
 
 Distribuição independente 0.6.0, validação profunda opt-in, localização pt-BR
 e en-US, medições de grafos e regressão em quatro versões Python. O contrato
-da CLI e do schema v1 está em `docs/INTEGRATION_CONTRACT.md`. Ainda é
-necessário recuperar a base exata da r7e e completar a homologação por arquivo.
+da CLI e do schema v1 está em `docs/INTEGRATION_CONTRACT.md`. A recuperação
+da base permitiu concluir os ensaios estruturais da r7e. A homologação
+Autodesk por arquivo permanece pendente.
 
 ## Requisitos para o Sprint 07
 
@@ -74,15 +75,11 @@ não foi iniciada.
 Base atual fornecida: `SoloReforcado_Aterro.pkt`, SHA-256
 `48830b126b2f8450a7f3a1a7e83c16618d4053afa4b9c42c3f6eb25ef977dff1`.
 
-1. Vincular a designação r7e à revisão exata e registrar comportamento de referência.
-2. Confrontar a estrutura atual com a referência `flowcharts-layout-decisoes-sac.md`;
-   não aplicar instruções históricas automaticamente como novas alterações geométricas.
-3. Preparar plano explícito para cálculos após convergência, preservando inicialmente
-   fórmulas, targets e layout. Nenhuma mudança desse tipo foi feita neste sprint.
-4. Executar testes estruturais e comparação controlada, depois abrir/salvar/reabrir
-   no SAC. Registrar preview separadamente do comportamento no Civil 3D.
-5. Ensaiar targets válidos/ausentes, fallback, Layout/Roadway, seção invertida e
-   limites de blocos conforme requisitos aprovados do projeto.
+Os experimentais de 3 e 30 degraus foram gerados com a mesma especificação
+paramétrica, passaram na validação aprofundada e têm layout idempotente.
+Consulte o [relatório de entrega](R7E_DELIVERY_REPORT.md) e a
+[matriz Autodesk](docs/R7E_AUTODESK_SCENARIOS.md). A etapa pendente é abrir,
+salvar e reabrir no SAC, conferir o preview e ensaiar o Civil 3D.
 
 ## Integração futura com Subassembly Assistant
 
