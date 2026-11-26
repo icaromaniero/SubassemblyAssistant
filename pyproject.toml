@@ -8,10 +8,13 @@ version = "0.1.0"
 description = "Independent, non-executing PKT inspection and controlled editing"
 requires-python = ">=3.11"
 readme = "README.md"
-dependencies = []
+dependencies = ["jsonschema>=4.18,<5"]
 
 [project.scripts]
 pkt-engine = "pkt_engine.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pkt_engine = ["specification.schema.json"]

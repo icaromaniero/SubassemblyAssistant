@@ -41,9 +41,19 @@ na CLI. Três PKTs organizados e um caso sintético de 30 decisões têm evidên
 de preservação do workflow e idempotência. Consultar o relatório do Sprint 04
 para a matriz de formatos, componentes compilados e limitações.
 
-Pendências: homologar os PKTs no SAC e no Civil 3D, conferir a sincronização
-do compilado após salvar no SAC e auditar as arestas na base exata do Solo
-Reforçado quando o fixture estiver disponível.
+O usuário aprovou o sprint e informou que os PKTs experimentais abriram e
+funcionaram. A confirmação geral deixa pendentes os detalhes de salvamento,
+sincronização do compilado, cenários de execução e a auditoria da base exata.
+
+## Sprint 05 — compilação paramétrica
+
+Schema JSON v1, compilação com modelos nativos e operações reutilizáveis de
+repetição, decisão, primeira solução válida e fallback, com validação, análise
+de dependências e organização visual. Os ensaios genéricos de 3 e 30 consultas
+têm verificação estrutural e execução Autodesk pendente.
+
+A aplicação r7e aguarda a base exata do Solo Reforçado. A referência numérica e
+a ferramenta de auditoria estão disponíveis. Consulte o relatório do Sprint 05.
 
 ## Primeiro caso: Solo Reforçado em Aterro r7e
 

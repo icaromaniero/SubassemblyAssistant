@@ -63,8 +63,27 @@ def main(argv=None):
     layout.add_argument('--member',help='XAML member name (required for packages with several workflows)')
     layout.add_argument('--chart',help='Flowchart ordinal path (required when ambiguous)')
     layout.add_argument('--node',action='append',help='Flow node ordinal path for local layout, repeatable')
+    spec = commands.add_parser('validate-spec', help='Validate a parametric JSON specification')
+    spec.add_argument('input', type=Path)
+    spec.add_argument('--check-sources', action='store_true', help='Compile and check in memory without writing a PKT')
+    generate = commands.add_parser('generate', help='Compile a pinned parametric specification to a new PKT')
+    generate.add_argument('input', type=Path)
+    generate.add_argument('output', type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command in ('validate-spec', 'generate'):
+            from .compiler import compile_specification, generate_specification
+            from .specification import load_specification, validate_specification
+            specification = load_specification(args.input)
+            if args.command == 'generate':
+                result = generate_specification(specification, args.input.resolve().parent, args.output)
+            elif args.check_sources:
+                _, _, result = compile_specification(specification, args.input.resolve().parent)
+            else:
+                result = {'valid': True, 'schema_version': 1,
+                          'dependency_order': validate_specification(specification)}
+            print(json.dumps(result, ensure_ascii=True, indent=2))
+            return 0
         package = Package.read(args.input)
         code = 0
         if args.command == 'inspect':

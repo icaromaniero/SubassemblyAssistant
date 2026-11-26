@@ -1,5 +1,21 @@
 # PKT Engine — Sprint 01
 
+## Sprint 05 — especificações paramétricas
+
+Valide o JSON v1 ou compile um PKT usando entradas fixadas por SHA-256:
+
+```powershell
+py pkt.py validate-spec especificacao.json
+py pkt.py validate-spec especificacao.json --check-sources
+py pkt.py generate especificacao.json experimento.pkt
+```
+
+O [schema](src/pkt_engine/specification.schema.json) descreve as operações de
+declaração, edição, repetição, primeira solução válida, fallback e organização
+visual. Os caminhos de pacotes relativos são resolvidos a partir do diretório
+da especificação. A CLI escreve o relatório JSON em stdout. Veja os exemplos
+nativos, requisitos de modelos e limites no [relatório do Sprint 05](SPRINT05_DELIVERY_REPORT.md).
+
 ## Sprint 04 — organizador visual de Flowcharts
 
 O comando `layout` organiza os níveis, ramos, junções e conectores de um
@@ -73,7 +89,7 @@ elementos, namespaces, identificadores, referências e metadados visuais.
 Instalação opcional: `py -m pip install .` disponibiliza `pkt-engine`.
 A execução sem instalação por `pkt.py` foi testada; instalar exige um ambiente
 com pip/setuptools. Também é possível usar `python -m pkt_engine` com `src`
-no `PYTHONPATH`. Nenhuma dependência de runtime externa é necessária.
+no `PYTHONPATH`. A camada paramétrica requer `jsonschema`, instalado com o pacote. Os comandos anteriores usam a biblioteca padrão.
 
 ## Edição controlada
 

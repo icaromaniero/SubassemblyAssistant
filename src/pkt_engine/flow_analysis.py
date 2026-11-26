@@ -93,37 +93,44 @@ def analyze_native_availability(data, chart_path):
     for ref in reference_records('', doc):
         if ref['kind'] != 'xaml':
             records[ref['path']].add(_symbol(ref['kind'], ref['target']))
+    for node in doc.nodes:
+        key = node.attributes.get('{'+XAML+'}Key', '')
+        kind = {'IntersectionLinkPointSlope_FirstLink': 'link',
+                'IntersectionLinkPointSlope_Point': 'point'}.get(key)
+        if (kind and node.tag == '{'+WF+'}InArgument'
+                and node.attributes.get('{'+XAML+'}TypeArguments') == 'x:String'
+                and re.fullmatch(r'A?[PL]\d+', node.text.strip(), re.I)):
+            records[node.path].add(_symbol(kind, node.text.strip()))
     definitions = {}
     uses = defaultdict(set)
     indexed_children = defaultdict(list)
     for node in doc.nodes:
         indexed_children[node.parent].append(node)
 
+    def collect_expression(value, path):
+        expression = _STRING.sub('', value)
+        for match in _IDENTIFIER.finditer(expression):
+            if expression[:match.start()].rstrip().endswith('.'):
+                continue
+            token = match[0].casefold()
+            kinds = by_name.get(token, ())
+            if not kinds and re.fullmatch(r'a?p\d+', token):
+                kinds = ('point',)
+            if not kinds and re.fullmatch(r'a?l\d+', token):
+                kinds = ('link',)
+            uses[path].update((kind, token) for kind in kinds)
+
     def collect(node, path):
         uses[path].update(records[node.path])
         for value in (*node.attributes.values(), node.text):
             if value.strip().startswith('['):
-                expression = _STRING.sub('', value)
-                for match in _IDENTIFIER.finditer(expression):
-                    if expression[:match.start()].rstrip().endswith('.'):
-                        continue
-                    token = match[0].casefold()
-                    kinds = by_name.get(token, ())
-                    if not kinds and re.fullmatch(r'a?p\d+', token):
-                        kinds = ('point',)
-                    if not kinds and re.fullmatch(r'a?l\d+', token):
-                        kinds = ('link',)
-                    uses[path].update((kind, token) for kind in kinds)
+                collect_expression(value, path)
         for child in indexed_children[node.path]:
             collect(child, path)
 
     for path, node in graph.nodes.items():
         if local(node.tag) == 'FlowDecision':
-            condition = node.attributes.get('Condition', '')
-            for match in _IDENTIFIER.finditer(_STRING.sub('', condition)):
-                token = match[0].casefold()
-                if not condition[:match.start()].rstrip().endswith('.'):
-                    uses[path].update((kind, token) for kind in by_name.get(token, ()))
+            collect_expression(node.attributes.get('Condition', ''), path)
         for action in indexed_children[path]:
             if action.tag.startswith('{'+SAC+'}'):
                 definitions[path] = _definitions(action)

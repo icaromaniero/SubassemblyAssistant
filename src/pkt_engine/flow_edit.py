@@ -2,6 +2,7 @@
 import re
 
 from .editing import escape
+from .activity_factory import argument_edits, requested_identifier, variable_binding_edits
 from .errors import EngineError
 from .flow_graph import EDGES, read_graph
 from .xml_index import SAC, WF, XAML, XmlDocument, local
@@ -151,7 +152,7 @@ def _splice(doc, chart, source, prop, label, fragment, names, first_entry):
 
 
 def _step(doc, step, next_exemplar, payload, used, position, target, properties=None,
-          activity_exemplar=None):
+          activity_exemplar=None, arguments=None, identifiers=None):
     if step.tag != '{'+WF+'}FlowStep' or NAME not in step.attributes:
         raise EngineError('Expected a named native FlowStep')
     name = _allocate(used[NAME], step.attributes[NAME])
@@ -184,18 +185,30 @@ def _step(doc, step, next_exemplar, payload, used, position, target, properties=
     if action_node.tag == '{'+WF+'}Flowchart':
         raise EngineError('Nested Flowcharts require a subgraph operation')
     changes = {}
+    identifiers = identifiers or {}
+    if set(identifiers)-GEOMETRY_IDS:
+        raise EngineError('Unsupported explicit activity identifier')
     for key, value in action_node.attributes.items():
         if key in GEOMETRY_IDS and value and not value.startswith('{'):
-            changes[key] = _allocate(used['geometry'], value)
+            if key in identifiers:
+                changes[key] = requested_identifier(key, value, identifiers[key], used['geometry'])
+                used['geometry'].add(changes[key])
+            else:
+                changes[key] = _allocate(used['geometry'], value)
         elif key == 'ActivityId':
             changes[key] = _allocate(used['ActivityId'], value)
         elif key == NAME:
             raise EngineError(f'Named activity requires subgraph cloning at {action.path}')
+    if set(identifiers)-changes.keys():
+        raise EngineError('Requested identifier lacks a native property')
     for key, value in (properties or {}).items():
-        if key in changes or key in GEOMETRY_IDS or key not in action_node.spans or key == 'Positioning':
+        if (key in changes or key in GEOMETRY_IDS or key not in action_node.spans
+                or key in ('Positioning', 'CreationType', 'VariableType')):
             raise EngineError(f'Cannot replace activity property {key}')
         changes[key] = value
     action_edits = [_value(action_doc, action_node, value, key) for key, value in changes.items()]
+    action_edits.extend(argument_edits(action_doc, action_node, arguments or {}))
+    action_edits.extend(variable_binding_edits(action_doc, action_node, properties or {}))
     edits.append((action.start, action.end, _render(action_doc, action_node, action_edits)))
     if next_prop is None:
         edits.append((step.text_end, step.text_end,
@@ -207,7 +220,8 @@ def _step(doc, step, next_exemplar, payload, used, position, target, properties=
 
 
 def insert_flow_step(data, chart_path, source_path, label, template_data,
-                     template_chart, template_path, *, properties=None, activity_exemplar=None):
+                     template_chart, template_path, *, properties=None, activity_exemplar=None,
+                     arguments=None, identifiers=None):
     """Split an inline or reference edge with a native activity and FlowStep."""
     doc, chart, source, prop = _selected(data, chart_path, source_path, label)
     native = XmlDocument(template_data)
@@ -230,7 +244,7 @@ def insert_flow_step(data, chart_path, source_path, label, template_data,
         activity_exemplar = (action_doc, action_doc.by_path[action_path])
     fragment, name, entry = _step(native, step, next_exemplar,
                                  doc.buffer[old.start:old.end], _used(doc),
-                                 position, target, properties, activity_exemplar)
+                                 position, target, properties, activity_exemplar, arguments, identifiers)
     return _splice(doc, chart, source, prop, label, fragment, [name], entry)
 
 
@@ -277,7 +291,8 @@ def _decision_context(data, chart_path, source_path, label, template_data, templ
 
 def insert_flow_decision(data, chart_path, source_path, label, template_data,
                          template_chart, decision_path, condition, true_step_path,
-                         false_step_path, *, true_properties=None, false_properties=None):
+                         false_step_path, *, true_properties=None, false_properties=None,
+                         true_action=None, false_action=None):
     """Insert two native branch steps converging on the original edge target."""
     doc, chart, source, prop, native, decision, steps, old, join, target, x = _decision_context(
         data, chart_path, source_path, label, template_data, template_chart,
@@ -286,11 +301,12 @@ def insert_flow_decision(data, chart_path, source_path, label, template_data,
     arms = []
     names = []
     payloads = (doc.buffer[old.start:old.end], join)
-    for index, (step, payload, properties) in enumerate(zip(
-            steps, payloads, (true_properties, false_properties))):
+    for index, (step, payload, properties, action) in enumerate(zip(
+            steps, payloads, (true_properties, false_properties), (true_action, false_action))):
         next_exemplar = (native, _property(native, step, 'next'))
         fragment, name, entry = _step(native, step, next_exemplar, payload, used,
-                                     (x+index*280, target[1]+120), target, properties)
+                                     (x+index*280, target[1]+120), target,
+                                     **(action or {'properties': properties}))
         arms.append((fragment, entry))
         names.append(name)
     fragment, name, entry = _decision(native, decision, used, condition,
@@ -438,7 +454,8 @@ def clone_subgraph(data, chart_path, source_path, label, template_data,
 
 def insert_progressive_decisions(data, chart_path, source_path, label, template_data,
                                  template_chart, decision_path, step_path, queries, *,
-                                 fallback_properties=None):
+                                 fallback_properties=None, actions=None, fallback_action=None,
+                                 preparations=None):
     """Try queries in order. First True and the final False converge at the old target.
 
     Each query is a pair of a native Condition expression and activity overrides.
@@ -446,22 +463,34 @@ def insert_progressive_decisions(data, chart_path, source_path, label, template_
     queries = tuple(queries)
     if not queries:
         raise EngineError('At least one progressive query is required')
+    if actions is None:
+        actions = [{'properties': properties} for _, properties in queries]
+    if preparations is None:
+        preparations = [()] * len(queries)
+    if len(actions) != len(queries) or len(preparations) != len(queries):
+        raise EngineError('A first-valid action and preparation list are required per query')
     doc, chart, source, prop, native, decision, (step,), old, join, target, x = _decision_context(
         data, chart_path, source_path, label, template_data, template_chart, decision_path, (step_path,))
     next_exemplar = (native, _property(native, step, 'next'))
     used = _used(doc)
     y = target[1]
     fragment, name, entry = _step(native, step, next_exemplar, join, used,
-                                  (x+310, y+140*len(queries)), target, fallback_properties)
+                                  (x+310, y+140*len(queries)), target,
+                                  **(fallback_action or {'properties': fallback_properties}))
     false_arm = (fragment, entry)
     names = [name]
     for i in reversed(range(len(queries))):
-        condition, properties = queries[i]
+        condition, _ = queries[i]
         payload = join if i else doc.buffer[old.start:old.end]
         action, action_name, action_entry = _step(native, step, next_exemplar, payload, used,
-                                                   (x, y+140*i+100), target, properties)
+                                                   (x, y+140*i+100), target, **actions[i])
         fragment, name, entry = _decision(native, decision, used, condition,
                                           (x+340, y+140*i), ((action, action_entry), false_arm))
         names.extend((name, action_name))
+        for j, prepare in reversed(tuple(enumerate(preparations[i]))):
+            fragment, name, entry = _step(native, step, next_exemplar, fragment, used,
+                                          (x+340, y+140*i-40*(len(preparations[i])-j)), entry,
+                                          **prepare)
+            names.append(name)
         false_arm = (fragment, entry)
     return _splice(doc, chart, source, prop, label, fragment, names, entry)

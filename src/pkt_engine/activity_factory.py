@@ -14,6 +14,69 @@ from .editing import escape
 SUPPORTED = {'CreatePoint','CreateAuxPoint','CreateAuxLink','AuxIntersection','CreateLink',
              'InternalVariableDefine','SetVariableValue','SetMarkPointActivity'}
 GEOMETRY = {'PointNumber':'P', 'LinkNumber':'L', 'AutoLinkGeometryName':'L'}
+KEY = '{'+XAML+'}Key'
+TYPE_ARGUMENTS = '{'+XAML+'}TypeArguments'
+
+
+def native_arguments(doc, node):
+    containers = [doc.by_path[path] for path in node.children
+                  if doc.by_path[path].tag == node.tag+'.Arguments']
+    if len(containers) > 1:
+        raise EngineError(f'Ambiguous activity arguments at {node.path}')
+    arguments = {}
+    for path in containers[0].children if containers else ():
+        child = doc.by_path[path]
+        key = child.attributes.get(KEY)
+        if key is None or key in arguments:
+            raise EngineError(f'Invalid or duplicate native argument key at {path}')
+        arguments[key] = child
+    if node.tag == '{'+SAC+'}InternalVariableDefine':
+        defaults = [doc.by_path[p] for p in node.children if doc.by_path[p].tag == node.tag+'.DefaultValue']
+        if defaults:
+            if len(defaults) != 1 or len(defaults[0].children) != 1 or 'DefaultValue' in arguments:
+                raise EngineError(f'Ambiguous InternalVariableDefine.DefaultValue at {node.path}')
+            arguments['DefaultValue'] = doc.by_path[defaults[0].children[0]]
+    return arguments
+
+
+def argument_edits(doc, node, values):
+    """Render only text of an existing, populated, typed InArgument."""
+    arguments = native_arguments(doc, node)
+    edits = []
+    for key, value in values.items():
+        arg = arguments.get(key)
+        if (arg is None or arg.tag != '{'+WF+'}InArgument' or not arg.attributes.get(TYPE_ARGUMENTS)
+                or arg.self_closing or arg.children or b'<' in doc.buffer[arg.start_end:arg.text_end]):
+            raise EngineError(f'Argument {key} requires a populated native InArgument model')
+        edits.append((arg.start_end, arg.text_end, escape(value)))
+    return edits
+
+
+def variable_binding_edits(doc, node, properties):
+    if node.tag != '{'+SAC+'}InternalVariableDefine' or 'VariableName' not in properties:
+        return []
+    name = properties['VariableName']
+    if not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*', name):
+        raise EngineError('Expected a VB identifier for VariableName')
+    bindings = [doc.by_path[p] for p in node.children if doc.by_path[p].tag == node.tag+'.Variable']
+    if len(bindings) != 1 or len(bindings[0].children) != 1:
+        raise EngineError('VariableName change requires a native InternalVariableDefine.Variable binding')
+    binding = doc.by_path[bindings[0].children[0]]
+    old_name = node.attributes.get('VariableName')
+    start, end = binding.start_end, binding.text_end
+    if (binding.tag != '{'+WF+'}OutArgument' or not binding.attributes.get(TYPE_ARGUMENTS)
+            or binding.text.strip() != f'[{old_name}]' or binding.children or b'<' in doc.buffer[start:end]):
+        raise EngineError('VariableName change requires an exact typed [name] OutArgument binding')
+    return [(start, end, escape(f'[{name}]'))]
+
+
+def requested_identifier(key, native, value, used):
+    match = re.fullmatch(r'([A-Za-z]+)[0-9]+', native)
+    if not match or not re.fullmatch(re.escape(match[1])+r'[0-9]+', value):
+        raise EngineError(f'{key} must use the identifier family observed in {native!r}')
+    if value.casefold() in {item.casefold() for item in used}:
+        raise EngineError(f'Identifier already in use: {value}')
+    return value
 
 
 @dataclass(frozen=True)
@@ -41,12 +104,9 @@ def extract_template(package, path):
     member = _member(package)
     doc = XmlDocument(package.entries[member])
     node = doc.by_path.get(path)
-    if node is None or not node.tag.startswith('{'+SAC+'}') or local(node.tag) not in SUPPORTED:
+    if not doc.editable or node is None or not node.tag.startswith('{'+SAC+'}') or local(node.tag) not in SUPPORTED:
         raise EngineError('No supported native activity at path')
-    types = {}
-    for child in doc.nodes:
-        if child.path.startswith(path+'/') and '{'+XAML+'}Key' in child.attributes:
-            types[child.attributes['{'+XAML+'}Key']] = child.attributes.get('{'+XAML+'}TypeArguments')
+    types = {key: arg.attributes.get(TYPE_ARGUMENTS) for key, arg in native_arguments(doc, node).items()}
     return ActivityTemplate(local(node.tag),package.source_sha256,member,path,
                             package.entries[member][node.start:node.end],node.start_end-node.start,dict(node.namespaces),
                             dict(node.attributes),types,node.attributes.get('Positioning'))
@@ -58,14 +118,17 @@ def _qualified_span(data, node, name):
     return node.spans[name]
 
 
-def _render(template, package, properties):
+def _render(template, package, properties, arguments, identifiers):
     if not isinstance(properties,dict) or any(not isinstance(k,str) or not isinstance(v,str) for k,v in properties.items()):
         raise EngineError('Properties must be string pairs')
     source = template.xml
     # Namespace declarations are copied from the source lexical scope, not
     # invented; the fragment can then be parsed independently.
+    existing_declarations = {match.decode() for match in re.findall(
+        br'\sxmlns(?::([A-Za-z_][\w.-]*))?\s*=', source[:template.start_tag_length])}
     declarations = b''.join(b' xmlns'+(b':'+p.encode() if p else b'')+b'="'+escape(u,True)+b'"'
-                            for p,u in sorted(template.namespaces.items()) if p != 'xml')
+                            for p,u in sorted(template.namespaces.items())
+                            if p != 'xml' and p not in existing_declarations)
     opener = template.start_tag_length-1
     if source[:opener].rstrip().endswith(b'/'):
         opener = source.rfind(b'/',0,opener)
@@ -78,8 +141,9 @@ def _render(template, package, properties):
         raise EngineError('Template provenance/type mismatch')
     if any(k not in node.attributes for k in properties):
         raise EngineError('Only existing activity attributes may be set')
-    if 'Positioning' in properties and properties['Positioning'] != template.positioning:
-        raise EngineError('Changing positioning requires a separate native template')
+    for key in ('Positioning', 'CreationType', 'VariableType'):
+        if key in properties and properties[key] != node.attributes.get(key):
+            raise EngineError(f'Changing {key} requires a separate native template')
     if template.kind in ('CreatePoint','CreateAuxPoint'):
         argument_keys = set(template.argument_types)
         if not argument_keys:
@@ -93,17 +157,28 @@ def _render(template, package, properties):
     existing = {n.attributes.get('ActivityId') for n in dest.nodes if 'ActivityId' in n.attributes}
     new_id = str(max((int(x) for x in existing if x and x.isdigit()),default=0)+1)
     changes = {'ActivityId':new_id} if 'ActivityId' in node.attributes else {}
+    if set(identifiers)-GEOMETRY.keys():
+        raise EngineError('Unsupported explicit activity identifier')
+    used = {n.attributes[key] for n in dest.nodes for key in GEOMETRY if key in n.attributes}
     for key,prefix in GEOMETRY.items():
-        if key in node.attributes and node.attributes[key] not in ('{x:Null}',''):
-            if key == 'LinkNumber' and re.fullmatch(r'AL\d+',node.attributes[key]):
-                prefix='AL'
-            used = {n.attributes[key] for n in dest.nodes if key in n.attributes}
-            number = max((int(v[len(prefix):]) for v in used if re.fullmatch(prefix+r'\d+',v)),default=0)+1
-            changes[key] = prefix+str(number)
+        native_id = node.attributes.get(key, '')
+        if native_id and not native_id.startswith('{'):
+            family = re.fullmatch(r'([A-Za-z]+)[0-9]+', native_id)
+            if family:
+                prefix = family[1]
+            if key in identifiers:
+                changes[key] = requested_identifier(key, native_id, identifiers[key], used)
+            else:
+                number = max((int(v[len(prefix):]) for v in used
+                              if re.fullmatch(re.escape(prefix)+r'\d+',v,re.I)), default=0)+1
+                changes[key] = prefix+str(number)
+            used.add(changes[key])
+        elif key in identifiers:
+            raise EngineError(f'Missing native identifier {key}')
     if node.attributes.get('AutoLink','').lower() == 'true' and 'AutoLinkGeometryName' not in changes:
         raise EngineError('AutoLink template lacks an allocatable link ID')
     changes.update(properties)
-    edits = []
+    edits = argument_edits(doc, node, arguments) + variable_binding_edits(doc, node, properties)
     for name,value in changes.items():
         a,b = _qualified_span(source,node,name)
         edits.append((a,b,escape(value,True)))
@@ -113,15 +188,15 @@ def _render(template, package, properties):
     return source,changes
 
 
-def insert_activity(package, template, sequence_path, properties=None):
+def insert_activity(package, template, sequence_path, properties=None, *, arguments=None, identifiers=None):
     """Return replacement member bytes and provenance for one native clone."""
     member = _member(package)
     data = package.entries[member]
     doc = XmlDocument(data)
     parent = doc.by_path.get(sequence_path)
-    if parent is None or parent.tag != '{'+WF+'}Sequence' or parent.self_closing:
+    if not doc.editable or parent is None or parent.tag != '{'+WF+'}Sequence' or parent.self_closing:
         raise EngineError('Insertion requires an explicit Sequence node')
-    fragment,assigned = _render(template,package,properties or {})
+    fragment,assigned = _render(template, package, properties or {}, arguments or {}, identifiers or {})
     # Insert immediately before the closing tag, preserving every existing byte.
     if data[parent.text_end:parent.end].startswith(b'</') is False:
         raise EngineError('Sequence closing tag unavailable')

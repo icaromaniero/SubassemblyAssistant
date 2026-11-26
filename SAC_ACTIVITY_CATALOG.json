@@ -3135,6 +3135,26 @@
     "compile_status": "original_dll_bytes_preserved",
     "sac_opening": "not_tested",
     "civil3d_execution": "not_tested",
-    "evidence": "SPRINT04_DELIVERY_REPORT.md"
+    "evidence": "SPRINT04_DELIVERY_REPORT.md",
+    "experimental_pkts_user_report": "opened_and_worked_general_confirmation"
+  },
+  "sprint05": {
+    "specification_schema": "src/pkt_engine/specification.schema.json",
+    "activity_models": {
+      "surface_query": ["CreateAuxPoint.DeltaXOnSurface", "CreatePoint.DeltaXOnSurface", "CreatePoint.SlopeToSurface", "CreateAuxPoint.SlopeToSurface"],
+      "intersection": "AuxIntersection with native typed InArguments",
+      "tested_intersection_contract": "IntersectionLinkPointSlope",
+      "string_initializer": "InternalVariableDefine.DefaultValue typed InArgument and Variable typed OutArgument"
+    },
+    "tested_surface_query_contract": "Trativod CreateAuxPoint.DeltaXOnSurface",
+    "declaration_models": {
+      "parameter": "x:Members/x:Property plus Subassembly attribute and synchronized scalar ATC Params",
+      "target": "x:Members/x:Property plus Subassembly PreviewTarget attribute without unsupported mirrors",
+      "variable": "native WF Variable in an existing Flowchart.Variables or Sequence.Variables collection"
+    },
+    "r7e_base": "missing_from_workspace",
+    "sac_opening": "not_tested",
+    "civil3d_execution": "not_tested",
+    "evidence": "SPRINT05_DELIVERY_REPORT.md"
   }
 }

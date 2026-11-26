@@ -1,5 +1,16 @@
 # Limitações e pendências — 0.1.0
 
+## Sprint 05
+
+- A aplicação r7e precisa do `SoloReforcado_Aterro.pkt` com o hash do roadmap.
+  A referência numérica independente e os ensaios do motor estão descritos
+  no relatório do Sprint 05.
+- A compilação mantém DLLs existentes. O carregamento e a recompilação dos
+  novos PKTs, as variantes de serialização e a disponibilidade em execução
+  dependem de ensaios no Autodesk.
+- O schema v1 exige exemplares observados, seletores ordinais e espelhos
+  conhecidos para declarações. A análise estática não compila expressões VB.
+
 ## Sprint 03
 
 - A edição experimental requer arestas com propriedades explícitas e

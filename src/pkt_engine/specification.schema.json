@@ -1,0 +1,774 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PKT Engine parametric specification, version 1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/operation"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "templates": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "path": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "required": [
+          "package",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "minItems": 0,
+        "maxItems": 256
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "base",
+    "operations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "path": {
+      "type": "string",
+      "pattern": "^/0(?:/[0-9]+)*$"
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "object",
+              "properties": {
+                "prefix": {
+                  "type": "string"
+                },
+                "index": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  ]
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12
+                }
+              },
+              "required": [
+                "prefix",
+                "index"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "activity": {
+      "type": "object",
+      "properties": {
+        "template": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        "arguments": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        "identifiers": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      },
+      "required": [
+        "template"
+      ],
+      "additionalProperties": false
+    },
+    "operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "patch"
+            },
+            "member": {
+              "type": "string",
+              "minLength": 1
+            },
+            "path": {
+              "$ref": "#/$defs/path"
+            },
+            "expected": {
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "const": true
+            }
+          },
+          "required": [
+            "op",
+            "member",
+            "path",
+            "expected",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "activity"
+            },
+            "sequence": {
+              "$ref": "#/$defs/path"
+            },
+            "activity": {
+              "$ref": "#/$defs/activity"
+            }
+          },
+          "required": [
+            "op",
+            "sequence",
+            "activity"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "step"
+            },
+            "chart": {
+              "$ref": "#/$defs/path"
+            },
+            "source": {
+              "$ref": "#/$defs/path"
+            },
+            "edge": {
+              "enum": [
+                "start",
+                "next",
+                "true",
+                "false"
+              ]
+            },
+            "models": {
+              "type": "object",
+              "properties": {
+                "package": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "chart": {
+                  "$ref": "#/$defs/path"
+                },
+                "step": {
+                  "$ref": "#/$defs/path"
+                },
+                "decision": {
+                  "$ref": "#/$defs/path"
+                }
+              },
+              "required": [
+                "package",
+                "chart",
+                "step"
+              ],
+              "additionalProperties": false
+            },
+            "activity": {
+              "$ref": "#/$defs/activity"
+            }
+          },
+          "required": [
+            "op",
+            "chart",
+            "source",
+            "edge",
+            "models",
+            "activity"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "decision"
+            },
+            "chart": {
+              "$ref": "#/$defs/path"
+            },
+            "source": {
+              "$ref": "#/$defs/path"
+            },
+            "edge": {
+              "enum": [
+                "start",
+                "next",
+                "true",
+                "false"
+              ]
+            },
+            "models": {
+              "type": "object",
+              "properties": {
+                "package": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "chart": {
+                  "$ref": "#/$defs/path"
+                },
+                "step": {
+                  "$ref": "#/$defs/path"
+                },
+                "decision": {
+                  "$ref": "#/$defs/path"
+                }
+              },
+              "required": [
+                "package",
+                "chart",
+                "step"
+              ],
+              "additionalProperties": false
+            },
+            "condition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "true": {
+              "$ref": "#/$defs/activity"
+            },
+            "false": {
+              "$ref": "#/$defs/activity"
+            }
+          },
+          "required": [
+            "op",
+            "chart",
+            "source",
+            "edge",
+            "models",
+            "condition",
+            "true",
+            "false"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "first_valid"
+            },
+            "chart": {
+              "$ref": "#/$defs/path"
+            },
+            "source": {
+              "$ref": "#/$defs/path"
+            },
+            "edge": {
+              "enum": [
+                "start",
+                "next",
+                "true",
+                "false"
+              ]
+            },
+            "models": {
+              "type": "object",
+              "properties": {
+                "package": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "chart": {
+                  "$ref": "#/$defs/path"
+                },
+                "step": {
+                  "$ref": "#/$defs/path"
+                },
+                "decision": {
+                  "$ref": "#/$defs/path"
+                }
+              },
+              "required": [
+                "package",
+                "chart",
+                "step"
+              ],
+              "additionalProperties": false
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/candidate"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "repeat_candidates"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "repeat_candidates": {
+                        "type": "object",
+                        "required": [
+                          "index",
+                          "count",
+                          "body"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "index": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                          },
+                          "start": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000
+                          },
+                          "count": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 64
+                          },
+                          "body": {
+                            "$ref": "#/$defs/candidate"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 64
+            },
+            "fallback": {
+              "$ref": "#/$defs/activity"
+            },
+            "prepare": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/activity"
+              },
+              "minItems": 1,
+              "maxItems": 12
+            }
+          },
+          "required": [
+            "op",
+            "chart",
+            "source",
+            "edge",
+            "models",
+            "candidates",
+            "fallback"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "repeat"
+            },
+            "index": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 128
+            },
+            "body": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/operation"
+              },
+              "minItems": 1,
+              "maxItems": 128
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "op",
+            "index",
+            "count",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "layout"
+            },
+            "chart": {
+              "$ref": "#/$defs/path"
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/path"
+              },
+              "minItems": 1,
+              "maxItems": 256
+            }
+          },
+          "required": [
+            "op",
+            "chart"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "declare"
+            },
+            "kind": {
+              "enum": [
+                "parameter",
+                "target",
+                "variable"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "default": {
+              "$ref": "#/$defs/value"
+            },
+            "like": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "template": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "scope": {
+              "$ref": "#/$defs/path"
+            },
+            "display_name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "op",
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "set_default"
+            },
+            "kind": {
+              "enum": [
+                "parameter",
+                "target",
+                "variable"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "expected": {
+              "type": "string"
+            },
+            "default": {
+              "$ref": "#/$defs/value"
+            },
+            "scope": {
+              "$ref": "#/$defs/path"
+            }
+          },
+          "required": [
+            "op",
+            "kind",
+            "name",
+            "expected",
+            "default"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "surface_query"
+            },
+            "chart": {
+              "$ref": "#/$defs/path"
+            },
+            "source": {
+              "$ref": "#/$defs/path"
+            },
+            "edge": {
+              "enum": [
+                "start",
+                "next",
+                "true",
+                "false"
+              ]
+            },
+            "models": {
+              "type": "object",
+              "properties": {
+                "package": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "chart": {
+                  "$ref": "#/$defs/path"
+                },
+                "step": {
+                  "$ref": "#/$defs/path"
+                },
+                "decision": {
+                  "$ref": "#/$defs/path"
+                }
+              },
+              "required": [
+                "package",
+                "chart",
+                "step"
+              ],
+              "additionalProperties": false
+            },
+            "activity": {
+              "$ref": "#/$defs/activity"
+            }
+          },
+          "required": [
+            "op",
+            "chart",
+            "source",
+            "edge",
+            "models",
+            "activity"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "intersection"
+            },
+            "chart": {
+              "$ref": "#/$defs/path"
+            },
+            "source": {
+              "$ref": "#/$defs/path"
+            },
+            "edge": {
+              "enum": [
+                "start",
+                "next",
+                "true",
+                "false"
+              ]
+            },
+            "models": {
+              "type": "object",
+              "properties": {
+                "package": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "chart": {
+                  "$ref": "#/$defs/path"
+                },
+                "step": {
+                  "$ref": "#/$defs/path"
+                },
+                "decision": {
+                  "$ref": "#/$defs/path"
+                }
+              },
+              "required": [
+                "package",
+                "chart",
+                "step"
+              ],
+              "additionalProperties": false
+            },
+            "activity": {
+              "$ref": "#/$defs/activity"
+            }
+          },
+          "required": [
+            "op",
+            "chart",
+            "source",
+            "edge",
+            "models",
+            "activity"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "success": {
+          "$ref": "#/$defs/activity"
+        },
+        "prepare": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/activity"
+          },
+          "minItems": 1,
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "condition",
+        "success"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -154,3 +154,18 @@ dos obstáculos. Os conectores longos que convergem podem usar canais externos
 distintos. O modo localizado mantém caixas fixas e recalcula apenas as
 arestas incidentes à seleção. `editing.patch_xml` aplica as mudanças em
 folhas visuais existentes. O empacotador verifica os membros na publicação.
+
+
+## Sprint 05 — especificações paramétricas
+
+`specification` valida o contrato JSON Schema v1, expande repetições limitadas
+e valida o grafo de dependências declarado. `compiler` fixa as fontes por
+SHA-256, extrai os modelos nativos e aplica as operações na ordem. Fluxos
+progressivos usam o editor e o organizador existentes. A compilação ocorre em
+memória e publica somente um PKT estruturalmente válido em destino novo.
+
+`native_declarations` edita as formas de declaração e os espelhos de
+parâmetros observados. `parametric_geometry` oferece operações numéricas
+reutilizáveis e independentes da serialização. A lógica de referência do Solo
+Reforçado reside em `engineering/`, fora de `pkt_engine`. O compilador não
+executa expressões SAC nem carrega DLLs.

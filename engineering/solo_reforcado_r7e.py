@@ -1,0 +1,56 @@
+"""Numerical reference for r7e. It does not produce or alter a SAC workflow."""
+from dataclasses import dataclass
+from math import isfinite
+
+from pkt_engine.errors import EngineError
+from pkt_engine.parametric_geometry import Face, first_valid, query_horizontal_intersection
+
+MAX_STEPS = 30
+MARK_POINT = 'InicioEmbutimento'
+
+
+@dataclass(frozen=True)
+class PlatformSolution:
+    step: int | None
+    p500: tuple[float, float] | None
+    p72: tuple[float, float] | None
+    codigo_p99: str
+    fallback_height: float | None
+
+
+def select_platform(faces, surface, fixed_height, codigo_p99, *, distance=2.0, direction=1):
+    """Test top-down faces independent of final wall height.
+
+    For fixed-height fallback, the numerical reference returns just the height;
+    the base workflow determines the corresponding geometry and target priorities.
+    """
+    if not isfinite(fixed_height) or fixed_height < 0 or not isinstance(codigo_p99, str):
+        raise EngineError('Expected nonnegative fixed height and a String code')
+    if not isfinite(distance) or distance < 0 or direction not in (-1, 1):
+        raise EngineError('Invalid platform distance or direction')
+    if len(faces) > MAX_STEPS:
+        raise EngineError('The r7e search is limited to 30 faces')
+    previous = float('inf')
+    for face in faces:
+        if not isinstance(face, Face) or not all(map(isfinite, (face.x, face.bottom, face.top))):
+            raise EngineError('Expected finite vertical faces')
+        if face.top < face.bottom or face.top > previous:
+            raise EngineError('Faces must be supplied top-down with valid elevation bounds')
+        previous = face.top
+
+    def query(item):
+        index, face = item
+        p72 = query_horizontal_intersection(face, distance, surface, direction=direction)
+        if p72 is None:
+            return None
+        return PlatformSolution(index, (face.x+direction*distance, p72[1]), p72, codigo_p99, None)
+
+    return first_valid(enumerate(faces, 1), query,
+                       PlatformSolution(None, None, None, codigo_p99, fixed_height))
+
+
+def minimum_embedment(useful_height):
+    """Minimum floor specified for r7e. Block-specific rules belong to the base."""
+    if not isfinite(useful_height) or useful_height < 0:
+        raise EngineError('Useful height must be finite and nonnegative')
+    return max(0.40, 0.10*useful_height)

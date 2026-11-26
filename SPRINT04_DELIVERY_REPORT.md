@@ -1,8 +1,12 @@
 # Sprint 04 — organizador visual de Flowcharts SAC
 
 Data: 26/11/2026. O escopo estrutural foi implementado e verificado no caso
-sintético e nos três PKTs do Sprint 03. A homologação Autodesk, a auditoria da
-base exata do Solo Reforçado e a suíte legada completa permanecem pendentes.
+sintético e nos três PKTs do Sprint 03. O usuário aprovou o Sprint 04 na
+continuação e informou que os PKTs experimentais abriram e funcionaram.
+A versão Autodesk, os pacotes verificados individualmente e os resultados
+de abrir/salvar/reabrir, preview, recompilação e Civil 3D não foram
+especificados. A auditoria da base exata e a suíte legada completa
+permanecem pendentes.
 
 ## Implementação
 
@@ -56,8 +60,9 @@ diagnósticos. Os números de nós excluem o símbolo de início.
   `tests/fixtures/solo_atual.pkt` e `tests/fixtures/manifest.json`, incluindo a
   nova auditoria da revisão exata do Solo Reforçado.
 - **Validação estrutural dos PKTs.** Os três passaram com
-  `GEOMETRY_ID_REUSED`, aviso herdado da base. O status de abertura e
-  salvamento no SAC, preview e execução no Civil 3D permanece **não testado**.
+  `GEOMETRY_ID_REUSED`, aviso herdado da base. Na entrega original, a
+  verificação no SAC e no Civil 3D estava marcada como **não testada**.
+  A confirmação geral posterior está registrada na abertura deste relatório.
 
 | PKT | SHA-256 |
 |---|---|

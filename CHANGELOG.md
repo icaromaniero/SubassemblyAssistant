@@ -1,5 +1,15 @@
 # Changelog
 
+## Sprint 05 experimental — 2026-11-26
+
+- Adicionado schema v1 e compilador nativo com os comandos `validate-spec`
+  e `generate`, hashes, proveniência e diagnóstico por caminho.
+- Adicionadas repetições, decisões, primeira solução válida, fallback,
+  consultas e interseções por modelos e declaração controlada de símbolos.
+- Gerados dois PKTs de ensaio com 3 e 30 consultas. Registrada a confirmação
+  geral do usuário para os PKTs do Sprint 04. Aplicação à r7e bloqueada pela
+  ausência do PKT-base exato.
+
 ## Sprint 04 experimental — 2026-11-26
 
 - Adicionado o comando `layout` para organização hierárquica integral ou
