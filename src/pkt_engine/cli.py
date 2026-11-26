@@ -12,6 +12,33 @@ from .validation import validate_package
 from .comparison import compare_packages
 from .editing import patch_package
 from .errors import EngineError
+from .flow_layout import inspect_layout, organize_flowchart
+from .xml_index import WF, XmlDocument
+
+
+def _layout_replacements(package, args):
+    members = [name for name in package.entries if name.lower().endswith('.xaml')]
+    if args.member:
+        if args.member not in members:
+            raise EngineError(f'XAML member not found: {args.member}')
+        members = [args.member]
+    if len(members) != 1:
+        raise EngineError('Select one XAML member with --member')
+    member = members[0]
+    data = package.entries[member]
+    chart = args.chart
+    if chart is None:
+        candidates = [node.path for node in XmlDocument(data).nodes if node.tag == '{'+WF+'}Flowchart']
+        if len(candidates) != 1:
+            raise EngineError('Select one Flowchart with --chart')
+        chart = candidates[0]
+    edited = organize_flowchart(data, chart, nodes=args.node)
+    before = inspect_layout(data, chart)
+    after = inspect_layout(edited, chart)
+    report = {'member': member, 'chart': chart, 'selected_nodes': args.node,
+              'nodes': len(after.boxes)-1, 'connectors': len(after.routes),
+              'before': before.diagnostics, 'after': after.diagnostics}
+    return ({member: edited} if edited != data else {}), report
 
 
 def main(argv=None):
@@ -30,6 +57,12 @@ def main(argv=None):
     repack.add_argument('input')
     repack.add_argument('output')
     repack.add_argument('--patch',metavar='JSON_FILE')
+    layout = commands.add_parser('layout',help='Organize one SAC Flowchart without changing workflow logic')
+    layout.add_argument('input')
+    layout.add_argument('output')
+    layout.add_argument('--member',help='XAML member name (required for packages with several workflows)')
+    layout.add_argument('--chart',help='Flowchart ordinal path (required when ambiguous)')
+    layout.add_argument('--node',action='append',help='Flow node ordinal path for local layout, repeatable')
     args = parser.parse_args(argv)
     try:
         package = Package.read(args.input)
@@ -48,13 +81,16 @@ def main(argv=None):
             code = 0 if result['identical_content'] else 1
         else:
             replacements = {}
-            if args.patch:
+            layout_report = None
+            if args.command == 'layout':
+                replacements, layout_report = _layout_replacements(package, args)
+            elif args.patch:
                 patches = json.loads(Path(args.patch).read_text(encoding='utf-8-sig'))
                 replacements = patch_package(package,patches)
             candidate = copy(package)
             candidate.entries = MappingProxyType({**package.entries,**replacements})
             validation = validate_package(candidate)
-            if replacements and not validation['valid']:
+            if (replacements or layout_report is not None) and not validation['valid']:
                 raise EngineError('Edited package fails structural validation; no output written: ' +
                                   ', '.join(d['code'] for d in validation['diagnostics'] if d['severity']=='error'))
             output = package.repack(args.output,replacements)
@@ -64,6 +100,8 @@ def main(argv=None):
             result = {'output':str(output),'edited_members':sorted(replacements),
                       'comparison':compare_packages(package,written),
                       'validation':validation}
+            if layout_report is not None:
+                result['layout'] = layout_report
             code = 0 if validation['valid'] else 1
         print(json.dumps(result,ensure_ascii=True,indent=2))
         return code

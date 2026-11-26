@@ -1,5 +1,27 @@
 # PKT Engine — Sprint 01
 
+## Sprint 04 — organizador visual de Flowcharts
+
+O comando `layout` organiza os níveis, ramos, junções e conectores de um
+Flowchart e escreve um PKT novo com mudanças localizadas nos metadados visuais.
+
+```powershell
+py pkt.py layout entrada.pkt organizado.pkt --chart /0/3
+py pkt.py layout entrada.pkt trecho.pkt --chart /0/3 --node /0/3/2/0
+```
+
+Use `--member` se o pacote tiver mais de um XAML, `--chart` se o XAML tiver
+mais de um Flowchart e repita `--node` para selecionar mais de um nó no modo
+localizado. O JSON inclui diagnósticos de layout antes/depois. Os caminhos
+ordinais podem ser consultados com `inspect`.
+
+Com o pacote instalado ou `src` no PYTHONPATH, execute
+`python -m unittest discover -s tests -t .` para a suíte unitária e
+`python -m unittest discover -s tests/integration` para os ensaios com PKTs
+locais. Os testes que dependem de arquivos ausentes ficam marcados como
+`skipped`. Consulte o [relatório do Sprint 04](SPRINT04_DELIVERY_REPORT.md)
+para a geração de evidências e o estado da homologação.
+
 ## Sprint 03 — edição experimental de Flowcharts
 
 `pkt_engine.flow_graph.read_graph(xaml, chart_path)` lê nós, conexões,

@@ -34,6 +34,17 @@ dos formatos de aresta e de subgrafo suportados.
 - Verificações de alcançabilidade e disponibilidade de variáveis/pontos por caminho.
 - Teste obrigatório de salvar/reabrir e preview no SAC antes de alegar suporte.
 
+## Sprint 04 — organização visual de Flowcharts
+
+Organizador hierárquico com roteamento ortogonal e modo localizado, disponível
+na CLI. Três PKTs organizados e um caso sintético de 30 decisões têm evidência
+de preservação do workflow e idempotência. Consultar o relatório do Sprint 04
+para a matriz de formatos, componentes compilados e limitações.
+
+Pendências: homologar os PKTs no SAC e no Civil 3D, conferir a sincronização
+do compilado após salvar no SAC e auditar as arestas na base exata do Solo
+Reforçado quando o fixture estiver disponível.
+
 ## Primeiro caso: Solo Reforçado em Aterro r7e
 
 Base atual fornecida: `SoloReforcado_Aterro.pkt`, SHA-256

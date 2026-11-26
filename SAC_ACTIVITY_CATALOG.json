@@ -3124,5 +3124,17 @@
     },
     "sac_opening": "not_tested",
     "civil3d_execution": "not_tested"
+  },
+  "sprint04": {
+    "operation": "visual_only_flowchart_layout",
+    "native_models": ["proCIVIL_2018_1_0_3_SkladbaZdi.pkt", "proCIVIL_2018_1_0_1_Trativod.pkt"],
+    "native_cfg_version": "ForMatterhorn",
+    "native_cfg_version_number": "12.0.842.0",
+    "visual_keys": ["ShapeLocation", "ShapeSize", "ConnectorLocation", "TrueConnector", "FalseConnector", "Width", "Height"],
+    "unsupported_ports": ["FlowSwitch.Cases", "FlowSwitch.Default"],
+    "compile_status": "original_dll_bytes_preserved",
+    "sac_opening": "not_tested",
+    "civil3d_execution": "not_tested",
+    "evidence": "SPRINT04_DELIVERY_REPORT.md"
   }
 }

@@ -89,18 +89,6 @@ class AnalysisTests(unittest.TestCase):
         self.assertNotIn('ISVALID_SYMBOL_UNDECLARED',self.codes(quoted))
         self.assertIn('ISVALID_SYMBOL_UNDECLARED',self.codes(self.pkg('<FlowDecision Condition="[Missing.IsValid]"/>')))
 
-    def test_real_inventory_and_validation_statuses(self):
-        p = Package.read(Path(__file__).parent / 'fixtures/solo_atual.pkt')
-        inv = inspect_package(p)['inventory']
-        self.assertEqual(len(inv['flowcharts']), 1)
-        self.assertEqual(sum(n['type'] == 'CreatePoint' for n in inv['points']), 138)
-        self.assertEqual(sum(n['type'] == 'AuxIntersection' for n in inv['points']), 30)
-        self.assertEqual(len(inv['targets']), 3)
-        self.assertTrue(inv['visual_metadata'])
-        report = validate_package(p)
-        self.assertEqual(report['sac_opening'], 'not_tested')
-        self.assertEqual(report['civil3d_execution'], 'not_tested')
-
     def test_compare_bytes_semantics_changes_and_added_members(self):
         a = self.pkg('<FlowStep DisplayName="one"/>')
         b = self.pkg('<FlowStep DisplayName="two"/>', {'asset': b'new'})

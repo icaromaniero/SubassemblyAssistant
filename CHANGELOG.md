@@ -1,5 +1,16 @@
 # Changelog
 
+## Sprint 04 experimental — 2026-11-26
+
+- Adicionado o comando `layout` para organização hierárquica integral ou
+  localizada e roteamento ortogonal com detecção de conflitos.
+- A edição lexical preserva os bytes fora dos metadados visuais. Foram gerados
+  três PKTs experimentais e evidências SVG antes/depois, incluindo o sintético
+  de 30 decisões progressivas.
+- Separados os testes unitários dos testes de integração com arquivos locais.
+  Registradas as versões de origem, a preservação das DLLs e as pendências
+  Autodesk e da base exata da r7e.
+
 ## Sprint 03 parcial — 2026-11-26
 
 - Localizadas 11 ocorrências reais de CreateAuxLink em dois PKTs; clonagem

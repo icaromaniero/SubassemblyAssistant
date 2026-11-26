@@ -138,3 +138,19 @@ Integração não depende de tabelas de geometria da barragem ou do solo reforç
 As regras reconhecidas de declarações/saídas são evidenciadas nos exemplares;
 novas atividades não recebem serialização presumida. Limites e ausências de
 cobertura constam em KNOWN_ISSUES.md.
+
+
+## Sprint 04 — organização visual
+
+`flow_layout` lê o grafo do Flowchart e as folhas do dicionário nativo de
+apresentação no escopo selecionado. O nível de cada nó é definido pelo maior
+caminho que entra nele. A ordenação usa somente o grafo. As dimensões
+seriais de cada nó orientam a reserva de espaço.
+
+`layout_geometry` testa interseções de segmentos com caixas e procura
+polilinhas ortogonais. Quando os caminhos diretos com até dois cotovelos
+estão ocupados, o roteador procura um caminho na grade formada pelas bordas
+dos obstáculos. Os conectores longos que convergem podem usar canais externos
+distintos. O modo localizado mantém caixas fixas e recalcula apenas as
+arestas incidentes à seleção. `editing.patch_xml` aplica as mudanças em
+folhas visuais existentes. O empacotador verifica os membros na publicação.
