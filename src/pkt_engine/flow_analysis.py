@@ -81,10 +81,13 @@ def analyze_native_availability(data, chart_path):
     known = set().union(*(_definitions(node) for node in doc.nodes))
     initial = set()
     for node in doc.nodes:
+        name = node.attributes.get('Name')
+        if not name:
+            continue
         if node.tag == '{'+XAML+'}Property' and node.attributes.get('Type', '').startswith(('InArgument(', 'InOutArgument(')):
-            initial.add(_symbol('variable', node.attributes['Name']))
+            initial.add(_symbol('variable', name))
         if node.tag == '{'+WF+'}Variable' and node.parent in chart.children:
-            initial.add(_symbol('variable', node.attributes['Name']))
+            initial.add(_symbol('variable', name))
     by_name = defaultdict(set)
     for kind, name in known | initial:
         by_name[name].add(kind)

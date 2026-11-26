@@ -122,3 +122,22 @@ class ParametricNativeTests(unittest.TestCase):
         self.assertTrue(any(n.path.startswith(name+'/') and n.text == '["P500"]'
                             and local(n.tag) == 'InArgument' for n in doc.nodes))
         self.assertEqual(report['path_analysis'][0]['introduced'], [])
+
+    def test_native_localization_in_both_languages_preserves_other_bytes(self):
+        from tools.sprint06_localized import EN, PT
+        base_spec = specification(str(BASE), str(AUX), 3)
+        original, before, baseline = compile_specification(base_spec, MODELS)
+        self.assertEqual(baseline['language'], 'pt-BR')
+        self.assertEqual(baseline['localization']['changes'], [])
+        bilingual = {**base_spec, 'translations':{'pt-BR':PT, 'en-US':EN}}
+        for language, label in [('pt-BR','Terreno'),('en-US','Ground surface')]:
+            source, replacements, report = compile_specification({**bilingual,'language':language}, MODELS)
+            self.assertEqual(report['language'], language)
+            self.assertTrue(report['localization']['nontranslated_bytes_preserved'])
+            self.assertEqual(report['path_analysis'], baseline['path_analysis'])
+            self.assertEqual(report['retained_compiled_members'], baseline['retained_compiled_members'])
+            member = next(n for n in replacements if n.endswith('.xaml'))
+            self.assertIn(f'DisplayName="{label}"'.encode(), replacements[member])
+            self.assertEqual(read_graph(before[member], CHART).edges, read_graph(replacements[member], CHART).edges)
+            for name in replacements.keys()-before.keys():
+                self.assertTrue(any(change['member'] == name for change in report['localization']['changes']))

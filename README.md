@@ -1,5 +1,16 @@
 # PKT Engine — Sprint 01
 
+## Sprint 06 — distribuição, auditoria e localização
+
+O pacote `pkt-engine 0.6.0` inclui CLI e JSON Schema v1. Use
+`pkt-engine validate arquivo.pkt --deep` para auditar espelhos de parâmetros,
+targets, expressões reconhecidas, disponibilidade por caminho e membros
+compilados. A configuração de localização aceita `pt-BR` e `en-US`.
+Veja o [contrato](docs/INTEGRATION_CONTRACT.md), a
+[matriz Python](docs/PYTHON_COMPATIBILITY.md) e o
+[relatório do Sprint 06](SPRINT06_DELIVERY_REPORT.md).
+A suíte consolidada roda com `python tools/run_regression.py`.
+
 ## Sprint 05 — especificações paramétricas
 
 Valide o JSON v1 ou compile um PKT usando entradas fixadas por SHA-256:

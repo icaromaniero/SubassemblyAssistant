@@ -3156,5 +3156,18 @@
     "sac_opening": "not_tested",
     "civil3d_execution": "not_tested",
     "evidence": "SPRINT05_DELIVERY_REPORT.md"
+  },
+  "sprint06": {
+    "release": "0.6.0",
+    "deep_checks": ["XAML_ATC_scalar_mirror", "CFG_CreatedWith", "native_target_preview_binding", "typed_surface_arguments", "VB_delimiter_balance", "static_flow_path_availability", "PE_CLR_inventory"],
+    "localization": {
+      "default": "pt-BR",
+      "languages": ["pt-BR", "en-US"],
+      "observed_surfaces": ["XAML_DisplayName2Attribute", "XAML_Description2Attribute", "XAML_activity_DisplayName", "CustomErrorReportActivity_literal_Message", "ATC_Params_DisplayName_Description", "ATC_custom_Enum_DisplayName", "EMD_custom_EnumItem_DisplayName"],
+      "internal_rename_operation": "rename_flow_name",
+      "preservation": "lexical_reverse_patch_and_member_comparison"
+    },
+    "compiled_sync": "not_verified",
+    "evidence": "SPRINT06_DELIVERY_REPORT.md"
   }
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 experimental — 2026-11-26
+
+- Distribuição independente, matriz CPython 3.11–3.14 e contrato CLI/JSON v1.
+- Auditoria `validate --deep`, diagnósticos JSON, regressão consolidada e
+  medições de grafos com 30, 100 e 300 decisões.
+- Localização com pt-BR e en-US, espelhos nativos e dois ensaios pt-BR
+  estruturalmente verificados.
+- Registro de homologação por arquivo e tipo de ensaio. Aplicação r7e ainda
+  aguarda o PKT-base exato.
+
 ## Sprint 05 experimental — 2026-11-26
 
 - Adicionado schema v1 e compilador nativo com os comandos `validate-spec`

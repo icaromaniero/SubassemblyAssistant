@@ -1,0 +1,11 @@
+include README.md ARCHITECTURE.md CHANGELOG.md ROADMAP.md
+include SAC_ACTIVITY_CATALOG.json
+include SPRINT06_DELIVERY_REPORT.md
+include docs/INTEGRATION_CONTRACT.md docs/PYTHON_COMPATIBILITY.md
+prune artifacts
+prune tests/fixtures
+global-exclude *.pkt *.PKT
+include docs/AUTODESK_HOMOLOGATION.md
+recursive-include tools *.py
+recursive-include tests *.py
+recursive-include engineering *.py

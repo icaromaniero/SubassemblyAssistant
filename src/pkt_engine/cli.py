@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from types import MappingProxyType
 
+from . import __version__
 from .package import Package
 from .inventory import inspect_package
 from .validation import validate_package
@@ -14,6 +15,16 @@ from .editing import patch_package
 from .errors import EngineError
 from .flow_layout import inspect_layout, organize_flowchart
 from .xml_index import WF, XmlDocument
+
+
+def _error_payload(code, message, command=None):
+    return {'schema_version': 1, 'code': code, 'command': command, 'error': message}
+
+
+class JsonArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        print(json.dumps(_error_payload('USAGE_ERROR', message), ensure_ascii=True), file=sys.stderr)
+        raise SystemExit(2)
 
 
 def _layout_replacements(package, args):
@@ -42,7 +53,8 @@ def _layout_replacements(package, args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog='pkt-engine',description='Non-executing PKT inspection and controlled editing')
+    parser = JsonArgumentParser(prog='pkt-engine',description='Non-executing PKT inspection and controlled editing')
+    parser.add_argument('--version', action='version', version=__version__)
     commands = parser.add_subparsers(dest='command',required=True)
     inspect = commands.add_parser('inspect',help='Inventory members, XML and SAC objects')
     inspect.add_argument('input')
@@ -50,6 +62,7 @@ def main(argv=None):
     inspect.add_argument('--extract',metavar='NEW_DIRECTORY')
     validate = commands.add_parser('validate',help='Check initial structural rules')
     validate.add_argument('input')
+    validate.add_argument('--deep', action='store_true', help='Audit observed metadata, expressions and paths')
     compare = commands.add_parser('compare',help='Compare internal bytes and XML structure')
     compare.add_argument('input')
     compare.add_argument('other')
@@ -80,7 +93,7 @@ def main(argv=None):
             elif args.check_sources:
                 _, _, result = compile_specification(specification, args.input.resolve().parent)
             else:
-                result = {'valid': True, 'schema_version': 1,
+                result = {'valid': True, 'schema_version': 1, 'language': specification.get('language', 'pt-BR'),
                           'dependency_order': validate_specification(specification)}
             print(json.dumps(result, ensure_ascii=True, indent=2))
             return 0
@@ -93,7 +106,7 @@ def main(argv=None):
             if args.extract:
                 result['extracted_to'] = str(package.extract(args.extract))
         elif args.command == 'validate':
-            result = validate_package(package)
+            result = validate_package(package, deep=args.deep)
             code = 0 if result['valid'] else 1
         elif args.command == 'compare':
             result = compare_packages(package,Package.read(args.other))
@@ -116,7 +129,7 @@ def main(argv=None):
             written = Package.read(output)
             # repack verifies every candidate member byte before publication.
             validation['source_sha256'] = written.source_sha256
-            result = {'output':str(output),'edited_members':sorted(replacements),
+            result = {'schema_version':1,'output':str(output),'edited_members':sorted(replacements),
                       'comparison':compare_packages(package,written),
                       'validation':validation}
             if layout_report is not None:
@@ -125,7 +138,8 @@ def main(argv=None):
         print(json.dumps(result,ensure_ascii=True,indent=2))
         return code
     except (EngineError,OSError,UnicodeError,json.JSONDecodeError) as exc:
-        print(json.dumps({'error':str(exc)},ensure_ascii=True),file=sys.stderr)
+        code = 'IO_ERROR' if isinstance(exc, OSError) else 'OPERATION_ERROR'
+        print(json.dumps(_error_payload(code, str(exc), args.command), ensure_ascii=True), file=sys.stderr)
         return 2
 
 

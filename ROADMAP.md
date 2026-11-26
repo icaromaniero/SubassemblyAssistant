@@ -55,6 +55,20 @@ têm verificação estrutural e execução Autodesk pendente.
 A aplicação r7e aguarda a base exata do Solo Reforçado. A referência numérica e
 a ferramenta de auditoria estão disponíveis. Consulte o relatório do Sprint 05.
 
+## Sprint 06 — confiabilidade e distribuição
+
+Distribuição independente 0.6.0, validação profunda opt-in, localização pt-BR
+e en-US, medições de grafos e regressão em quatro versões Python. O contrato
+da CLI e do schema v1 está em `docs/INTEGRATION_CONTRACT.md`. Ainda é
+necessário recuperar a base exata da r7e e completar a homologação por arquivo.
+
+## Requisitos para o Sprint 07
+
+Fixar versão do motor, Python, schema e hash dos modelos. Definir execução
+isolada do adaptador, permissões de arquivos, coleta de diagnósticos,
+localização e registro por SHA-256 para ensaios Autodesk. A integração ainda
+não foi iniciada.
+
 ## Primeiro caso: Solo Reforçado em Aterro r7e
 
 Base atual fornecida: `SoloReforcado_Aterro.pkt`, SHA-256

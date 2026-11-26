@@ -13,6 +13,7 @@ from .flow_edit import insert_flow_step, insert_flow_decision, insert_progressiv
 from .flow_layout import organize_flowchart, inspect_layout
 from .native_declarations import apply_declaration
 from .package import Package
+from .localization import DEFAULT_LANGUAGE, localize_members, rename_flow_name
 from .specification import expand_operations, validate_specification
 from .validation import validate_package
 from .xml_index import XAML, XmlDocument, local
@@ -148,6 +149,9 @@ def compile_specification(spec, directory):
                                            **_activity_fields(action))
                 record['assigned'] = rendered['assigned']
                 updates = {member: rendered['bytes']}
+            elif op == 'rename_flow_name':
+                updates = {member: rename_flow_name(data, operation['chart'], operation['path'],
+                                                   operation['expected'], operation['name'])}
             elif op == 'layout':
                 chart = operation['chart']
                 edited = organize_flowchart(data, chart, nodes=operation.get('nodes'))
@@ -197,6 +201,10 @@ def compile_specification(spec, directory):
         except EngineError as exc:
             raise EngineError(f'Operation {index} ({op}): {exc}') from exc
 
+    language = spec.get('language', DEFAULT_LANGUAGE)
+    translations = spec.get('translations', {}).get(language, {})
+    localized, localization = localize_members(current.entries, translations)
+    current = _updated(current, localized)
     report = _check(current, 'Generated package')
     analysis = []
     for chart, initial in charts.items():
@@ -217,6 +225,7 @@ def compile_specification(spec, directory):
         'schema_version': 1, 'specification_sha256': _digest(canonical.encode()),
         'sources': {name: package.source_sha256 for name, package in packages.items()},
         'templates': provenance, 'operations': history, 'dependency_order': dependency_order,
+        'language': language, 'localization': localization,
         'path_analysis': analysis, 'base_validation': base_report,
         'validation': {key: value for key, value in report.items() if key != 'source_sha256'},
         'member_changes': {name: {'before': _digest(base.entries[name]), 'after': _digest(data)}
