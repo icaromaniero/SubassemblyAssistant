@@ -46,3 +46,31 @@ class SoloR7eReferenceTests(unittest.TestCase):
         self.assertEqual(len(offsets), 30)
         with self.assertRaises(EngineError):
             select_platform(faces+[Face(30, -1, 0)], target, 6, 'P')
+
+    def test_candidate_faces_cover_first_middle_last_and_preserve_width(self):
+        for height, advance, width, direction, index in (
+            (0.8, 0, 0.75, 1, 1),
+            (1.5, 0.12, 2, -1, 3),
+            (1.2, 0.20, 4.2, 1, 15),
+            (0.65, 0.12, 2, -1, 30),
+        ):
+            with self.subTest(height=height, width=width, index=index):
+                faces = [Face(direction*i*advance, -(i+1)*height, -i*height) for i in range(30)]
+                queried = []
+                level = -(index-0.5)*height
+                def surface(x):
+                    queried.append(x)
+                    return level
+                hit = select_platform(faces, surface, 3, 'E99' if direction < 0 else 'D99',
+                                      distance=width, direction=direction)
+                self.assertEqual((hit.step, len(queried)), (index, index))
+                self.assertAlmostEqual(abs(hit.p500[0]-hit.p72[0]), width)
+                self.assertEqual(hit.p72[1], hit.p500[1])
+                self.assertAlmostEqual(minimum_embedment(-level), max(0.40, -0.10*level))
+
+    def test_common_boundary_prefers_upper_face_and_missing_sample_advances(self):
+        faces = [Face(0, -1, 0), Face(0.12, -2, -1), Face(0.24, -3, -2)]
+        self.assertEqual(select_platform(faces, lambda _: -1, 3, 'D99').step, 1)
+        elevations = iter((None, -1.5, -2.5))
+        self.assertEqual(select_platform(faces, lambda _: next(elevations), 3, 'D99').step, 2)
+        self.assertEqual(next(elevations), -2.5)
