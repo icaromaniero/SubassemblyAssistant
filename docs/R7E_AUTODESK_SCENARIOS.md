@@ -102,3 +102,18 @@ SHA-256 do exemplar entregue `0b74b5abf0277591757fc016d49ed2ebc7a097837161549068
 
 Evidência enviada na conversa em vista do corredor e em seção.
 Build, parâmetros da estação e valores medidos não foram informados.
+
+No reteste complementar da H07, o usuário confirmou plataforma e feature line
+no modo elevação, largura de 2 m no modo somente EG e funcionamento no SAC.
+O fallback falhou no Civil 3D: sem EG, alterações na altura fixa mantiveram
+o muro em 30 m.
+
+## Reteste H08
+
+No Civil 3D, desassociar os targets EG e PerfilEmbutimento, atualizar o
+corredor e comparar duas alturas fixas abaixo do limite. Com AlturaBloco
+de 1 m, ensaiar 2 m e 10 m de AlturaMuro. A contagem esperada é de dois
+blocos inteiros e uma meia altura no primeiro caso, e dez inteiros e duas
+meias alturas no segundo. Repetir com EG associada, mas sem encontro válido,
+para confirmar o mesmo fallback. Conferir também a plataforma no modo
+elevação e os 2 m no modo somente EG.

@@ -318,3 +318,26 @@ uma vista do corredor e uma seção. Build Autodesk, parâmetros da estação
 e medições do embutimento não foram informados. O registro se aplica aos
 cenários relatados. A confirmação da plataforma com target de elevação
 permanece registrada na H06.
+
+## H08 — altura fixa no Civil 3D
+
+No reteste da H07, o usuário confirmou a geração da plataforma e da
+feature line no modo elevação, a largura de 2 m no modo somente EG e
+o funcionamento no SAC. Ao retirar a EG e variar a altura fixa, o muro
+permaneceu com 30 m. Build Autodesk e operações específicas no SAC não
+foram discriminados.
+
+Na H08, o fallback usa `P1.Y - AlturaMuro`
+como cota de referência. As decisões executam a quantidade calculada de
+blocos em todos os modos, com as regras de blocos inteiros e de meia altura
+usadas na H07 com target. A saída mantém o limite de 30 blocos. A busca EG
+e a plataforma do modo elevação conservam as operações da H07.
+
+PKT H08 em `artifacts/r7e_h08/`. SHA-256
+`ae51acb607037bde76ec1ad11cba6df93e779ae8b253792150221626aef65dc7`.
+A validação aprofundada passou com a mesma contagem de avisos da H07.
+A comparação confirmou as 29 decisões de continuidade por NumeroBlocos,
+a ligação do fallback ao cálculo da cota e o Flowchart sem conflitos.
+Passaram 71 testes unitários e 14 de integração. Dois testes históricos
+foram pulados por falta do manifesto local. O comportamento da H08
+aguarda reteste no Civil 3D.

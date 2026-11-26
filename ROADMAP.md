@@ -82,8 +82,10 @@ Consulte o [relatório de entrega](R7E_DELIVERY_REPORT.md) e a
 
 O usuário confirmou no Civil 3D a plataforma com target de elevação na
 H06. Na H07, confirmou o embutimento no modo somente EG e a comparação
-entre as duas superfícies para definir o talude de escavação. Os demais
-cenários permanecem com o estado registrado na matriz.
+entre as duas superfícies para definir o talude de escavação. O reteste da H07 também
+confirmou a plataforma e a feature line no modo elevação, os 2 m no modo
+somente EG e o funcionamento no SAC. A altura fixa exigiu a H08 e aguarda
+novo ensaio no Civil 3D.
 
 ## Integração futura com Subassembly Assistant
 

@@ -75,6 +75,17 @@ class SoloR7eReferenceTests(unittest.TestCase):
         self.assertEqual(select_platform(faces, lambda _: next(elevations), 3, 'D99').step, 2)
         self.assertEqual(next(elevations), -2.5)
 
+    def test_fixed_height_changes_course_count_without_targets(self):
+        from engineering.solo_reforcado_r7e import profile_courses
+
+        faces = [Face(i * 0.15, -i-1, -i) for i in range(30)]
+        for height, expected in ((2.0, (2, 1)), (5.9, (6, 1)), (10.0, (10, 2))):
+            with self.subTest(height=height):
+                result = select_platform(faces, lambda _: None, height, 'P99')
+                self.assertIsNone(result.step)
+                self.assertEqual(result.fallback_height, height)
+                self.assertEqual(profile_courses(result.fallback_height, 1), expected)
+
     def test_eg_hit_credits_buried_part_and_adds_half_courses(self):
         from engineering.solo_reforcado_r7e import profile_courses
 
