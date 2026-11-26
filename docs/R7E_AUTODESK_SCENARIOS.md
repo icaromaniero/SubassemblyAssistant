@@ -19,3 +19,13 @@ parâmetros, targets, resultado e evidência. Os ensaios Autodesk estão pendent
 | Embutimento | Altura útil abaixo de 4 m, exatamente 4 m e acima de 4 m | Expressão usa 0,40 m até o limiar e 10% acima. Conferir realização na geometria de blocos inteiros e meias alturas. |
 | Layout | Abrir preview Layout sem targets e alternar para Roadway | Layout original preservado. A busca e o novo mark ocorrem no Roadway com acerto EG. |
 | Pontos marcados | Acerto EG e, separadamente, perfil e altura fixa | Um único InicioEmbutimento em P72 no acerto EG. BaseMuro em P501 e TopoEscavacao em P503. |
+
+## Reteste H01
+
+| Cenário | Verificação |
+|---|---|
+| Corredor com EG | Reimportar a H01, reconstruir o corredor e procurar o código InicioEmbutimento na lista de feature lines. Conferir continuidade nas estações consecutivas onde P72 é emitido. P500 deve manter E99/D99 e o link da plataforma deve manter Top. |
+| Perfil entre blocos | Em uma seção com altura de bloco de 1 m e altura até o perfil de 5,10 m, conferir seis blocos inteiros e nenhum meio bloco adicional. |
+| Perfil próximo do fim do bloco | Em uma seção com bloco de 1 m e altura até o perfil de 5,90 m, conferir seis blocos inteiros e um meio bloco adicional. |
+| Perfil em cota de assentamento | Em 5,00 m com bloco de 1 m, conferir cinco blocos inteiros e um meio bloco adicional. |
+| Prioridade e regressão | Ativar PerfilEmbutimento e EG na mesma seção e conferir prioridade do perfil. Em seguida, remover o perfil e repetir o ensaio de EG já aprovado pelo usuário. |

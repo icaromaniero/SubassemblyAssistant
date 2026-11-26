@@ -93,3 +93,49 @@ python tools/run_regression.py
 Os SVGs, relatórios de compilação, validação, comparação e regressão ficam
 em `artifacts/r7e/`. O Sprint 07 e o plugin Subassembly Assistant permanecem
 fora desta entrega.
+
+## H01 — retorno da homologação
+
+O usuário informou que abriu um experimental no SAC e no Civil 3D. No ensaio
+com EG, a consulta a 2 m e o início do embutimento funcionaram. A feature line
+do início do embutimento não foi gerada. Ao usar PerfilEmbutimento, a
+quantidade de degraus fez o escalonamento ultrapassar a extensão esperada.
+A mensagem não identificou o hash do exemplar, a versão Autodesk ou os
+parâmetros da estação exibida.
+
+A H01 mantém o Mark Point único em P72 e inclui o código de ponto literal
+`InicioEmbutimento` em P72 para o corredor. O link L671 continua com código
+`Top`. P500 mantém apenas `[CodigoP99]`. O código novo acompanha P72 nas
+estações do ramo EG que emitem esse ponto.
+
+No modo PerfilEmbutimento, as 29 decisões após o primeiro degrau passam a
+respeitar `NumeroBlocos`. Os blocos inteiros cobrem a altura até o perfil.
+A parte do último bloco inteiro que já está abaixo da cota do perfil conta
+para o embutimento. Somente o saldo é complementado em meias alturas, com
+avanço a cada par, mantido o teto existente de 30 etapas principais. Isso
+preserva as alturas inteiras e de meio bloco. Entre cotas de assentamento o
+perfil pode cruzar dentro de um bloco. A execução fora do modo de perfil
+mantém as expressões originais como ramo alternativo.
+
+| Altura até perfil | Altura de bloco | Inteiros | Meios adicionais |
+|---:|---:|---:|---:|
+| 5,10 m | 1,00 m | 6 | 0 |
+| 5,90 m | 1,00 m | 6 | 1 |
+| 5,00 m | 1,00 m | 5 | 1 |
+| 6,00 m | 1,50 m | 4 | 1 |
+
+As especificações H01 recompilam a partir dos mesmos
+modelos nativos. Os PKTs, diagnósticos e comparações ficam em
+`artifacts/r7e_h01/`. O reteste funcional da H01 está pendente.
+
+| H01 | SHA-256 |
+|---|---|
+| 03 | `649184138a4d454caac3b56a2623b249559a70d9bc3833fd0110eac39f656ba6` |
+| 30 | `d76f09c2a0df49e3354fbfe4101470db53f88670bff14566ef15e303c780bcef` |
+
+As duas H01 passaram na validação aprofundada com os mesmos totais de
+diagnósticos da r7e anterior. A comparação confirmou apenas o XAML alterado,
+as mesmas arestas e posições do Flowchart e as expressões anteriores nas
+alternativas das 90 alterações condicionais de perfil. Passaram 65 testes
+unitários e 14 integrações. Duas integrações dependentes dos fixtures
+históricos continuam pendentes.

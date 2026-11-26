@@ -1,6 +1,6 @@
 """Numerical reference for r7e. It does not produce or alter a SAC workflow."""
 from dataclasses import dataclass
-from math import isfinite
+from math import ceil, isfinite
 
 from pkt_engine.errors import EngineError
 from pkt_engine.parametric_geometry import Face, first_valid, query_horizontal_intersection
@@ -54,3 +54,14 @@ def minimum_embedment(useful_height):
     if not isfinite(useful_height) or useful_height < 0:
         raise EngineError('Useful height must be finite and nonnegative')
     return max(0.40, 0.10*useful_height)
+
+
+def profile_courses(exposed_height, block_height):
+    """Return full courses to the profile and additional buried half courses."""
+    if not isfinite(block_height) or block_height <= 0:
+        raise EngineError('Block height must be finite and positive')
+    minimum = minimum_embedment(exposed_height)
+    exposed = ceil(round(exposed_height/block_height, 9))
+    credited = max(0.0, exposed*block_height-exposed_height)
+    buried = ceil(round(max(0.0, minimum-credited)/(block_height/2), 9))
+    return exposed, buried

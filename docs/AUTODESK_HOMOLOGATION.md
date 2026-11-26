@@ -23,3 +23,11 @@ sprints. Registre separadamente a validação estrutural fornecida pelo motor.
 A confirmação da barragem corrigida no Civil 3D em 05/11/2026 permanece no
 registro histórico do Subassembly Assistant. Ela se aplica ao arquivo
 corrigido que o usuário testou.
+
+## Retorno do Solo Reforçado r7e
+
+O usuário relatou abertura no SAC e Civil 3D e funcionamento da consulta EG a
+2 m e do início do embutimento. Relatou ausência da feature line do ponto
+marcado e escalonamento excessivo com PerfilEmbutimento. O PKT individual e
+o build Autodesk não foram especificados. As correções H01 aguardam reteste,
+conforme a [matriz da r7e](R7E_AUTODESK_SCENARIOS.md).

@@ -74,3 +74,11 @@ class SoloR7eReferenceTests(unittest.TestCase):
         elevations = iter((None, -1.5, -2.5))
         self.assertEqual(select_platform(faces, lambda _: next(elevations), 3, 'D99').step, 2)
         self.assertEqual(next(elevations), -2.5)
+
+    def test_profile_credits_buried_part_of_crossing_course(self):
+        from engineering.solo_reforcado_r7e import profile_courses
+        self.assertEqual(profile_courses(5.1, 1), (6, 0))
+        self.assertEqual(profile_courses(5.9, 1), (6, 1))
+        self.assertEqual(profile_courses(5.0, 1), (5, 1))
+        self.assertEqual(profile_courses(7.8, 1.5), (6, 0))
+        self.assertEqual(profile_courses(6.0, 1.5), (4, 1))

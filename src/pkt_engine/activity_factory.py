@@ -44,13 +44,14 @@ def native_arguments(doc, node):
                     raise EngineError(f'Ambiguous SetVariableValue.{role} at {node.path}')
                 arguments[role] = doc.by_path[fields[0].children[0]]
     if node.tag == '{'+SAC+'}CreatePoint':
-        fields = [doc.by_path[p] for p in node.children if doc.by_path[p].tag == node.tag+'.PointCodes']
-        if len(fields) == 1 and len(fields[0].children) == 1:
-            listing = doc.by_path[fields[0].children[0]]
-            if local(listing.tag) == 'List' and len(listing.children) == 1:
-                item = doc.by_path[listing.children[0]]
-                if item.tag == '{'+WF+'}InArgument' and item.attributes.get(TYPE_ARGUMENTS) == 'x:String':
-                    arguments['PointCodes'] = item
+        for role in ('PointCodes', 'AutoLinkCodes'):
+            fields = [doc.by_path[p] for p in node.children if doc.by_path[p].tag == node.tag+'.'+role]
+            if len(fields) == 1 and len(fields[0].children) == 1:
+                listing = doc.by_path[fields[0].children[0]]
+                if local(listing.tag) == 'List' and len(listing.children) == 1:
+                    item = doc.by_path[listing.children[0]]
+                    if item.tag == '{'+WF+'}InArgument' and item.attributes.get(TYPE_ARGUMENTS) == 'x:String':
+                        arguments[role] = item
     return arguments
 
 
