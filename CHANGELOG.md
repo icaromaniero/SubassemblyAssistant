@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-11-26
+
+- Inclui extensões nativas até a r7e H09 e mantém o contrato JSON Schema v1.
+- Adiciona comandos de catálogo e localização de PKTs à CLI do motor.
+- Adiciona o adaptador `pkt-assistant` com oito operações, limites de
+  execução e restrição ao workspace autorizado.
+- Integra instruções e referências ao Subassembly Assistant privado 0.1.12.
+
 ## Aplicação real r7e — 2026-11-26
 
 - Encerrados os Sprints 05 e 06 no escopo ensaiado. A H09 fecha a

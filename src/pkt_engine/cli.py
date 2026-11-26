@@ -3,6 +3,7 @@ import argparse
 from copy import copy
 import json
 from pathlib import Path
+from importlib.resources import files
 import sys
 from types import MappingProxyType
 
@@ -12,6 +13,7 @@ from .inventory import inspect_package
 from .validation import validate_package
 from .comparison import compare_packages
 from .editing import patch_package
+from .localization import localize_members
 from .errors import EngineError
 from .flow_layout import inspect_layout, organize_flowchart
 from .xml_index import WF, XmlDocument
@@ -82,8 +84,17 @@ def main(argv=None):
     generate = commands.add_parser('generate', help='Compile a pinned parametric specification to a new PKT')
     generate.add_argument('input', type=Path)
     generate.add_argument('output', type=Path)
+    localize = commands.add_parser('localize', help='Apply literal presentation translations to a new PKT')
+    localize.add_argument('input')
+    localize.add_argument('output')
+    localize.add_argument('translations', type=Path)
+    localize.add_argument('--language', choices=('pt-BR', 'en-US'), default='pt-BR')
+    commands.add_parser('catalog', help='Return the packaged native activity catalog')
     args = parser.parse_args(argv)
     try:
+        if args.command == 'catalog':
+            print(files('pkt_engine').joinpath('activity_catalog.json').read_text(encoding='utf-8'))
+            return 0
         if args.command in ('validate-spec', 'generate'):
             from .compiler import compile_specification, generate_specification
             from .specification import load_specification, validate_specification
@@ -114,15 +125,31 @@ def main(argv=None):
         else:
             replacements = {}
             layout_report = None
+            localization_report = None
             if args.command == 'layout':
                 replacements, layout_report = _layout_replacements(package, args)
+            elif args.command == 'localize':
+                from .specification import load_specification, validate_specification
+
+                translations = load_specification(args.translations)
+                validate_specification({
+                    'schema_version': 1,
+                    'base': {'path': package.source.name, 'sha256': package.source_sha256},
+                    'operations': [{'op': 'layout', 'chart': '/0'}],
+                    'translations': translations,
+                })
+                if args.language not in translations:
+                    raise EngineError(f'Missing translation dictionary: {args.language}')
+                replacements, localization_report = localize_members(package.entries,
+                                                                      translations[args.language])
+                localization_report['language'] = args.language
             elif args.patch:
                 patches = json.loads(Path(args.patch).read_text(encoding='utf-8-sig'))
                 replacements = patch_package(package,patches)
             candidate = copy(package)
             candidate.entries = MappingProxyType({**package.entries,**replacements})
             validation = validate_package(candidate)
-            if (replacements or layout_report is not None) and not validation['valid']:
+            if (replacements or layout_report is not None or localization_report is not None) and not validation['valid']:
                 raise EngineError('Edited package fails structural validation; no output written: ' +
                                   ', '.join(d['code'] for d in validation['diagnostics'] if d['severity']=='error'))
             output = package.repack(args.output,replacements)
@@ -134,6 +161,8 @@ def main(argv=None):
                       'validation':validation}
             if layout_report is not None:
                 result['layout'] = layout_report
+            if localization_report is not None:
+                result['localization'] = localization_report
             code = 0 if validation['valid'] else 1
         print(json.dumps(result,ensure_ascii=True,indent=2))
         return code

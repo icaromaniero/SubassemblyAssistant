@@ -94,3 +94,11 @@ registro por SHA-256 dos ensaios Autodesk. A integração deve transportar
 dicionários de tradução versionados e a proveniência como entradas distintas
 da lógica de engenharia. O executável legacy e a compilação Autodesk
 continuam fora do processo do motor.
+
+## Adaptador do Subassembly Assistant
+
+O motor 0.7.0 mantém o JSON Schema v1 e inclui as operações nativas usadas
+até a r7e H09. A CLI acrescenta `catalog` e
+`localize entrada.pkt saida.pkt traducoes.json --language pt-BR`.
+O [contrato do adaptador](PKT_ASSISTANT.md) descreve a operação por arquivo
+JSON e os requisitos do executor local.

@@ -169,3 +169,13 @@ parâmetros observados. `parametric_geometry` oferece operações numéricas
 reutilizáveis e independentes da serialização. A lógica de referência do Solo
 Reforçado reside em `engineering/`, fora de `pkt_engine`. O compilador não
 executa expressões SAC nem carrega DLLs.
+
+## Integração adicionada no Sprint 07
+
+O agente escolhe modelos e regras de engenharia e fornece JSON ao
+`pkt-assistant`. O adaptador autoriza caminhos e executa a CLI do motor
+em subprocesso com timeout, usando o mesmo Python isolado da instalação.
+A CLI aplica as operações públicas sobre os membros PKT. As regras
+específicas da r7e ficam em `engineering/` e nas suas especificações.
+O [contrato do adaptador](docs/PKT_ASSISTANT.md) descreve o executor e
+os limites de autorização.

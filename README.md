@@ -208,3 +208,6 @@ Ver [relatório de entrega](SPRINT01_DELIVERY_REPORT.md),
 [próximas etapas](ROADMAP.md). A proveniência e os hashes estão em
 `tests/fixtures/manifest.json`; a autoria dos exemplos é preservada. As cópias
 de teste não conferem autorização de redistribuição dos materiais de terceiros.
+
+O Subassembly Assistant usa o executável `pkt-assistant` para chamar as
+operações do motor via JSON. Consulte a [instalação e o contrato do adaptador](docs/PKT_ASSISTANT.md).

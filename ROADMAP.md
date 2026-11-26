@@ -63,12 +63,14 @@ da CLI e do schema v1 está em `docs/INTEGRATION_CONTRACT.md`. A recuperação
 da base permitiu concluir os ensaios estruturais da r7e. A homologação
 Autodesk por arquivo permanece pendente.
 
-## Requisitos para o Sprint 07
+## Sprint 07 — integração ao Subassembly Assistant
 
-Fixar versão do motor, Python, schema e hash dos modelos. Definir execução
-isolada do adaptador, permissões de arquivos, coleta de diagnósticos,
-localização e registro por SHA-256 para ensaios Autodesk. A integração ainda
-não foi iniciada.
+Motor 0.7.0 e adaptador JSON instaláveis em ambiente local, com o plugin
+privado 0.1.12 orientando o agente no Codex. As oito operações foram
+ensaiadas pelo executor Codex com wheel instalado em ambiente limpo.
+Hosts sem executor precisam de serviço privado para executar operações.
+Consulte o [relatório do Sprint 07](SPRINT07_DELIVERY_REPORT.md) e o
+[consolidado do roadmap](ROADMAP_CLOSURE_REPORT.md).
 
 ## Primeiro caso: Solo Reforçado em Aterro r7e
 
@@ -85,8 +87,8 @@ artefato de encerramento, com InicioEmbutimento confirmado em altura
 fixa no Civil 3D. As confirmações anteriores permanecem associadas às
 respectivas revisões na matriz Autodesk.
 
-## Integração futura com Subassembly Assistant
+## Execução em outros hosts
 
-Usar API Python ou CLI JSON versionada. Camada do plugin escolhe exemplos e regras
-de engenharia; o motor processa arquivos e retorna diagnósticos. Execução Autodesk
-e suas evidências ficam em adaptador separado, nunca inferidas de ZIP/XML válido.
+A integração no Codex usa a CLI versionada. Hosts somente com skills
+precisam de transporte autenticado para um executor privado. Os ensaios
+Autodesk permanecem separados da validação estrutural do motor.
