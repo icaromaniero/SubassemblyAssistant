@@ -1,9 +1,10 @@
 # Sprint 06 — confiabilidade, localização e distribuição
 
-> Fechamento posterior: a base foi recuperada e os PKTs experimentais de
-> três e 30 degraus passaram na validação estrutural. Consulte o
-> [relatório da aplicação real](R7E_DELIVERY_REPORT.md). A homologação Autodesk
-> permanece pendente. O texto abaixo registra o estado de cada entrega anterior.
+> **Encerrado em 26/11/2026.** A entrega computacional v0.6.0 foi aprovada
+> e a aplicação real r7e foi aceita no escopo dos ensaios informados pelo
+> usuário. O [relatório da r7e](R7E_DELIVERY_REPORT.md#fechamento-dos-sprints-05-e-06)
+> registra os resultados por revisão e as pendências históricas. As seções
+> abaixo preservam o estado na data da entrega original.
 
 Data: 26/11/2026. Entrega independente `pkt-engine 0.6.0`. A geração da r7e
 continua bloqueada pela ausência da base exata. A integração definitiva ao

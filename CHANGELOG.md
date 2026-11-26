@@ -2,6 +2,9 @@
 
 ## Aplicação real r7e — 2026-11-26
 
+- Encerrados os Sprints 05 e 06 no escopo ensaiado. A H09 fecha a
+  aplicação real r7e com InicioEmbutimento confirmado em altura fixa
+  no Civil 3D.
 - Gerados e verificados os experimentais de 3 e 30 degraus na base recuperada.
 - Adicionados agrupamento e guardas nativas, fallback explícito, edição
   controlada de atividades e análise ordenada de sequência.

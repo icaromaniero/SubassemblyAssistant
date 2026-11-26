@@ -80,12 +80,10 @@ paramétrica, passaram na validação aprofundada e têm layout idempotente.
 Consulte o [relatório de entrega](R7E_DELIVERY_REPORT.md) e a
 [matriz Autodesk](docs/R7E_AUTODESK_SCENARIOS.md).
 
-O usuário confirmou no Civil 3D a plataforma com target de elevação na
-H06. Na H07, confirmou o embutimento no modo somente EG e a comparação
-entre as duas superfícies para definir o talude de escavação. O reteste da H07 também
-confirmou a plataforma e a feature line no modo elevação, os 2 m no modo
-somente EG e o funcionamento no SAC. A altura fixa foi confirmada na H08. A H09 leva o código InicioEmbutimento
-ao modo de altura fixa e aguarda reteste no corredor.
+Os Sprints 05 e 06 foram encerrados no escopo ensaiado. A H09 é o
+artefato de encerramento, com InicioEmbutimento confirmado em altura
+fixa no Civil 3D. As confirmações anteriores permanecem associadas às
+respectivas revisões na matriz Autodesk.
 
 ## Integração futura com Subassembly Assistant
 

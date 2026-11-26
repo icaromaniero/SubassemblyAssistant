@@ -361,4 +361,23 @@ A validação aprofundada passou. A comparação confirmou a convergência
 da altura fixa e dos targets antes de P72, a ordem de criação do ponto
 e do Mark Point, e o layout sem conflitos. Passaram 71 testes unitários
 e 14 de integração. Dois testes históricos foram pulados por falta
-do manifesto local. A feature line em altura fixa aguarda reteste no Civil 3D.
+do manifesto local. O usuário confirmou a geração de InicioEmbutimento
+em altura fixa no Civil 3D.
+
+## Fechamento dos Sprints 05 e 06
+
+Encerrados em 26/11/2026 com a aprovação computacional do PKT Engine
+v0.6.0 e o aceite da aplicação real r7e no escopo ensaiado.
+
+| Revisão | Confirmação funcional informada pelo usuário |
+| --- | --- |
+| H07 | SAC operacional. No Civil 3D, plataforma e feature line no modo elevação, largura de 2 m e embutimento com somente EG e comparação das duas superfícies para o talude de escavação. |
+| H08 | Altura fixa correta no Civil 3D. |
+| H09 | Geração de InicioEmbutimento na altura fixa no Civil 3D. |
+
+A H09 é o artefato de encerramento. Seu hash e sua validação estrutural
+constam acima. A [matriz de ensaios](docs/R7E_AUTODESK_SCENARIOS.md)
+mantém cada confirmação associada à revisão ensaiada. Os builds Autodesk,
+a verificação próxima ao limite de 30 blocos e os dois testes históricos
+dependentes do manifesto local seguem sem confirmação. A integração ao
+Subassembly Assistant permanece no escopo futuro do Sprint 07.

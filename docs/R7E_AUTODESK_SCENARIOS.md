@@ -128,3 +128,12 @@ na face na cota P1.Y − AlturaMuro. Confirmar a feature line de código
 InicioEmbutimento no corredor, inclusive sem a plataforma. Repetir com
 EG associada e sem encontro válido. Conferir P72 e a plataforma também
 nos modos com perfil e com somente EG.
+
+### Resultado informado pelo usuário em 26/11/2026
+
+No Civil 3D, o usuário confirmou que InicioEmbutimento foi gerado no
+reteste da H09 em altura fixa e autorizou o encerramento dos sprints.
+A revisão associa-se ao PKT entregue com SHA-256
+`f99fef466332a428f7f3c6b82b1458794a878780640d158de5b2d5d341e05d20`.
+O build e o resultado do ensaio próximo ao limite de 30 blocos não
+foram informados.
