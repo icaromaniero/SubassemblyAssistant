@@ -37,6 +37,22 @@ def step_properties(label):
     return {'DisplayName': label, 'FromPoint': 'P1'}
 
 
+def check_progressive_paths(data, conditions, join):
+    graph = read_graph(data, CHART)
+    targets = {(edge.source, edge.label): edge.target for edge in graph.edges}
+    current = targets[CHART, 'start']
+    current = targets[current, 'next']
+    for condition in conditions:
+        if graph.nodes[current].attributes.get('Condition') != condition:
+            raise RuntimeError(f'Unexpected decision order at {current}')
+        arm = targets[current, 'true']
+        while arm != join:
+            arm = targets[arm, 'next']
+        current = targets[current, 'false']
+    while current != join:
+        current = targets[current, 'next']
+
+
 def save(base, member, candidate, output):
     base.repack(output, {member: candidate})
     saved = Package.read(output)
@@ -108,6 +124,10 @@ def main():
     fallback = graph_action(edited, 'Sprint 03C fallback')
     join = next(e.target for e in graph.edges if e.source == link_step.path and e.label == 'next')
     edited = clone_subgraph(edited, CHART, fallback.path, 'next', edited, CHART, layout.path, join)
+    graph = read_graph(edited, CHART)
+    link_step = graph_action(edited, 'Sprint 03C link')
+    join = next(e.target for e in graph.edges if e.source == link_step.path and e.label == 'next')
+    check_progressive_paths(edited, [condition for condition, _ in queries], join)
     records.append(save(base, member, edited, args.output/'03C_Piloto02_Consultas.pkt'))
 
     manifest = {

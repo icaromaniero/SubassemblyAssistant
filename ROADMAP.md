@@ -22,9 +22,11 @@ de grafo dependem de exemplar/etapa futura; homologação Autodesk pendente.
 
 ## Sprint 03 — edição de Flowcharts
 
-Parcial: leitura de grafo, diagnóstico de referências/ciclos/nós inalcançáveis
-e reconexão de referências existentes. Pendentes: novos FlowSteps/decisões,
-clonagem de subgrafos, disponibilidade por caminho e layout mínimo validado.
+Entregues experimentalmente: leitura e reconexão de grafo, inserção de
+FlowSteps e decisões, clonagem de regiões inline e análise estática de
+disponibilidade. Os três PKTs e a cobertura constam no relatório do Sprint 03.
+Continuam pendentes a validação visual, a homologação Autodesk e a ampliação
+dos formatos de aresta e de subgrafo suportados.
 
 - Modelo de grafo separado da representação lexical XAML, com mapeamento reversível.
 - Resolução de escopos e referências, alocação de IDs e preservação de layout.

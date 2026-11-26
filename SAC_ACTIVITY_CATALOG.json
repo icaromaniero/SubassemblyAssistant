@@ -3113,7 +3113,15 @@
       ],
       "LinkNumber": "ALn observed"
     },
-    "flow_graph": "read_existing_edges_and_rewire_existing_x_reference",
+    "flow_graph": {
+      "status": "experimental_lexical_insertion_and_cloning",
+      "operations": ["insert_flow_step", "insert_flow_decision", "insert_progressive_decisions", "clone_subgraph"],
+      "editable_edge_form": "explicit property element with one inline node or x:Reference",
+      "visual_keys": ["ShapeLocation", "ShapeSize", "ConnectorLocation", "TrueConnector", "FalseConnector"],
+      "pilot_source": "proCIVIL_2018_1_0_3_SkladbaZdi.pkt",
+      "aux_link_pilot_exemplar": "proCIVIL_2018_1_0_1_Trativod.pkt",
+      "evidence": "SPRINT03_DELIVERY_REPORT.md"
+    },
     "sac_opening": "not_tested",
     "civil3d_execution": "not_tested"
   }

@@ -1,12 +1,15 @@
 # PKT Engine — Sprint 01
 
-## Sprint 03 — análise e edição limitada de grafos
+## Sprint 03 — edição experimental de Flowcharts
 
-`pkt_engine.flow_graph.read_graph(xaml, chart_path)` lê nós, arestas,
-alcançabilidade, referências ausentes e ciclos de um Flowchart existente.
-`rewire_reference` altera uma `x:Reference` existente, preservando os demais
-bytes. Inserção de novos FlowSteps e reconstrução de layout ainda não estão
-homologadas e permanecem fora da API segura.
+`pkt_engine.flow_graph.read_graph(xaml, chart_path)` lê nós, conexões,
+alcançabilidade, referências ausentes e ciclos. `rewire_reference` altera uma
+referência existente. Em `pkt_engine.flow_edit`, `insert_flow_step`,
+`insert_flow_decision`, `insert_progressive_decisions` e `clone_subgraph`
+produzem XAML editado com exemplares nativos e mudanças localizadas.
+`pkt_engine.flow_analysis` verifica definições de pontos, links e variáveis
+nos caminhos do grafo. Consulte [o relatório](SPRINT03_DELIVERY_REPORT.md)
+para os formatos suportados, os PKTs, a reprodução e a homologação pendente.
 
 ## Sprint 02 — clonagem experimental
 

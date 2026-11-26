@@ -1,7 +1,7 @@
 """Conservative lexical cloning of SAC-authored activity fragments.
 
 No activity is synthesized: a template must exist in a real PKT. Insertion is
-limited to Sequence children; Flowchart graph editing belongs to Sprint 03.
+limited to Sequence children. See flow_edit for native Flowchart operations.
 """
 from dataclasses import dataclass
 from hashlib import sha256
