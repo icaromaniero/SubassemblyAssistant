@@ -138,3 +138,44 @@ Integração não depende de tabelas de geometria da barragem ou do solo reforç
 As regras reconhecidas de declarações/saídas são evidenciadas nos exemplares;
 novas atividades não recebem serialização presumida. Limites e ausências de
 cobertura constam em KNOWN_ISSUES.md.
+
+
+## Sprint 04 — organização visual
+
+`flow_layout` lê o grafo do Flowchart e as folhas do dicionário nativo de
+apresentação no escopo selecionado. O nível de cada nó é definido pelo maior
+caminho que entra nele. A ordenação usa somente o grafo. As dimensões
+seriais de cada nó orientam a reserva de espaço.
+
+`layout_geometry` testa interseções de segmentos com caixas e procura
+polilinhas ortogonais. Quando os caminhos diretos com até dois cotovelos
+estão ocupados, o roteador procura um caminho na grade formada pelas bordas
+dos obstáculos. Os conectores longos que convergem podem usar canais externos
+distintos. O modo localizado mantém caixas fixas e recalcula apenas as
+arestas incidentes à seleção. `editing.patch_xml` aplica as mudanças em
+folhas visuais existentes. O empacotador verifica os membros na publicação.
+
+
+## Sprint 05 — especificações paramétricas
+
+`specification` valida o contrato JSON Schema v1, expande repetições limitadas
+e valida o grafo de dependências declarado. `compiler` fixa as fontes por
+SHA-256, extrai os modelos nativos e aplica as operações na ordem. Fluxos
+progressivos usam o editor e o organizador existentes. A compilação ocorre em
+memória e publica somente um PKT estruturalmente válido em destino novo.
+
+`native_declarations` edita as formas de declaração e os espelhos de
+parâmetros observados. `parametric_geometry` oferece operações numéricas
+reutilizáveis e independentes da serialização. A lógica de referência do Solo
+Reforçado reside em `engineering/`, fora de `pkt_engine`. O compilador não
+executa expressões SAC nem carrega DLLs.
+
+## Integração adicionada no Sprint 07
+
+O agente escolhe modelos e regras de engenharia e fornece JSON ao
+`pkt-assistant`. O adaptador autoriza caminhos e executa a CLI do motor
+em subprocesso com timeout, usando o mesmo Python isolado da instalação.
+A CLI aplica as operações públicas sobre os membros PKT. As regras
+específicas da r7e ficam em `engineering/` e nas suas especificações.
+O [contrato do adaptador](docs/PKT_ASSISTANT.md) descreve o executor e
+os limites de autorização.

@@ -39,7 +39,7 @@ class Node:
 
 
 class XmlDocument:
-    def __init__(self, data, max_depth=256, max_nodes=200000):
+    def __init__(self, data, max_depth=320, max_nodes=200000):
         self.data = data
         self.editable = True
         work = data

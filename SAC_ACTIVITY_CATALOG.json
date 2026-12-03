@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "engine_version": "0.7.0",
   "scope": "observed in three real fixtures; not a complete SAC schema",
   "sources": [
     {
@@ -3113,8 +3114,61 @@
       ],
       "LinkNumber": "ALn observed"
     },
-    "flow_graph": "read_existing_edges_and_rewire_existing_x_reference",
+    "flow_graph": {
+      "status": "experimental_lexical_insertion_and_cloning",
+      "operations": ["insert_flow_step", "insert_flow_decision", "insert_progressive_decisions", "clone_subgraph"],
+      "editable_edge_form": "explicit property element with one inline node or x:Reference",
+      "visual_keys": ["ShapeLocation", "ShapeSize", "ConnectorLocation", "TrueConnector", "FalseConnector"],
+      "pilot_source": "proCIVIL_2018_1_0_3_SkladbaZdi.pkt",
+      "aux_link_pilot_exemplar": "proCIVIL_2018_1_0_1_Trativod.pkt",
+      "evidence": "SPRINT03_DELIVERY_REPORT.md"
+    },
     "sac_opening": "not_tested",
     "civil3d_execution": "not_tested"
+  },
+  "sprint04": {
+    "operation": "visual_only_flowchart_layout",
+    "native_models": ["proCIVIL_2018_1_0_3_SkladbaZdi.pkt", "proCIVIL_2018_1_0_1_Trativod.pkt"],
+    "native_cfg_version": "ForMatterhorn",
+    "native_cfg_version_number": "12.0.842.0",
+    "visual_keys": ["ShapeLocation", "ShapeSize", "ConnectorLocation", "TrueConnector", "FalseConnector", "Width", "Height"],
+    "unsupported_ports": ["FlowSwitch.Cases", "FlowSwitch.Default"],
+    "compile_status": "original_dll_bytes_preserved",
+    "sac_opening": "not_tested",
+    "civil3d_execution": "not_tested",
+    "evidence": "SPRINT04_DELIVERY_REPORT.md",
+    "experimental_pkts_user_report": "opened_and_worked_general_confirmation"
+  },
+  "sprint05": {
+    "specification_schema": "src/pkt_engine/specification.schema.json",
+    "activity_models": {
+      "surface_query": ["CreateAuxPoint.DeltaXOnSurface", "CreatePoint.DeltaXOnSurface", "CreatePoint.SlopeToSurface", "CreateAuxPoint.SlopeToSurface"],
+      "intersection": "AuxIntersection with native typed InArguments",
+      "tested_intersection_contract": "IntersectionLinkPointSlope",
+      "string_initializer": "InternalVariableDefine.DefaultValue typed InArgument and Variable typed OutArgument"
+    },
+    "tested_surface_query_contract": "Trativod CreateAuxPoint.DeltaXOnSurface",
+    "declaration_models": {
+      "parameter": "x:Members/x:Property plus Subassembly attribute and synchronized scalar ATC Params",
+      "target": "x:Members/x:Property plus Subassembly PreviewTarget attribute without unsupported mirrors",
+      "variable": "native WF Variable in an existing Flowchart.Variables or Sequence.Variables collection"
+    },
+    "r7e_base": "missing_from_workspace",
+    "sac_opening": "not_tested",
+    "civil3d_execution": "not_tested",
+    "evidence": "SPRINT05_DELIVERY_REPORT.md"
+  },
+  "sprint06": {
+    "release": "0.6.0",
+    "deep_checks": ["XAML_ATC_scalar_mirror", "CFG_CreatedWith", "native_target_preview_binding", "typed_surface_arguments", "VB_delimiter_balance", "static_flow_path_availability", "PE_CLR_inventory"],
+    "localization": {
+      "default": "pt-BR",
+      "languages": ["pt-BR", "en-US"],
+      "observed_surfaces": ["XAML_DisplayName2Attribute", "XAML_Description2Attribute", "XAML_activity_DisplayName", "CustomErrorReportActivity_literal_Message", "ATC_Params_DisplayName_Description", "ATC_custom_Enum_DisplayName", "EMD_custom_EnumItem_DisplayName"],
+      "internal_rename_operation": "rename_flow_name",
+      "preservation": "lexical_reverse_patch_and_member_comparison"
+    },
+    "compiled_sync": "not_verified",
+    "evidence": "SPRINT06_DELIVERY_REPORT.md"
   }
 }

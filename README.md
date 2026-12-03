@@ -1,12 +1,64 @@
 # PKT Engine — Sprint 01
 
-## Sprint 03 — análise e edição limitada de grafos
+## Sprint 06 — distribuição, auditoria e localização
 
-`pkt_engine.flow_graph.read_graph(xaml, chart_path)` lê nós, arestas,
-alcançabilidade, referências ausentes e ciclos de um Flowchart existente.
-`rewire_reference` altera uma `x:Reference` existente, preservando os demais
-bytes. Inserção de novos FlowSteps e reconstrução de layout ainda não estão
-homologadas e permanecem fora da API segura.
+O pacote `pkt-engine 0.6.0` inclui CLI e JSON Schema v1. Use
+`pkt-engine validate arquivo.pkt --deep` para auditar espelhos de parâmetros,
+targets, expressões reconhecidas, disponibilidade por caminho e membros
+compilados. A configuração de localização aceita `pt-BR` e `en-US`.
+Veja o [contrato](docs/INTEGRATION_CONTRACT.md), a
+[matriz Python](docs/PYTHON_COMPATIBILITY.md) e o
+[relatório do Sprint 06](SPRINT06_DELIVERY_REPORT.md).
+A suíte consolidada roda com `python tools/run_regression.py`.
+
+## Sprint 05 — especificações paramétricas
+
+Valide o JSON v1 ou compile um PKT usando entradas fixadas por SHA-256:
+
+```powershell
+py pkt.py validate-spec especificacao.json
+py pkt.py validate-spec especificacao.json --check-sources
+py pkt.py generate especificacao.json experimento.pkt
+```
+
+O [schema](src/pkt_engine/specification.schema.json) descreve as operações de
+declaração, edição, repetição, primeira solução válida, fallback e organização
+visual. Os caminhos de pacotes relativos são resolvidos a partir do diretório
+da especificação. A CLI escreve o relatório JSON em stdout. Veja os exemplos
+nativos, requisitos de modelos e limites no [relatório do Sprint 05](SPRINT05_DELIVERY_REPORT.md).
+
+## Sprint 04 — organizador visual de Flowcharts
+
+O comando `layout` organiza os níveis, ramos, junções e conectores de um
+Flowchart e escreve um PKT novo com mudanças localizadas nos metadados visuais.
+
+```powershell
+py pkt.py layout entrada.pkt organizado.pkt --chart /0/3
+py pkt.py layout entrada.pkt trecho.pkt --chart /0/3 --node /0/3/2/0
+```
+
+Use `--member` se o pacote tiver mais de um XAML, `--chart` se o XAML tiver
+mais de um Flowchart e repita `--node` para selecionar mais de um nó no modo
+localizado. O JSON inclui diagnósticos de layout antes/depois. Os caminhos
+ordinais podem ser consultados com `inspect`.
+
+Com o pacote instalado ou `src` no PYTHONPATH, execute
+`python -m unittest discover -s tests -t .` para a suíte unitária e
+`python -m unittest discover -s tests/integration` para os ensaios com PKTs
+locais. Os testes que dependem de arquivos ausentes ficam marcados como
+`skipped`. Consulte o [relatório do Sprint 04](SPRINT04_DELIVERY_REPORT.md)
+para a geração de evidências e o estado da homologação.
+
+## Sprint 03 — edição experimental de Flowcharts
+
+`pkt_engine.flow_graph.read_graph(xaml, chart_path)` lê nós, conexões,
+alcançabilidade, referências ausentes e ciclos. `rewire_reference` altera uma
+referência existente. Em `pkt_engine.flow_edit`, `insert_flow_step`,
+`insert_flow_decision`, `insert_progressive_decisions` e `clone_subgraph`
+produzem XAML editado com exemplares nativos e mudanças localizadas.
+`pkt_engine.flow_analysis` verifica definições de pontos, links e variáveis
+nos caminhos do grafo. Consulte [o relatório](SPRINT03_DELIVERY_REPORT.md)
+para os formatos suportados, os PKTs, a reprodução e a homologação pendente.
 
 ## Sprint 02 — clonagem experimental
 
@@ -48,7 +100,7 @@ elementos, namespaces, identificadores, referências e metadados visuais.
 Instalação opcional: `py -m pip install .` disponibiliza `pkt-engine`.
 A execução sem instalação por `pkt.py` foi testada; instalar exige um ambiente
 com pip/setuptools. Também é possível usar `python -m pkt_engine` com `src`
-no `PYTHONPATH`. Nenhuma dependência de runtime externa é necessária.
+no `PYTHONPATH`. A camada paramétrica requer `jsonschema`, instalado com o pacote. Os comandos anteriores usam a biblioteca padrão.
 
 ## Edição controlada
 
@@ -156,3 +208,6 @@ Ver [relatório de entrega](SPRINT01_DELIVERY_REPORT.md),
 [próximas etapas](ROADMAP.md). A proveniência e os hashes estão em
 `tests/fixtures/manifest.json`; a autoria dos exemplos é preservada. As cópias
 de teste não conferem autorização de redistribuição dos materiais de terceiros.
+
+O Subassembly Assistant usa o executável `pkt-assistant` para chamar as
+operações do motor via JSON. Consulte a [instalação e o contrato do adaptador](docs/PKT_ASSISTANT.md).

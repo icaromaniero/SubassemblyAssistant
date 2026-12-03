@@ -1,8 +1,6 @@
-import sys
 from pathlib import Path
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from pkt_engine.package import Package
 from pkt_engine.xml_index import XmlDocument,local
 from pkt_engine.activity_factory import extract_template,insert_activity
@@ -10,9 +8,13 @@ from pkt_engine.validation import validate_package
 from pkt_engine.errors import EngineError
 
 
+FIXTURE = Path(__file__).resolve().parents[1]/'fixtures/solo_atual.pkt'
+
+
+@unittest.skipUnless(FIXTURE.is_file(), 'local solo_atual.pkt fixture required')
 class FactoryTests(unittest.TestCase):
     def setUp(self):
-        self.pkg=Package.read(Path(__file__).parent/'fixtures/solo_atual.pkt')
+        self.pkg=Package.read(FIXTURE)
         self.member=next(n for n in self.pkg.entries if n.endswith('.xaml'))
         self.doc=XmlDocument(self.pkg.entries[self.member])
 
@@ -25,7 +27,7 @@ class FactoryTests(unittest.TestCase):
         self.assertNotEqual(result['assigned']['PointNumber'],source.attributes['PointNumber'])
         self.assertNotEqual(result['assigned']['AutoLinkGeometryName'],source.attributes['AutoLinkGeometryName'])
         self.assertEqual(result['bytes'].replace(result['bytes'][target.text_end:target.text_end+len(result['bytes'])-len(self.pkg.entries[self.member])],b'',1),self.pkg.entries[self.member])
-        candidate=Package.read(Path(__file__).parent/'fixtures/solo_atual.pkt')
+        candidate=Package.read(FIXTURE)
         from copy import copy
         from types import MappingProxyType
         candidate=copy(candidate); candidate.entries=MappingProxyType({**candidate.entries,self.member:result['bytes']})

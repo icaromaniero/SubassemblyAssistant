@@ -4,14 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pkt-engine"
-version = "0.1.0"
+version = "0.7.0"
 description = "Independent, non-executing PKT inspection and controlled editing"
 requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
 readme = "README.md"
-dependencies = []
+dependencies = ["jsonschema>=4.18,<5"]
 
 [project.scripts]
 pkt-engine = "pkt_engine.cli:main"
+pkt-assistant = "pkt_engine.assistant_adapter:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pkt_engine = ["specification.schema.json", "activity_catalog.json"]

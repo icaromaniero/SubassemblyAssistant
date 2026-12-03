@@ -8,7 +8,7 @@ from .xml_index import XmlDocument, XML_MEMBERS, XAML, WF, SAC, local
 from .inventory import scope, reference_records, POINT_TYPES, LINK_TYPES
 
 
-def validate_package(package):
+def validate_package(package, *, deep=False):
     diagnostics = []
     def emit(code, member, path, message, severity='error', **extra):
         diagnostics.append(dict(code=code,severity=severity,member=member,path=path,message=message,**extra))
@@ -107,12 +107,22 @@ def validate_package(package):
                             emit('ISVALID_SYMBOL_UNDECLARED',member,n.path,f'IsValid receiver not declared: {target}','warning')
         if any(local(n.tag) in {'ActivityBuilder','DataTemplate','ControlTemplate'} for n in doc.nodes):
             emit('NAMESCOPE_UNSUPPORTED',member,'/0','Additional template namescopes require manual review','warning')
+    coverage = ['ZIP/CRC checked on read','XML syntax without execution','explicit XAML names/references',
+                'variable declaration scopes','literal point/link references','ATC assembly member']
+    audit = None
+    if deep:
+        from .deep_validation import audit_package
+        audit = audit_package(package, documents, emit)
+        coverage.extend(['observed XAML/ATC scalar mirrors','native preview target bindings',
+                         'recognized VB delimiter balance','static symbol availability by Flowchart path',
+                         'CFG version, assembly references and member fingerprints'])
     valid = not any(d['severity']=='error' for d in diagnostics)
     return {'schema_version':1,'source_sha256':package.source_sha256,'valid':valid,
             'structural_validation': 'passed_with_warnings' if valid and diagnostics else ('passed' if valid else 'failed'),
             'sac_opening':'not_tested','civil3d_execution':'not_tested',
             'diagnostics':diagnostics,
-            'coverage':['ZIP/CRC checked on read','XML syntax without execution','explicit XAML names/references',
-                        'variable declaration scopes','literal point/link references','ATC assembly member'],
-            'not_checked':['VB compilation/types','geometry/path liveness','shape closure','Autodesk load/runtime',
+            'coverage':coverage,
+            **({'audit': audit} if deep else {}),
+            'not_checked':['VB compilation/types','runtime geometry/path liveness' if deep else 'geometry/path liveness',
+                           'shape closure','Autodesk load/runtime',
                            'complete SAC schema','compiled DLL synchronization']}

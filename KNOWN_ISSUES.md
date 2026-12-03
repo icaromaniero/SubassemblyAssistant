@@ -1,21 +1,34 @@
 # Limitações e pendências — 0.1.0
 
+## Sprint 05
+
+- A aplicação r7e precisa do `SoloReforcado_Aterro.pkt` com o hash do roadmap.
+  A referência numérica independente e os ensaios do motor estão descritos
+  no relatório do Sprint 05.
+- A compilação mantém DLLs existentes. O carregamento e a recompilação dos
+  novos PKTs, as variantes de serialização e a disponibilidade em execução
+  dependem de ensaios no Autodesk.
+- O schema v1 exige exemplares observados, seletores ordinais e espelhos
+  conhecidos para declarações. A análise estática não compila expressões VB.
+
 ## Sprint 03
 
-- Inserção de nós de fluxo, ramificação/convergência novas e clonagem de
-  subgrafos ainda não estão implementadas. Os exemplares mostram estruturas
-  aninhadas e metadados visuais cuja cópia isolada não foi validada no SAC.
-- Análise de disponibilidade de pontos, links e variáveis por caminho e
-  distinção formal de IDs repetidos por ramos exclusivos estão pendentes.
-- A reconexão só altera uma `x:Reference` já existente e recusa ciclos,
-  destinos ambíguos e referências ausentes; não cria metadados visuais.
+- A edição experimental requer arestas com propriedades explícitas e
+  exemplares de metadados visuais. A clonagem cobre regiões inline de entrada
+  única com junção comum. A apresentação permanece pendente de ensaio no SAC.
+- A análise de caminho cobre definições e usos reconhecidos estaticamente. Uma
+  referência declarada sem disponibilidade demonstrada recebe diagnóstico
+  distinto de uma referência inexistente. A validade geométrica depende da
+  execução no Autodesk.
+- As DLLs das bases dos pilotos foram preservadas. A sincronização com o XAML
+  editado depende de teste de abertura, salvamento e reabertura no SAC.
 - Os PKTs experimentais do Sprint 02 continuam sem resultado de homologação
   fornecido pelo usuário.
 
 ## Sprint 02
 
-- `CreateAuxLink` não possui exemplar confiável nos três PKTs usados para a
-  factory. Não há serialização implementada para ele.
+- Os três PKTs do Sprint 02 não continham modelo confiável de `CreateAuxLink`.
+  A clonagem experimental usa as ocorrências nativas registradas no Sprint 03.
 - Inserção só em `Sequence`; conexões e metadados de layout de FlowStep,
   FlowDecision e Flowchart exigem a edição de grafo do Sprint 03.
 - O primeiro CreatePoint da base do solo reforçado não traz tipos de todos os

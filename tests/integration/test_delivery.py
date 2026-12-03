@@ -6,9 +6,10 @@ import sys
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
+@unittest.skipUnless((ROOT/'tests/fixtures/manifest.json').is_file(), 'local fixture manifest required')
 class DeliveryTests(unittest.TestCase):
     def test_reproducible_evidence_catalog_and_untouched_fixtures(self):
         with tempfile.TemporaryDirectory() as temporary:
